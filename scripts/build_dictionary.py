@@ -1,4 +1,4 @@
-"""Agaraw n awal amazigh: build the static dictionary data in docs/data/ from open sources.
+"""Agaraw n wawal amazigh: build the static dictionary data in docs/data/ from open sources.
 
 Run:  python scripts/build_dictionary.py
 Needs: Python 3.10+, git. No other packages.

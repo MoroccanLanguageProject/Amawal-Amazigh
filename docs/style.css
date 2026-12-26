@@ -67,4 +67,3 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:8px;bor
 @media(pointer:coarse){.chip{min-height:40px}}
 .e details{margin-top:10px}summary{cursor:pointer}.e summary{color:var(--mute);font-size:.9rem}.exs p{margin:8px 0}
 .b.loan{margin-inline-start:0;background:var(--chip);color:var(--mute);border:1px solid var(--line);unicode-bidi:plaintext}
-#loanRow{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--mute);font-size:.9rem;min-height:32px}#loanRow[hidden]{display:none}#loanRow input{min-height:0;width:18px;height:18px;margin:0;accent-color:var(--btn)}

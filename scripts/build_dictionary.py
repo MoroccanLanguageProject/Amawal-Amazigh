@@ -382,7 +382,11 @@ def find_loans(entries, arabic):
         hit = next((w for w in sorted(words) if " " not in w and len(arabic_shape(w)) >= need and arabic_shape(w) in shapes), None)
         if hit and not international(e, shapes): e["o"] = ["ar", hit, 1]; continue
         # Amazigh nouns start with a vowel or t; a noun starting with l- carries the Arabic article
-        if e["p"] == "n" and re.match(r"l[^aeiuo]", e["l"]) and not any(m[0][:1].isupper() and e["s"] != "amaniss" and e["s"] != "dallet" for m in e["m"]): e["o"] = ["", "", 1]; continue
+        # or its assimilated form (ssuq, ttaksi). The Ahansal source leaves nouns unlabelled but writes verbs as "to ..."
+        noun = e["p"] == "n" or (e["s"] == "ahansal" and e["p"] == "")
+        name = any(m[0][:1].isupper() and e["s"] not in ("amaniss", "dallet") for m in e["m"])
+        passive = any(re.match("Passif|Ss. pass", m[0]) for m in e["m"])
+        if noun and not name and not passive and (re.match(r"l[^aeiuo]", e["l"]) or re.match(r"([cdḍjnrṛsṣtṭzẓ])\1.{3}", e["l"])): e["o"] = ["", "", 1]; continue
         for k in known.get(fold(e["l"]), ()):             # the same word is documented elsewhere
             if st[k] & st[i] and entries[k]["o"][0] != "ber": e["o"] = [*entries[k]["o"][:2], 1]; break
         if e.get("o") or len(loose(e["l"])) < 2 or " " in e["l"]: continue

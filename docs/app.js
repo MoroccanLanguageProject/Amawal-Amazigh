@@ -1,0 +1,209 @@
+"use strict";
+// ================= CONFIG =================
+const LANGS = {fr:"Français",ar:"العربية",en:"English",zh:"中文",ja:"日本語",ko:"한국어",es:"Español",it:"Italiano",de:"Deutsch",
+  ru:"Русский",pt:"Português",nl:"Nederlands",ca:"Català",pl:"Polski",sv:"Svenska",no:"Norsk",fa:"فارسی",hi:"हिन्दी",ms:"Bahasa Melayu",id:"Bahasa Indonesia"};
+const PIVOTS = {fr:0,ar:1,en:2};
+const EXAMPLES = {fr:"eau",ar:"ماء",en:"water",zh:"水",ja:"水",ko:"물",es:"agua",it:"acqua",de:"Wasser",ru:"вода",pt:"água",nl:"water",ca:"aigua",pl:"woda",sv:"vatten",no:"vann",fa:"آب",hi:"पानी",ms:"air",id:"air"};
+const MAX_SHOWN = 25, MAX_SENTENCES = 6;
+// ==========================================
+const T = {
+ en:{uiLang:"Interface language",search:"Search",ph:"Type a word",phz:"Type a word in Tifinagh or Latin",try:"Try",sources:"Sources and licences",
+  foot:"Free and non-commercial. Tifinagh for sources written only in Latin is converted automatically.",
+  count:s=>`${n(s.entries)} Tamazight entries, ${n(s.verbs)} conjugated verbs, ${n(s.roots)} root families, ${n(s.sentences)} Kabyle example sentences.`,
+  exact:"Dictionary entries",partial:"Also found in",meaning:"Meaning",ok:"Cross-checked",warn:"Unverified",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",warnT:"Found through one pivot language only",
+  none:q=>`No result for “${q}”. Check the spelling, or try the word in French, Arabic or English.`,ex:"Kabyle example sentences",pl:"plural",cs:"construct state",more:"Show more",loading:"Loading the dictionary…",err:"The dictionary could not be loaded. Check your connection and reload the page.",
+  syn:"Synonyms",dia:"In other dialects",root:"Same root",rootT:"Grouped automatically: same consonants and a related meaning",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
+  v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Central Atlas",shi:"Tashelhit",kab:"Kabyle",rif:"Tarifit"},
+ fr:{uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
+  foot:"Gratuit et non commercial. Pour les sources écrites seulement en latin, le tifinagh est converti automatiquement.",
+  count:s=>`${n(s.entries)} entrées tamazight, ${n(s.verbs)} verbes conjugués, ${n(s.roots)} familles de racines, ${n(s.sentences)} phrases d’exemple kabyles.`,
+  exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",meaning:"Sens",ok:"Recoupé",warn:"Non vérifié",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",warnT:"Trouvé par une seule langue pivot",
+  none:q=>`Aucun résultat pour « ${q} ». Vérifiez l’orthographe ou essayez le mot en français, arabe ou anglais.`,ex:"Phrases d’exemple kabyles",pl:"pluriel",cs:"état d’annexion",more:"Voir plus",loading:"Chargement du dictionnaire…",err:"Le dictionnaire n’a pas pu être chargé. Vérifiez la connexion et rechargez la page.",
+  syn:"Synonymes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Regroupement automatique : mêmes consonnes et sens proche",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
+  v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Atlas central",shi:"Tachelhit",kab:"Kabyle",rif:"Tarifit"},
+ ar:{uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
+  foot:"مجاني وغير تجاري. حُوِّلت الكلمات إلى تيفيناغ آليًا عندما يكون المصدر باللاتينية فقط.",
+  count:s=>`${n(s.entries)} مدخل أمازيغي، ${n(s.verbs)} فعل مصرَّف، ${n(s.roots)} عائلة جذور، ${n(s.sentences)} جملة قبائلية.`,
+  exact:"مداخل القاموس",partial:"ورد أيضًا في",meaning:"المعنى",ok:"متقاطع",warn:"غير مؤكَّد",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",warnT:"وُجد عبر لغة وسيطة واحدة فقط",
+  none:q=>`لا توجد نتيجة لـ «${q}». تحقق من الإملاء أو جرّب الكلمة بالفرنسية أو العربية أو الإنجليزية.`,ex:"جمل قبائلية",pl:"الجمع",cs:"حالة الإلحاق",more:"عرض المزيد",loading:"جارٍ تحميل القاموس…",err:"تعذّر تحميل القاموس. تحقق من الاتصال وأعد تحميل الصفحة.",
+  syn:"مرادفات",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"تجميع آلي: الحروف الساكنة نفسها ومعنى قريب",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
+  v:"فعل",n:"اسم",a:"صفة",r:"ظرف",zgh:"الأمازيغية المعيارية المغربية",tzm:"الأطلس المتوسط",shi:"تاشلحيت",kab:"القبائلية",rif:"تاريفيت"}};
+const L2T={a:"ⴰ",b:"ⴱ",c:"ⵛ","č":"ⵞ",d:"ⴷ","ḍ":"ⴹ",e:"ⴻ",f:"ⴼ",g:"ⴳ","ǧ":"ⴵ",h:"ⵀ","ḥ":"ⵃ",i:"ⵉ",j:"ⵊ",k:"ⴽ",l:"ⵍ",m:"ⵎ",n:"ⵏ",o:"ⵓ",p:"ⵒ",q:"ⵇ","ɣ":"ⵖ",r:"ⵔ","ṛ":"ⵕ",s:"ⵙ","ṣ":"ⵚ",t:"ⵜ","ṭ":"ⵟ",u:"ⵓ",v:"ⵠ",w:"ⵡ",x:"ⵅ",y:"ⵢ",z:"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ"};
+const T2L={}; for(const k in L2T) if(!"oţ".includes(k)) T2L[L2T[k]]=k;
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let ui=store.get("ui")||({fr:"fr",ar:"ar"}[(navigator.language||"").slice(0,2)]||"en"), lang="fr", rev=false, D={}, t=T[ui];
+function n(x){return Number(x).toLocaleString(ui==="ar"?"ar-MA":ui)}
+const toTif=s=>s.normalize("NFC").toLowerCase().replace(/./gu,c=>L2T[c]||c);
+
+// Key that lets "tamazight", "tamaziɣt" and "ⵜⴰⵎⴰⵣⵉⵖⵜ" find each other.
+function amz(s){
+  s=s.normalize("NFC").toLowerCase().replace(/./gu,c=>T2L[c]||c);
+  s=s.replace(/gh/g,"ɣ").replace(/kh/g,"x").replace(/ch|sh|š/g,"c").replace(/ou/g,"u").replace(/3|ε|ع/g,"ɛ").replace(/7/g,"h").replace(/9/g,"q").replace(/γ/g,"ɣ").replace(/ʷ|°/g,"");
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[e'’\- ]/g,"");
+}
+function fold(s){
+  s=s.toLowerCase().normalize("NFKC").replace(/[\u064b-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ي\b/g,"ي").replace(/’/g,"'").trim();
+  return s.normalize("NFD").replace(/([a-z])[\u0300-\u036f]+/g,"$1").normalize("NFC");
+}
+const ART={fr:/^(le |la |les |un |une |des |l'|se |s'|du |de la )/,en:/^(to be |to |a |an |the )/,ar:/^ال(?=..)/};
+const parts=(g,l)=>fold(g.replace(/\([^)]*\)|\[[^\]]*\]/g," ")).split(/[,;/|،؛.]/).map(x=>x.trim().replace(ART[l],"")).filter(Boolean);
+
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
+const once={}; const data=(k,u)=>once[k]??=get(u).then(d=>D[k]=d).catch(e=>{delete once[k];throw e});
+async function base(){
+  await Promise.all([data("entries","data/entries.json"),data("meanings","data/meanings.json"),data("rel","data/relations.json")]);
+  if(!D.keys){D.keys=D.entries.map(e=>amz(e[0]));D.lkeys=D.entries.map(e=>amz(e[1]));D.pkeys=D.entries.map(e=>e[5]?e[5].split(/[,;/ ]+/).map(amz):[]);
+D.verbSet=new Set(D.rel[2]);
+    D.back=new Map();D.meanings.forEach((m,k)=>m.forEach(([i,c])=>{(D.back.get(i)||D.back.set(i,[]).get(i)).push([k,c])}))}
+}
+const lex=c=>data("lex_"+c,`data/lex/${c}.json`);
+async function lexMap(c){const L=await lex(c);return D["map_"+c]??=new Map(L)}
+
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const rtl=l=>l==="ar"||l==="fa"?"rtl":"ltr";
+function word(txt,l){const s=el("span","",txt);s.lang=l;s.dir=rtl(l);return s}
+function card(i,conf,extra){
+  const [tif,lat,pos,v,,pl,cs,senses]=D.entries[i], c=el("article","e"), w=el("div","w");
+  const a=el("span","t",tif);a.lang="zgh";a.dir="ltr";const b=el("span","l",lat);b.dir="ltr";w.append(a,b);
+  w.append(el("span","i",[t[pos],t[v]].filter(Boolean).join(" · ")));
+  if(conf){const x=el("span","b "+(conf>1?"ok":"warn"),conf>1?t.ok:t.warn);x.title=conf>1?t.okT:t.warnT;w.append(x)}
+  c.append(w);
+  const inf=[pl&&`${t.pl}: ${pl} (${[...pl].map(x=>T2L[x]||x).join("")})`,cs&&`${t.cs}: ${cs} (${[...cs].map(x=>T2L[x]||x).join("")})`].filter(Boolean);
+  if(inf.length){const p=el("p","i",inf.join(" · "));c.append(p)}
+  const g=el("dl","g");
+  for(const [l,k] of Object.entries(PIVOTS)){const x=[...new Set(senses.map(s=>s[k]).filter(Boolean))];if(!x.length)continue;
+    const dd=el("dd");dd.append(word(x.slice(0,8).join(" ; "),l));g.append(el("dt","",LANGS[l]),dd)}
+  if(extra?.length){g.append(el("dt","",LANGS[lang]));const dd=el("dd");
+    extra.forEach(([ws,cf],j)=>{if(j)dd.append(" ; ");dd.append(word(ws.join(", "),lang));if(cf<2){dd.append(" ");const x=el("span","b warn",t.warn);x.title=t.warnT;dd.append(x)}});g.append(dd)}
+  c.append(g);relations(i,c);
+  if(D.verbSet?.has(tif)&&pos==="v"&&(v==="zgh"||!v)){const b=el("button","more",t.conj);b.type="button";let box;
+    b.setAttribute("aria-expanded","false");
+    b.onclick=async()=>{if(box){box.hidden=!box.hidden}else{b.disabled=true;try{box=conjugation((await data("verbs","data/verbs.json"))[tif]);c.append(box)}catch{c.append(el("p","",t.err))}b.disabled=false}
+      if(box){b.textContent=box.hidden?t.conj:t.hide;b.setAttribute("aria-expanded",String(!box.hidden))}};c.append(b)}
+  return c;
+}
+const lat=s=>[...s].map(x=>T2L[x]||x).join("");
+function chip(i,note){const e=D.entries[i],b=el("button","chip");b.type="button";const a=el("span","",e[0]);a.lang="zgh";a.dir="ltr";const l=el("span","cl",e[1]);l.dir="ltr";b.append(a," ",l);
+  if(note)b.append(" ",el("small","",note));
+  b.title=[...new Set(e[7].map(m=>m[PIVOTS[ui]]||m[2]||m[0]||m[1]))].slice(0,3).join(" ; ");
+  b.onclick=()=>{rev=true;$("q").value=e[0];paint();search();scrollTo({top:0})};return b}
+function relations(i,c){
+  const [s,d,r]=D.rel[0][i], add=(label,kids,title)=>{const p=el("div","rel"),h=el("span","rl",label);if(title)h.title=title;p.append(h,...kids);c.append(p)};
+  if(s)for(const [j,os] of s){const m=D.entries[i][7][j],g=(m[PIVOTS[ui]]||m[0]||m[2]||m[1]);const x=s.length>1||D.entries[i][7].length>1?`${t.syn} (${g.length>40?g.slice(0,38)+"…":g})`:t.syn;add(x,os.map(o=>chip(o)))}
+  if(d)add(t.dia,d.map(o=>chip(o,t[D.entries[o][3]])));
+  if(r>=0){const [k,ms]=D.rel[1][r],o=ms.filter(x=>D.entries[x[0]][0]!==D.entries[i][0]);
+    if(o.length)add(`${t.root} ${[...k].map(x=>L2T[x]||x).join(" ")} (${[...k].join("-").toUpperCase()})`,o.map(([x,tag])=>chip(x,t.drv[tag])),t.rootT)}
+}
+const PRON=["ⵏⴽⴽⵉ",["ⴽⵢⵢⵉ","ⴽⵎⵎⵉ"],["ⵏⵜⵜⴰ","ⵏⵜⵜⴰⵜ"],["ⵏⴽⴽⵯⵏⵉ","ⵏⴽⴽⵯⵏⵜⵉ"],["ⴽⵯⵏⵏⵉ","ⴽⵯⵏⵏⵉⵎⵜⵉ"],["ⵏⵜⵏⵉ","ⵏⵜⵏⵜⵉ"]];
+function form(w){const s=el("td"),a=el("div","",w||"–"),b=el("div","cl",lat(w));a.lang="zgh";a.dir=b.dir="ltr";s.append(a,b);return s}
+function conjugation(pats){const box=el("div","scroll");
+  pats.forEach(p=>{if(pats.length>1)box.append(el("h3","",t.pat+" "+p[0]));
+    const tb=el("table"),h=el("tr");h.append(el("th"));t.ten.forEach(x=>h.append(el("th","",x)));tb.append(h);
+    for(let k=0;k<6;k++){const same=[1,2,3,4].every(j=>p[j][2*k]===p[j][2*k+1]);
+      for(let g=0;g<(same?1:2);g++){const tr=el("tr"),pr=el("th"),w=typeof PRON[k]==="string"?PRON[k]:same?PRON[k].join(" / "):PRON[k][g];pr.append(el("div","",w),el("div","cl",lat(w)));tr.append(pr);for(let j=1;j<5;j++)tr.append(form(p[j][2*k+g]));tb.append(tr)}}
+    box.append(tb);
+    [[t.imp,p[5]],[t.impi,p[6]]].forEach(([n,f])=>{const x=el("p","imp",n+": ");x.append(word([...new Set(f)].filter(Boolean).map(w=>`${w} (${lat(w)})`).join(" · "),"zgh"));box.append(x)})});
+  return box}
+function list(items,make){const box=document.createDocumentFragment();let at=0;const holder=el("div");
+  const btn=el("button","more",t.more);btn.type="button";
+  const step=()=>{items.slice(at,at+MAX_SHOWN).forEach(x=>holder.append(make(x)));at+=MAX_SHOWN;btn.hidden=at>=items.length};
+  btn.onclick=step;step();box.append(holder,btn);return box}
+
+async function fromLang(q,out){
+  const f=fold(q).replace(ART[lang]||/^$/,"");let any=false;
+  const shown=new Set();
+  if(lang in PIVOTS){
+    const k=PIVOTS[lang],ex=[],pa=[],re=new RegExp("(^|[^\\p{L}])"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u");
+    D.entries.forEach((e,i)=>{let best=0;e[7].forEach((m,j)=>{if(!m[k])return;const ps=parts(m[k],lang);
+      const p=ps.indexOf(f);if(p>=0)best=Math.max(best,100-10*Math.min(j,4)-Math.min(p,5));else if(re.test(fold(m[k])))best=Math.max(best,1)});
+      if(best>1)ex.push([i,best]);else if(best)pa.push([i,best])});
+    ex.sort((a,b)=>b[1]-a[1]);
+    if(ex.length){any=true;out.append(el("h2","",t.exact),list(ex,x=>card(x[0])));ex.forEach(x=>shown.add(x[0]))}
+    if(pa.length){any=true;const d=el("details");d.open=!ex.length;d.append(el("summary","",`${t.partial} (${n(pa.length)})`),list(pa,x=>card(x[0])));out.append(d)}
+    if(lang==="en"||any)return any;
+  }
+  const L=await lex(lang), hit=[];
+  for(const [k,ws] of L){const p=ws.findIndex(w=>fold(w)===f);if(p>=0)hit.push([k,p])}
+  if(!hit.length)return any;
+  const [en,fr,ar]=await Promise.all(["en","fr","ar"].map(lexMap));
+  // Meanings that reach the same words are shown once; confirmed ones come first.
+  const groups=hit.map(([k,p])=>({k,p,links:D.meanings[k]})).sort((a,b)=>b.links[0][1]-a.links[0][1]||a.p-b.p||a.k-b.k);
+  const sig=new Set(), use=groups.filter(g=>{const s=g.links.map(x=>x[0]).sort().join();if(sig.has(s))return false;sig.add(s);return true});
+  out.append(list(use,g=>{const s=el("section"),h=el("h2","",t.meaning+": ");
+    const lab=[["en",en],["fr",fr],["ar",ar]].filter(x=>x[1].has(g.k));
+    lab.forEach(([l,m],i)=>{if(i)h.append(" · ");h.append(word(m.get(g.k).slice(0,3).join(", "),l))});
+    s.append(h);const good=g.links.filter(x=>x[1]>1),weak=g.links.filter(x=>x[1]<2);
+    (good.length?good:weak).forEach(([i,c])=>s.append(card(i,c)));
+    if(good.length&&weak.length){const d=el("details");d.append(el("summary","",`${t.warn} (${n(weak.length)})`));weak.forEach(([i,c])=>d.append(card(i,c)));s.append(d)}
+    return s}));
+  return true;
+}
+async function fromAmz(q,out){
+  const f=amz(q);if(!f)return false;const r=[], strict=q.normalize("NFC").toLowerCase();
+  D.entries.forEach((e,i)=>{let s=0;if(e[0]===q||e[1]===strict)s=5;else if(D.keys[i]===f||D.lkeys[i]===f)s=4;else if(D.pkeys[i].includes(f))s=3;else if(f.length>2&&D.keys[i].startsWith(f))s=1;if(s)r.push([i,s])});
+  if(!r.some(x=>x[1]>1)&&f.length>2){                  // maybe a conjugated form
+    const V=await data("verbs","data/verbs.json");
+    D.forms??=(()=>{const m=new Map();for(const l in V)for(const p of V[l])for(const w of p.slice(1).flat()){if(!w)continue;const k=amz(w);(m.get(k)||m.set(k,new Set).get(k)).add(l)}return m})();
+    const ls=D.forms.get(f);
+    if(ls){for(const l of ls)out.append(el("p","",t.found(q,`${l} (${lat(l)})`)));r.length=0;D.entries.forEach((e,i)=>{if(ls.has(e[0])&&e[2]==="v")r.push([i,4])})}
+  }
+  if(!r.length)return false;
+  r.sort((a,b)=>b[1]-a[1]||D.keys[a[0]].length-D.keys[b[0]].length);
+  const m=lang in PIVOTS?null:await lexMap(lang);
+  const make=([i])=>{let x=null;if(m){const seen=new Set();x=[];const all=(D.back.get(i)||[]).filter(([k])=>m.has(k)).sort((a,b)=>b[1]-a[1]);
+      const good=all.filter(y=>y[1]>1);for(const [k,c] of (good.length?good:all).slice(0,6)){const ws=m.get(k).slice(0,3).filter(w=>!seen.has(w));ws.forEach(w=>seen.add(w));if(ws.length)x.push([ws,c])}}
+    return card(i,0,x)};
+  out.append(el("h2","",t.exact),list(r,make));return true;
+}
+async function sentences(q,out,token){
+  const S=await data("sent","data/sentences.json");if(token!==run)return false;
+  const f=rev?amz(q):fold(q), split=/[^\p{L}\p{M}'-]+/u;
+  if(f.length<2)return false;
+  const hit=S.filter(x=>rev?x[1].split(/[^\p{L}\p{M}]+/u).some(w=>amz(w)===f):(" "+fold(x[2]).split(/[^\p{L}]+/u).join(" ")+" ").includes(" "+f+" ")).slice(0,MAX_SENTENCES);
+  if(!hit.length)return false;
+  out.append(el("h2","",t.ex));
+  hit.forEach(([id,k,fr])=>{const s=el("div","s"),a=el("div","",toTif(k)),b=el("div","",k),c=el("div");a.dir=b.dir="ltr";b.lang="kab";c.append(word(fr,"fr")," ");
+    const l=el("a","","Tatoeba #"+id);l.href="https://tatoeba.org/sentences/show/"+id;c.append(l);s.append(a,b,c);out.append(s)});
+  return true;
+}
+let run=0;
+async function search(push=true){
+  const q=$("q").value.trim(),out=$("out"),token=++run;if(!q){out.replaceChildren();return}
+  if(/[\u2d30-\u2d7f]/.test(q)&&!rev){rev=true;paint()}
+  if(push)history.replaceState(null,"","#"+new URLSearchParams({l:lang,d:rev?"z":"",q}));
+  out.replaceChildren(el("p","",t.loading));
+  try{await base();if(token!==run)return;const f=document.createDocumentFragment();
+    let ok=rev?await fromAmz(q,f):await fromLang(q,f);
+    if(token!==run)return;
+    if(rev||lang==="fr"){if(!ok)out.replaceChildren(el("p","",t.loading));ok=await sentences(q,f,token)||ok;if(token!==run)return}
+    out.replaceChildren(ok?f:el("p","",t.none(q)));
+  }catch(e){console.error(e);if(token===run)out.replaceChildren(el("p","",t.err))}
+}
+let sugT;
+async function suggest(){
+  const q=$("q").value.trim();if(q.length<2)return;await base();const out=[];
+  if(rev){const f=amz(q);if(f)for(let i=0;i<D.entries.length&&out.length<8;i++)if(D.keys[i].startsWith(f)){const w=/[\u2d30-\u2d7f]/.test(q)?D.entries[i][0]:D.entries[i][1];if(!out.includes(w))out.push(w)}}
+  else{const f=fold(q);for(const [,ws] of await lex(lang)){for(const w of ws)if(out.length<8&&fold(w).startsWith(f)&&!out.includes(w))out.push(w);if(out.length>7)break}}
+  $("sug").replaceChildren(...out.map(w=>{const o=el("option");o.value=w;return o}));
+}
+function paint(){
+  t=T[ui];document.documentElement.lang=ui;document.documentElement.dir=rtl(ui);
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("ui").value=ui;$("lang").value=lang;$("lang").setAttribute("aria-label",LANGS[lang]);
+  document.querySelector(".dir").classList.toggle("rev",rev);$("swap").textContent=rtl(ui)==="rtl"?"←":"→";
+  $("q").placeholder=rev?t.phz:t.ph;$("q").dir="auto";
+  const ex=rev?["ⴰⵎⴰⵏ","argaz","tamazight"]:[EXAMPLES[lang]];const h=$("hint");h.replaceChildren(t.try+":");
+  ex.forEach(w=>{const b=el("button","",w);b.type="button";b.onclick=()=>{$("q").value=w;search()};h.append(b)});
+  if(D.stats)$("count").textContent=t.count(D.stats);
+}
+for(const c in LANGS){const o=el("option","",LANGS[c]);o.value=c;$("lang").append(o)}
+$("form").onsubmit=e=>{e.preventDefault();search()};
+$("swap").onclick=()=>{rev=!rev;paint();$("out").replaceChildren();$("q").value="";$("q").focus()};
+$("lang").onchange=e=>{lang=e.target.value;store.set("lang",lang);paint();if(rev)search();else{$("out").replaceChildren();$("q").value=""}};
+$("ui").onchange=e=>{ui=e.target.value;store.set("ui",ui);paint();search(false)};
+$("q").oninput=()=>{clearTimeout(sugT);sugT=setTimeout(()=>suggest().catch(()=>{}),180)};
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));if(p.get("l") in LANGS)lang=p.get("l");rev=p.get("d")==="z";$("q").value=p.get("q")||""}
+const saved=store.get("lang");if(saved in LANGS)lang=saved;readHash();paint();search(false);
+addEventListener("hashchange",()=>{readHash();paint();search(false)});
+data("stats","data/stats.json").then(s=>{paint()}).catch(()=>{});

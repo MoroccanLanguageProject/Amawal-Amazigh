@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amawal: Tamazight dictionary in 20 languages</title>
+<meta name="description" content="Free Tamazight dictionary: search in 20 languages, results in Tifinagh and Latin script.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span class="tif" lang="zgh">ⴰⵎⴰⵡⴰⵍ</span><span>Amawal</span></a>
+  <label class="ui"><span class="sr" data-t="uiLang"></span>
+    <select id="ui"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label>
+</header>
+<main>
+  <form id="form" role="search">
+    <div class="dir">
+      <select id="lang" aria-label="Language"></select>
+      <button type="button" id="swap" aria-label="Swap direction">→</button>
+      <span class="tz">ⵜⴰⵎⴰⵣⵉⵖⵜ <small>Tamazight</small></span>
+    </div>
+    <div class="box">
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" list="sug">
+      <button type="submit" data-t="search"></button>
+      <datalist id="sug"></datalist>
+    </div>
+    <p id="hint"></p>
+  </form>
+  <section id="out" aria-live="polite"></section>
+</main>
+<footer><p id="count"></p><p data-t="foot"></p><p><a href="sources.html" data-t="sources"></a></p></footer>
+<noscript>This dictionary needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

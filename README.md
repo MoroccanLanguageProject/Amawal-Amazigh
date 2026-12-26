@@ -1,27 +1,98 @@
 # ⴰⵎⴰⵡⴰⵍ · Amawal
 
-A free, non-commercial Tamazight dictionary. Search in 20 languages and get Tamazight in Tifinagh and Latin script, or search in Tamazight and get the other languages.
+A free, open-source Tamazight dictionary. Search in 20 languages and get Tamazight in Tifinagh and Latin script, or search in Tamazight and get the other languages.
 
-French, Arabic and English are the pivot languages. All links are computed in advance, so the site is static: no server, no API key.
+### **[Open the dictionary](https://moroccanlanguageproject.github.io/Amawal-Amazigh/)**
 
-## Publish on GitHub Pages
+![Searching the German word Wasser gives aman in Tifinagh and Latin](images/search-german.png)
 
-1. Create a public repository and open **Settings > Pages**. Under **Source**, choose **GitHub Actions**.
-2. Push this folder to the `main` branch, including the hidden `.github` folder. The site goes online by itself.
-3. Open **Actions > Site > Run workflow**. This rebuilds the data on GitHub and adds the Wiktionary entries for Tarifit, Tashelhit and Central Atlas.
+## How to use it
 
-## Run locally
+### From another language to Tamazight
 
+1. Choose your language in the list.
+2. Type a word and press **Search**.
+
+Try [eau](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=fr&d=&q=eau), [ماء](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=ar&d=&q=%D9%85%D8%A7%D8%A1), [house](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=en&d=&q=house), [Hund](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=de&d=&q=Hund) or [水](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=ja&d=&q=%E6%B0%B4).
+
+Languages: French, Arabic, English, Chinese, Japanese, Korean, Spanish, Italian, German, Russian, Portuguese, Dutch, Catalan, Polish, Swedish, Norwegian, Farsi, Hindi, Malay and Indonesian.
+
+### From Tamazight to another language
+
+Press the arrow button to swap direction, then type in Tifinagh or Latin. Typing Tifinagh swaps the direction for you.
+
+You don't need special letters. These all find the same word: `ⵜⴰⵎⵖⴰⵔⵜ`, `tamɣart`, `tamghart`.
+
+| You can type | For |
+|---|---|
+| `gh` | ɣ ⵖ |
+| `kh` | x ⵅ |
+| `ch` or `sh` | c ⵛ |
+| `ou` | u ⵓ |
+| `3` | ɛ ⵄ |
+| `7` or `h` | ḥ ⵃ |
+| `9` | q ⵇ |
+
+A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=fr&d=z&q=uzzl%C9%A3) leads to *azzl*, "to run".
+
+### Reading a result
+
+![The verb kcm with its synonyms, other dialects, root family and conjugation](images/word-kcm.png)
+
+| On the page | Meaning |
+|---|---|
+| **Cross-checked** | At least two of French, Arabic and English agree, or Wiktionary lists the word |
+| **Unverified** | Only one language supports the link. Check it before you rely on it |
+| **Synonyms** | Words with the same meaning, grouped by sense |
+| **In other dialects** | The same meaning in Tarifit, Tashelhit, Central Atlas or Kabyle |
+| **Same root** | Words sharing consonants and a related meaning. Click any word to open it |
+| **Conjugation** | Full verb table in both scripts |
+
+Synonyms, roots and cross-checks are computed automatically. No linguist has reviewed them, so mistakes remain. Please [report wrong entries](https://github.com/MoroccanLanguageProject/Amawal-Amazigh/issues).
+
+### Link to a word
+
+    https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=LANGUAGE&d=&q=WORD
+
+`l` is the language code (`fr ar en zh ja ko es it de ru pt nl ca pl sv no fa hi ms id`). Use `d=z` to search from Tamazight.
+
+## Use the data
+
+Everything is plain JSON in [`docs/data`](docs/data).
+
+| File | Content |
+|---|---|
+| `entries.json` | One row per word: Tifinagh, Latin, part of speech, variety, source, plural, construct state, then senses as `[French, Arabic, English]` |
+| `meanings.json` | For each meaning, a list of `[entry number, confidence]`. Confidence 1 is unverified, 2 or 3 is cross-checked |
+| `lex/<language>.json` | `[meaning number, [words]]` for each language |
+| `relations.json` | Synonyms, dialect matches and root families |
+| `verbs.json` | Conjugation tables |
+| `sentences.json` | Kabyle sentences with French translation and Tatoeba number |
+
+```python
+import json
+entries = json.load(open("docs/data/entries.json", encoding="utf8"))
+for tifinagh, latin, pos, variety, source, plural, construct, senses in entries:
+    if latin == "kcm":
+        print(tifinagh, variety, senses)
+```
+
+## Run it on your computer
+
+    git clone https://github.com/MoroccanLanguageProject/Amawal-Amazigh
+    cd Amawal-Amazigh
     python -m http.server 8000 -d docs
+
+Then open `http://localhost:8000`.
 
 ## Rebuild or add sources
 
     python scripts/build_dictionary.py
 
-All settings are at the top of the script. To add a source, write one `src_<name>()` function that yields entries, then add its name to `ENABLED`, `REPOS`, `VARIETY` and the loop in `main()`.
+It needs Python 3.10+ and git. All settings are at the top of the script. To add a source, write one `src_<name>()` function that yields entries, then add its name to `ENABLED`, `VARIETY`, `REPOS` (if it comes from GitHub) and the loop in `main()`.
 
-Two supported sources are switched off because they need the rights holder's permission: `oulhaj` (English-Tashelhit) and `dallet` (Kabyle-French).
+GitHub also rebuilds the data when that script changes, or from **Actions > Rebuild dictionary > Run workflow**. GitHub Pages publishes the `/docs` folder of `main`.
 
 ## Licences
 
-The code is MIT. The data keeps its sources' licences, listed in `docs/sources.html`.
+The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.

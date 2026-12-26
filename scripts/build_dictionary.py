@@ -168,6 +168,8 @@ def src_wold():
     for (w, p), ens in merged.items():
         yield dict(t=to_tif(w), l=w, p=p, m=[["", "", e] for e in dict.fromkeys(ens)])
 
+FORM_OF = re.compile(r"\b(state|plural|singular|participle|imperative|aorist|perfective|imperfective|spelling|alternative form) of \S+( \(.*\))?\.?$")
+
 def src_kaikki():
     """Wiktionary lemmas. Inflected forms ("plural of ...") are skipped."""
     folder = SOURCES_DIR / "kaikki"; folder.mkdir(parents=True, exist_ok=True)
@@ -187,14 +189,15 @@ def src_kaikki():
             p = {"verb": "v", "noun": "n", "adj": "a", "adv": "r"}.get(x.get("pos"), "")
             if x.get("pos") in ("character", "prefix", "suffix", "circumfix", "name", "symbol"): continue
             en = [g["glosses"][-1] for g in x.get("senses", []) if g.get("glosses") and not g.get("form_of") and not g.get("alt_of")
-                  and "form-of" not in g.get("tags", [])]
+                  and "form-of" not in g.get("tags", []) and not FORM_OF.search(g["glosses"][-1])]
             if not en: continue
             names = [nfc(x["word"]).lower()] + [nfc(f.get("form")).lower() for f in x.get("forms", [])
                      if {"romanization", "alternative", "Tifinagh", "canonical"} & set(f.get("tags", []))]
             t = next((w for w in names if tif.match(w)), ""); l = next((w for w in names if lat.match(w)), "")
-            if not t and not l: continue
+            if not t and not l or re.search("^-|-$", t or l): continue      # affixes
+            if "ř" in t + l: l = (l or to_lat(t)).replace("ř", "l"); t = to_tif(l)   # same spelling as src_wold
             pl = next((nfc(f["form"]) for f in x.get("forms", []) if f.get("tags") == ["plural"]), "")
-            yield dict(t=t or to_tif(l), l=l or to_lat(t), p=p, v=code, pl=to_tif(pl) if pl != "-" else "",
+            yield dict(t=t or to_tif(l), l=l or to_lat(t), p=p, v=code, pl=to_tif(pl.replace("ř", "l")) if pl != "-" else "",
                        m=[["", "", ("to " if p == "v" and not g.startswith("to ") else "") + g] for g in en])
 
 def src_tafsut():

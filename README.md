@@ -37,10 +37,6 @@ You don't need special letters. These all find the same word: `ⵜⴰⵎⵖⴰ�
 
 A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=fr&d=z&q=uzzl%C9%A3) leads to *azzl*, "to run".
 
-### Subject dictionaries
-
-The home page opens eight themed lists: law, mathematics, grammar and linguistics, education and school, media and politics, computing, geology, and animals. Grammar, media and geology hold the words of three IRCAM vocabularies, and animals holds those of M. Oussous's animal lexicon. All lists also gather other words of the dictionary by meaning. To add or remove a word, edit [`data/themes.csv`](data/themes.csv): the word in Latin script, the section (`law math grammar school media computing geology animals`) and `add` or `remove`. The rules are at the top of `scripts/themes.py`.
-
 ### Reading a result
 
 ![The verb kcm with its synonyms, other dialects, root family and conjugation](images/word-kcm.png)
@@ -84,7 +80,6 @@ Everything is plain JSON in [`docs/data`](docs/data).
 | `lex/<language>.json` | `[meaning number, [words]]` for each language |
 | `relations.json` | For each entry: synonyms, dialect matches, root family, opposites, words for a loan. Then the root families |
 | `examples.json` | Central Atlas examples with French translation, by entry number |
-| `themes.json` | For each subject, a list of `[entry number, sense number]` |
 | `verbs.json` | Conjugation tables |
 | `patterns.json` | The 30 model verbs of IRCAM's conjugation manual, used for verbs without a table of their own |
 | `sentences.json` | Example sentences with French translation: Moroccan ones from the *Nouvelle grammaire* (`p` + page), then Kabyle ones (Tatoeba number) |

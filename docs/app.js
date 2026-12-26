@@ -4,28 +4,25 @@ const LANGS = {fr:"Français",ar:"العربية",en:"English",zh:"中文",ja:"�
   ru:"Русский",pt:"Português",nl:"Nederlands",ca:"Català",pl:"Polski",sv:"Svenska",no:"Norsk",fa:"فارسی",hi:"हिन्दी",ms:"Bahasa Melayu",id:"Bahasa Indonesia"};
 const PIVOTS = {fr:0,ar:1,en:2};
 const EXAMPLES = {fr:"eau",ar:"ماء",en:"water",zh:"水",ja:"水",ko:"물",es:"agua",it:"acqua",de:"Wasser",ru:"вода",pt:"água",nl:"water",ca:"aigua",pl:"woda",sv:"vatten",no:"vann",fa:"آب",hi:"पानी",ms:"air",id:"air"};
-const SECTIONS = {   // subject sections: [Tifinagh, Latin]
-  law:["ⴰⵎⴰⵡⴰⵍ ⴰⵣⵔⴼⴰⵏ","Amawal Azerfan"], math:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵜⵓⵙⵏⴰⴽⵜ","Amawal n Tusnakt"], grammar:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵜⵊⵕⵕⵓⵎⵜ","Amawal n Tjeṛṛumt"],
-  school:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵓⵙⵍⵎⴷ","Amawal n Uslmd"], media:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵜⵙⴰⴽⴰⵢⵜ / ⵏ ⵜⵙⵔⵜⵉⵜ","Amawal n Tsakayt / n Tsrtit"], computing:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵜⵙⵏⵙⵍⴽⵉⵎⵜ","Amawal n Tsenselkimt"], geology:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵜⵊⵢⵓⵍⵓⵊⵉⵜ (ⵜⴰⵡⵙⵙⵏⴰⴽⴰⵍⵜ)","Amawal n Tjyulujit (Tawssnakalt)"], animals:["ⴰⵎⴰⵡⴰⵍ ⵏ ⵉⵎⵓⴷⵔⵏ","Amawal n Imudrn"]};
 const MAX_SHOWN = 25, MAX_SENTENCES = 6;
 const HIDE_LOANS = true;      // leave borrowed words out; typing the borrowed word itself still finds it
 // ==========================================
 const T = {
- en:{sec:{law:"Law",math:"Mathematics",grammar:"Grammar and linguistics",school:"Education and school",media:"Media and politics",computing:"Computing",geology:"Geology",animals:"Animals"},subj:"Subject dictionaries",words:x=>`${n(x)} words`,secNote:"Words from the IRCAM vocabularies on grammar, media and geology and from M. Oussous’s animal lexicon, plus others collected automatically by meaning. Some may be missing or out of place.",back:"All subjects",uiLang:"Interface language",search:"Search",ph:"Type a word",phz:"Type a word in Tifinagh or Latin",try:"Try",sources:"Sources and licences",
+ en:{uiLang:"Interface language",search:"Search",ph:"Type a word",phz:"Type a word in Tifinagh or Latin",try:"Try",sources:"Sources and licences",
   foot:"Free and non-commercial. Tifinagh for sources written only in Latin is converted automatically.",
   count:s=>`${n(s.entries)} Tamazight entries, ${n(s.verbs)} conjugated verbs, ${n(s.roots)} root families, ${n(s.sentences)} example sentences.`,
   exact:"Dictionary entries",partial:"Also found in",meaning:"Meaning",ok:"Cross-checked",warn:"Unverified",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",warnT:"Found through one pivot language only",
   none:q=>`No result for “${q}”. Check the spelling, or try the word in French, Arabic or English.`,ex:"Example sentences",pl:"plural",cs:"construct state",more:"Show more",loading:"Loading the dictionary…",err:"The dictionary could not be loaded. Check your connection and reload the page.",
   orig:{ar:"Arabic",es:"Spanish",fr:"French",la:"Latin",tr:"Turkish","":""},loan:(l,w,s)=>l?`${s?"from ":"perhaps from "}${l}${w?": "+w:""}`:s?"borrowed":"perhaps borrowed",loanT:"Borrowing recorded by the source of this entry",loanP:"Not recorded by a source: guessed from its form and meaning, or because another dialect's word is a recorded loan",alt:"Words not marked as borrowed",only:q=>`Only borrowed words were found for “${q}”. No Amazigh word for it is in the dictionary yet.`,syn:"Synonyms",ant:"Opposites",exs:"Examples",forms:"forms",dia:"In other dialects",root:"Same root",rootT:"Same consonants and a related meaning. From A. Amaniss where he gives the root, otherwise grouped automatically",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
   v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Central Atlas",shi:"Tashelhit",kab:"Kabyle",rif:"Tarifit",mul:"Several dialects",like:(w,k)=>`Conjugated like ${w} (pattern ${k} of the IRCAM manual)`},
- fr:{sec:{law:"Droit",math:"Mathématiques",grammar:"Grammaire et linguistique",school:"Éducation et école",media:"Médias et politique",computing:"Informatique",geology:"Géologie",animals:"Animaux"},subj:"Dictionnaires thématiques",words:x=>`${n(x)} mots`,secNote:"Mots des vocabulaires de l’IRCAM (grammaire, médias, géologie) et du lexique animal de M. Oussous, plus d’autres réunis automatiquement d’après le sens. Des mots peuvent manquer ou être mal placés.",back:"Tous les domaines",uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
+ fr:{uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
   foot:"Gratuit et non commercial. Pour les sources écrites seulement en latin, le tifinagh est converti automatiquement.",
   count:s=>`${n(s.entries)} entrées tamazight, ${n(s.verbs)} verbes conjugués, ${n(s.roots)} familles de racines, ${n(s.sentences)} phrases d’exemple.`,
   exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",meaning:"Sens",ok:"Recoupé",warn:"Non vérifié",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",warnT:"Trouvé par une seule langue pivot",
   none:q=>`Aucun résultat pour « ${q} ». Vérifiez l’orthographe ou essayez le mot en français, arabe ou anglais.`,ex:"Phrases d’exemple",pl:"pluriel",cs:"état d’annexion",more:"Voir plus",loading:"Chargement du dictionnaire…",err:"Le dictionnaire n’a pas pu être chargé. Vérifiez la connexion et rechargez la page.",
   orig:{ar:"l’arabe",es:"l’espagnol",fr:"le français",la:"le latin",tr:"le turc","":""},loan:(l,w,s)=>l?`${s?"de ":"peut-être de "}${l}${w?": "+w:""}`:s?"emprunt":"peut-être un emprunt",loanT:"Emprunt signalé par la source de cette entrée",loanP:"Non signalé par une source : supposé d’après la forme et le sens, ou parce que le mot est un emprunt attesté dans un autre parler",alt:"Mots non signalés comme emprunts",only:q=>`Seuls des emprunts ont été trouvés pour « ${q} ». Aucun mot amazigh n’est encore dans le dictionnaire.`,syn:"Synonymes",ant:"Contraires",exs:"Exemples",forms:"formes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Mêmes consonnes et sens proche. D’après A. Amaniss quand il donne la racine, sinon regroupement automatique",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
   v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Atlas central",shi:"Tachelhit",kab:"Kabyle",rif:"Tarifit",mul:"Divers parlers",like:(w,k)=>`Se conjugue comme ${w} (type ${k} du manuel de l’IRCAM)`},
- ar:{sec:{law:"القانون",math:"الرياضيات",grammar:"النحو واللسانيات",school:"التعليم والمدرسة",media:"الإعلام والسياسة",computing:"المعلوميات",geology:"الجيولوجيا",animals:"الحيوانات"},subj:"قواميس متخصصة",words:x=>`${n(x)} كلمة`,secNote:"كلمات من معاجم المعهد الملكي للثقافة الأمازيغية في النحو والإعلام والجيولوجيا ومن معجم الحيوانات لمحمد أوسوس، مع كلمات أخرى جُمعت آليًا حسب المعنى. قد تغيب كلمات أو توضع في غير مكانها.",back:"كل المجالات",uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
+ ar:{uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
   foot:"مجاني وغير تجاري. حُوِّلت الكلمات إلى تيفيناغ آليًا عندما يكون المصدر باللاتينية فقط.",
   count:s=>`${n(s.entries)} مدخل أمازيغي، ${n(s.verbs)} فعل مصرَّف، ${n(s.roots)} عائلة جذور، ${n(s.sentences)} جملة.`,
   exact:"مداخل القاموس",partial:"ورد أيضًا في",meaning:"المعنى",ok:"متقاطع",warn:"غير مؤكَّد",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",warnT:"وُجد عبر لغة وسيطة واحدة فقط",
@@ -183,28 +180,9 @@ async function sentences(q,out,token){
     else{const l=el("a","",`${t.kab} · Tatoeba #${id}`);l.href="https://tatoeba.org/sentences/show/"+id;c.append(l)}s.append(a,b,c);out.append(s)});
   return true;
 }
-let run=0, section="";
-// one row per word: the same word in several dialects is shown once
-function rows(ids){const m=new Map();for(const [i,j] of ids){const e=D.entries[i];if(out_(i))continue;(m.get(e[0])||m.set(e[0],[]).get(e[0])).push([i,j])}return [...m.values()]}
-async function home(){                                   // the six subject cards
-  const out=$("out"),token=++run;$("hero").classList.remove("small");
-  try{await base();await data("themes","data/themes.json")}catch(e){console.error(e);return}
-  if(token!==run)return;const nav=el("nav","subs");
-  for(const k in SECTIONS){const a=el("a","sub");a.href="#"+new URLSearchParams({s:k});const z=el("span","st",SECTIONS[k][0]);z.lang="zgh";z.dir="ltr";const l=el("span","sl",SECTIONS[k][1]);l.dir="ltr";a.append(z,l,el("span","sn",`${t.sec[k]} · ${t.words(rows(D.themes[k]).length)}`));nav.append(a)}
-  const h=el("h2","",t.subj);out.replaceChildren(h,nav);
-}
-async function subject(){
-  const out=$("out"),token=++run,k=section;$("hero").classList.add("small");out.replaceChildren(el("p","",t.loading));
-  try{await base();await data("themes","data/themes.json")}catch(e){console.error(e);if(token===run)out.replaceChildren(el("p","",t.err));return}
-  if(token!==run)return;const R=rows(D.themes[k]),h=el("h2","sh"),z=el("span","st",SECTIONS[k][0]),l=el("span","sl",SECTIONS[k][1]);z.lang="zgh";z.dir=l.dir="ltr";h.append(z,l,el("span","sn",`${t.sec[k]} · ${t.words(R.length)}`));
-  const back=el("a","",t.back);back.href="#";const ul=el("ul","sw");
-  for(const g of R){const e=D.entries[g[0][0]],li=el("li"),a=el("a");a.href="#"+new URLSearchParams({l:lang,d:"z",q:e[0]});const x=el("span","t",e[0]),y=el("span","l",e[1]);x.lang="zgh";x.dir=y.dir="ltr";a.append(x,y);
-    const gl=[...new Set(g.map(([i,j])=>{const m=D.entries[i][7][j];return m[PIVOTS[ui]]||m[2]||m[0]||m[1]}))].slice(0,2).join(" ; ");
-    const c=el("span","sg");c.append(word(gl,ui));li.append(a,c,el("span","i",[...new Set(g.map(([i])=>t[D.entries[i][3]]).filter(Boolean))].join(", ")));ul.append(li)}
-  out.replaceChildren(back,h,el("p","i",t.secNote),ul);
-}
+let run=0;
 async function search(push=true){
-  const q=$("q").value.trim(),out=$("out"),token=++run;if(!q)return section?subject():home();section="";$("hero").classList.add("small");
+  const q=$("q").value.trim(),out=$("out"),token=++run;$("hero").classList.toggle("small",!!q);if(!q)return out.replaceChildren();
   if(/[\u2d30-\u2d7f]/.test(q)&&!rev){rev=true;paint()}
   if(push)history.replaceState(null,"","#"+new URLSearchParams({l:lang,d:rev?"z":"",q}));
   out.replaceChildren(el("p","",t.loading));
@@ -240,7 +218,7 @@ $("swap").onclick=()=>{rev=!rev;paint();$("q").value="";search(false);$("q").foc
 $("lang").onchange=e=>{lang=e.target.value;store.set("lang",lang);paint();if(rev)search();else{$("q").value="";search(false)}};
 $("ui").onchange=e=>{ui=e.target.value;store.set("ui",ui);paint();search(false)};
 $("q").oninput=()=>{clearTimeout(sugT);sugT=setTimeout(()=>suggest().catch(()=>{}),180)};
-function readHash(){const p=new URLSearchParams(location.hash.slice(1));section=p.get("s") in SECTIONS?p.get("s"):"";if(p.get("l") in LANGS)lang=p.get("l");rev=p.get("d")==="z";$("q").value=p.get("q")||""}
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));if(p.get("l") in LANGS)lang=p.get("l");rev=p.get("d")==="z";$("q").value=p.get("q")||""}
 const saved=store.get("lang");if(saved in LANGS)lang=saved;readHash();paint();search(false);
 addEventListener("hashchange",()=>{readHash();paint();search(false)});
 data("stats","data/stats.json").then(s=>{paint()}).catch(()=>{});

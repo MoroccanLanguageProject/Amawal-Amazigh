@@ -5,7 +5,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Tif,system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 header,main,footer{max-width:760px;margin:auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{color:inherit;text-decoration:none;display:flex;gap:10px;align-items:baseline;font-weight:600}
+.brand{flex-wrap:wrap;color:inherit;text-decoration:none;display:flex;gap:0 12px;align-items:baseline;font-weight:600}
 .brand .tif{font-size:1.7rem;color:var(--ind)}
 select,input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
 :focus-visible{outline:3px solid var(--ind);outline-offset:2px}

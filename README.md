@@ -1,4 +1,6 @@
-# ⴰⵎⴰⵡⴰⵍ · Amawal
+# ⴰⴳⴰⵔⴰⵡ ⵏ ⴰⵡⴰⵍ ⴰⵎⴰⵣⵉⵖ
+
+## Agaraw n awal amazigh
 
 A free, open-source Tamazight dictionary. Search in 20 languages and get Tamazight in Tifinagh and Latin script, or search in Tamazight and get the other languages.
 

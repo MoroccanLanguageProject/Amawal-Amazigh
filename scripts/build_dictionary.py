@@ -6,11 +6,14 @@ Needs: Python 3.10+, git. No other packages.
 import collections, csv, difflib, json, re, subprocess, unicodedata, urllib.parse, urllib.request
 from pathlib import Path
 
+import themes
+
 # ============================== CONFIG ==============================
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = ROOT / "sources_cache"        # downloads (ignored by git)
 OUT_DIR = ROOT / "docs" / "data"
 CORRECTIONS = ROOT / "data" / "corrections.csv"     # origins fixed by hand, always win
+THEME_FIXES = ROOT / "data" / "themes.csv"          # words added to or removed from a subject section by hand
 
 # Switch a source on only when you have the right to republish it.
 ENABLED = {
@@ -594,7 +597,7 @@ def main():
 
     rank = {}      # (syn, entry) -> smaller is better: focused gloss, early sense
     support = collections.defaultdict(lambda: collections.defaultdict(set))   # syn -> entry -> pivots
-    weak = set()
+    weak, enhits = set(), {}      # enhits: (meaning, entry) -> (sense number, English words that led there)
     for i, e in enumerate(entries):
         for order, m in enumerate(e["m"]):
             hits = collections.defaultdict(set)
@@ -604,6 +607,7 @@ def main():
                     for s in syns:
                         hits[s].add(lang)
                         if len(set(syns)) <= MAX_POLYSEMY_SINGLE_PIVOT: weak.add((s, i))
+                        if lang == "en": enhits.setdefault((s, i), (order, set()))[1].add(w)
             size = sum(len(pieces(g, l)) for l, g in zip(("fr", "ar", "en"), m)) / max(1, sum(map(bool, m)))
             for s, piv in hits.items():
                 if len(piv) > len(support[s][i]):
@@ -650,6 +654,10 @@ def main():
     rel, families, rstats = relations(entries)
     families_used = {x[2] for x in rel} - {-1}
     print("synonyms, dialect matches, root families, antonyms, words for loans:", rstats, len(families_used), "roots")
+    sections = themes.classify(entries, enhits, SOURCES_DIR / "wordnet.zip", THEME_FIXES)
+    letters = lambda i: re.sub("[^a-zɣɛḥḍṭṣṛẓčǧ]", "", entries[i]["l"].lower())
+    dump("themes.json", {s: [[i, ids[i]] for i in sorted((i for i in ids if not is_loan(entries[i])), key=letters)] for s, ids in sections.items()})
+    print("sections:", {s: (len(ids), sum(not is_loan(entries[i]) for i in ids)) for s, ids in sections.items()})
     dump("examples.json", {i: e["ex"] for i, e in enumerate(entries) if e.get("ex")})
     nverbs = 0
     if ENABLED["verbs"]:

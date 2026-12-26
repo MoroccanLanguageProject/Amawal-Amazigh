@@ -37,6 +37,10 @@ You don't need special letters. These all find the same word: `ⵜⴰⵎⵖⴰ�
 
 A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=fr&d=z&q=uzzl%C9%A3) leads to *azzl*, "to run".
 
+### Subject dictionaries
+
+The home page opens six themed lists: law, mathematics, grammar and linguistics, education and school, media and politics, and computing. They gather words already in the dictionary by meaning. To add or remove a word, edit [`data/themes.csv`](data/themes.csv): the word in Latin script, the section (`law math grammar school media computing`) and `add` or `remove`. The rules are at the top of `scripts/themes.py`.
+
 ### Reading a result
 
 ![The verb kcm with its synonyms, other dialects, root family and conjugation](images/word-kcm.png)
@@ -80,6 +84,7 @@ Everything is plain JSON in [`docs/data`](docs/data).
 | `lex/<language>.json` | `[meaning number, [words]]` for each language |
 | `relations.json` | For each entry: synonyms, dialect matches, root family, opposites, words for a loan. Then the root families |
 | `examples.json` | Central Atlas examples with French translation, by entry number |
+| `themes.json` | For each subject, a list of `[entry number, sense number]` |
 | `verbs.json` | Conjugation tables |
 | `sentences.json` | Kabyle sentences with French translation and Tatoeba number |
 

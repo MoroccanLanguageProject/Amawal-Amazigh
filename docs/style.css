@@ -68,3 +68,10 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:8px;bor
 .e details{margin-top:10px}summary{cursor:pointer}.e summary{color:var(--mute);font-size:.9rem}.exs p{margin:8px 0}
 .b.loan{margin-inline-start:0;background:var(--chip);color:var(--mute);border:1px solid var(--line);unicode-bidi:plaintext}
 .like{margin:10px 0 4px;font-weight:600}.s .src{color:var(--mute);font-size:.8rem}
+/* Install as an app, update message */
+#app{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 14px;background:var(--chip);border:1px solid var(--line);border-radius:10px;font-size:.92rem}
+#app[hidden],#update[hidden]{display:none}#app p{margin:0;flex:1}#app button,#update button{min-height:44px;padding:0 16px;border-radius:8px;white-space:nowrap}
+#app .x{min-width:44px;padding:0;background:none;border:0;color:var(--mute);font-size:1.4rem}
+#update{position:fixed;z-index:5;inset-inline:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#142c55;color:#fff6e2;border:1px solid #e2b15c;border-radius:12px;box-shadow:0 6px 24px #0005}
+#update button{background:#e2b15c;color:#142c55;border:0}
+#app button:not(.x){background:var(--btn);color:var(--on);border-color:var(--btn);font-weight:600;cursor:pointer}

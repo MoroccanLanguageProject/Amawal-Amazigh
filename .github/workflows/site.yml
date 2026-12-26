@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/build_dictionary.py, data/amaniss.json, data/ircam_grammar.csv, data/ircam_media.csv, data/ircam_geology.csv, data/ircam_verbs.csv, data/ircam_patterns.json, data/ircam_new_grammar.csv, data/ircam_sentences.csv, data/animals.csv, data/ayt_wirra.csv, data/corrections.csv, .github/workflows/site.yml]
+    paths: [scripts/build_dictionary.py, data/amaniss.json, data/ircam_grammar.csv, data/ircam_media.csv, data/ircam_geology.csv, data/ircam_verbs.csv, data/ircam_patterns.json, data/ircam_new_grammar.csv, data/ircam_sentences.csv, data/animals.csv, data/ayt_wirra.csv, data/corrections.csv, scripts/build_app.py, scripts/sw_template.js, docs/app.js, docs/install.js, docs/style.css, docs/index.html, docs/sources.html, .github/workflows/site.yml]
 permissions:
   contents: write
   pages: write
@@ -23,13 +23,14 @@ jobs:
       - run: python scripts/build_dictionary.py
       - name: Check the size
         run: python -c "import json,os; n=json.load(open('docs/data/stats.json'))['entries']; print(n,'entries'); assert n >= int(os.environ['MIN_ENTRIES'])"
+      - run: python scripts/build_app.py        # offline copy and updates of the installed app
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data
+          git add docs/data docs/sw.js
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Rebuild dictionary data"
           git push

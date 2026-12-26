@@ -64,6 +64,15 @@ Borrowed words are left out of search results automatically, including those mar
 
 To correct an origin, add a line to [`data/corrections.csv`](data/corrections.csv): the word in Latin script, the dialect (`zgh tzm shi rif kab`, or `all`), the origin (`ar es fr la tr`, `loan` if unknown, or `amazigh`) and the source word if you know it. Corrections always win. Many loans are still unmarked, mostly in Tashelhit, Central Atlas and Standard Moroccan.
 
+### Install it on a phone
+
+The dictionary can be installed like an app. It then has its own icon and works without internet.
+
+- **Android:** open the site in Chrome and press **Install**, or choose **Install app** in the menu.
+- **iPhone, iPad:** open the site in Safari, tap **Share**, then **Add to Home Screen**.
+
+Open it once with internet and leave it open until it says it is ready. Updates arrive by themselves: only the changed files are downloaded.
+
 ### Link to a word
 
     https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=LANGUAGE&d=&q=WORD
@@ -94,6 +103,8 @@ for tifinagh, latin, pos, variety, source, plural, construct, senses, forms, ori
 ```
 
 ## Run it on your computer
+
+After changing a file in `docs`, run `python scripts/build_app.py`, or installed apps will not see the change. GitHub does it for you when you push.
 
     git clone https://github.com/MoroccanLanguageProject/Amawal-Amazigh
     cd Amawal-Amazigh

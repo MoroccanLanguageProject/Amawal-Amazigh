@@ -26,7 +26,7 @@ const FILES = {
 "data/lex/zh.json": "c460b1383a844822",
 "data/meanings.json": "bb09ff1194286ff6",
 "data/patterns.json": "3f6deb962ba80e68",
-"data/relations.json": "4023c53185fa5ed7",
+"data/relations.json": "a001821df9e4de99",
 "data/sentences.json": "2ed429c9836d4831",
 "data/stats.json": "5130dcdf9b6b4719",
 "data/verbs.json": "de1f1e61b0c107d8",

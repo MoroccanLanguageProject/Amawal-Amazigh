@@ -24,6 +24,9 @@ ENABLED = {
     "kaikki":  True,   # Wiktionary Tarifit, Tashelhit, Central Atlas (CC BY-SA); needs internet access to kaikki.org
     "wikt":    True,   # Wiktionary words via Open Multilingual Wordnet (CC BY-SA)
     "amaniss": True,   # Central Atlas-French, A. Amaniss, 2012 (permission reported by the maintainer), data/amaniss.json
+    "gram":    True,   # IRCAM/INALCO grammatical vocabulary, 2009, fr/ar/en, data/ircam_grammar.csv
+    "media":   True,   # IRCAM media vocabulary, 2008, fr/en, data/ircam_media.csv
+    "geol":    True,   # IRCAM geology lexicon, S. Kamel, 2006, fr, data/ircam_geology.csv
     "tafsut":  True,   # Kabyle maths lexicon, fr (CC BY 4.0)
     "oulhaj":  True,   # English-Tashelhit, L. Oulhaj (permission reported by the maintainer)
     "dallet":  True,   # Kabyle-French, J.-M. Dallet, 1982 (permission reported by the maintainer)
@@ -55,7 +58,7 @@ REPOS = {
     "verbs": "agnagay/Amazigh-conjugation-dataset", "wold": "lexibank/wold", "dallet_refs": "sferhah/DigitizedDallet"}
 # ====================================================================
 
-VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm"}
+VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm", "gram": "zgh", "media": "zgh", "geol": "zgh"}
 L2T = {"a":"ⴰ","b":"ⴱ","c":"ⵛ","č":"ⵞ","d":"ⴷ","ḍ":"ⴹ","e":"ⴻ","f":"ⴼ","g":"ⴳ","ǧ":"ⴵ","h":"ⵀ","ḥ":"ⵃ",
        "i":"ⵉ","j":"ⵊ","k":"ⴽ","l":"ⵍ","m":"ⵎ","n":"ⵏ","o":"ⵓ","p":"ⵒ","q":"ⵇ","ɣ":"ⵖ","r":"ⵔ","ṛ":"ⵕ",
        "s":"ⵙ","ṣ":"ⵚ","t":"ⵜ","ṭ":"ⵟ","u":"ⵓ","v":"ⵠ","w":"ⵡ","x":"ⵅ","y":"ⵢ","z":"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"}
@@ -242,6 +245,18 @@ def src_amaniss():
         root = x["root"].lower().translate(str.maketrans({"š": "c", "ġ": "ɣ", "ε": "ɛ", " ": "", ".": "", "e": "ɛ" if "ɛ" in w else "e"}))
         yield dict(t=to_tif(w), l=w, p=p, pl=to_tif(pl), m=[[g, "", ""] for g in x["m"]], root=root, sec=x["sec"], drv=x["drv"],
                    syn=x["syn"], ant=x["ant"], dial=x["dial"], ex=x["ex"], forms=", ".join(x["forms"][:3]) if p == "v" else "")
+
+def src_ircam(name):
+    """IRCAM subject vocabularies, one CSV line per word. borrowed_from is "fr:zinc" when the book records the borrowing, "fr?:film" when it was judged from the form."""
+    with (ROOT / "data" / f"ircam_{name}.csv").open(encoding="utf8", newline="") as f:
+        for r in csv.DictReader(f):
+            lang, _, word = r["borrowed_from"].partition(":")
+            yield dict(t=r["tifinagh"], l=r["word"], p=r["type"], pl=to_tif(r["plural"]), cs=to_tif(r["construct"]), forms=r["verb_forms"],
+                       m=[[r["french"], r["arabic"], r["english"]]], o=[lang.rstrip("?"), word, 1 if lang.endswith("?") else 2] if lang else None)
+
+def src_gram(): return src_ircam("grammar")
+def src_media(): return src_ircam("media")
+def src_geol(): return src_ircam("geology")
 
 def src_oulhaj():
     merged = collections.OrderedDict()
@@ -564,7 +579,9 @@ def main():
                 new = [[pieces(m[x], l) for x, l in enumerate(("fr", "ar", "en"))] for m in e["m"]]
                 if not any(n[x] & have[x] for n in new for x in range(3)): continue
                 b["m"] += [m for m, n in zip(e["m"], new) if any(n[x] - have[x] for x in range(3))]
-                b["p"] = b["p"] or e["p"]; b["pl"] = b.get("pl") or e.get("pl", "")
+                b["p"] = b["p"] or e["p"]; b["pl"] = b.get("pl") or e.get("pl", ""); b["cs"] = b.get("cs") or e.get("cs", ""); b["forms"] = b.get("forms") or e.get("forms", "")
+                sense = max(range(len(b["m"])), key=lambda j: sum(len(pieces(b["m"][j][x], l) & new[0][x]) for x, l in enumerate(("fr", "ar", "en"))))
+                b.setdefault("also", {}).setdefault(src, sense)       # the subject books keep their section after a merge
                 if e.get("o") and (not b.get("o") or b["o"][2] < e["o"][2]): b["o"] = e["o"]
                 return k
         key = (e["t"], e["p"], src)
@@ -578,7 +595,7 @@ def main():
         seen[key] = len(entries); near[e["t"], e["v"]].append(len(entries)); entries.append(e)
         return seen[key]
 
-    for name in ("dglai", "verbs", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "dallet"):
+    for name in ("dglai", "verbs", "gram", "media", "geol", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "dallet"):
         if ENABLED[name]:
             n = len(entries)
             for e in globals()["src_" + name]():

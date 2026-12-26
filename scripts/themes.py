@@ -1,5 +1,6 @@
 """Subject sections (law, mathematics...). Used by build_dictionary.py.
 
+Every word of a book listed in SOURCES joins its section. Other words are chosen by meaning.
 An entry joins a section when its meaning belongs to that subject in Princeton WordNet 3.0:
 either WordNet files the meaning under the subject, or it is a kind of one of the KINDS below.
 """
@@ -7,7 +8,7 @@ import csv, re, urllib.request, zipfile
 
 # ============================== CONFIG ==============================
 WORDNET_URL = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
-SECTIONS = ["law", "math", "grammar", "school", "media", "computing"]
+SECTIONS = ["law", "math", "grammar", "school", "media", "computing", "geology"]
 TOPICS = {      # subjects, as word.sense
     "law": "law.2 crime.1 government.? criminal_law.1 civil_law.1 roman_law.1 legislation.1 legislation.2 contract_law.1 case_law.1 military_law.1 law.6",
     "math": "mathematics.1 geometry.1 arithmetic.1 algebra.1 statistics.1 matrix_algebra.1",
@@ -15,6 +16,7 @@ TOPICS = {      # subjects, as word.sense
     "school": "education.1",
     "media": "politics.2 politics.1 television.1 broadcasting.1 broadcasting.2 broadcast_medium.1 publication.4 legislature.1 diplomacy.1 government.1",
     "computing": "computer_science.1 computer.1 programming.2 computer_graphics.1",
+    "geology": "geology.1 mineralogy.1 paleontology.1 seismology.1",
 }
 KINDS = {       # everything that is a kind of ...
     "law": "lawyer.1 court.1 crime.1 legal_document.1 judge.1 legal_action.1 criminal.1 law.1 law.2 punishment.1 lawsuit.1 trial.3 judgment.1 legal_right.1 contract.1 prison.1",
@@ -23,6 +25,7 @@ KINDS = {       # everything that is a kind of ...
     "school": "school.1 school.2 educator.1 student.1 educational_institution.1 course.1 examination.2 test.2 teaching.1 education.1 classroom.1 textbook.1 writing_implement.1 academic_degree.1 school_term.1 blackboard.1 notebook.1 lesson.1 homework.1 curriculum.1 academic_year.1",
     "media": "journalist.1 newspaper.1 press.1 broadcasting.1 broadcaster.1 politician.1 politician.2 political_party.1 election.1 legislature.1 head_of_state.1 diplomat.1 news.1 journalism.1 political_orientation.1 political_system.1 ministry.2 ministry.4 minister.2 magazine.1 vote.1 political_movement.1 parliament.1 citizen.1 autocracy.1 democracy.1",
     "computing": "computer.1 software.1 file.1 computer_network.1 computer_file.1 internet.1 web_site.1 website.1 computer_keyboard.1 peripheral.1 computer_user.1 programmer.1 computer_memory_unit.1 computer_circuit.1 database.1 programming_language.1 electronic_mail.1 computer_screen.1 printer.3 data.1 computer_science.1 password.1",
+    "geology": "rock.2 mineral.1 volcano.1 volcano.2 earthquake.1 geological_time.1 fossil.2 earth_science.1 gem.2 sedimentary_rock.1",
 }
 BLOCKED = {     # English words that usually mean something else ("belt" is not geometry): never enough on their own
     "grammar": "opposite, name, brand, so, new, modern, stem, root, form, loan, signature, mrs, mister, mr, designation, ending, hybrid, term, tense, expression",
@@ -31,6 +34,7 @@ BLOCKED = {     # English words that usually mean something else ("belt" is not 
     "school": "pupil, course, quill, primer, an, epi, demonstrator, tutor, instructor, test, academic, lecturer",
     "computing": "net, address, format, alphabet, catalogue, basic, list, menu, save, store, procedure, method, scroll, site, contents, table of contents, spool, command, statement, timetable, enumeration, typewriter, overwrite, file, disk, disc",
     "media": "party, labour, labor, king, layabout, idler, press, assassin, news, civilization, envoy, primary, interrogate, civilian, upheaval, appropriation, send, transmit, independent, freeman, sheet, rag, chancellor, glossy, paper, sovereign, update, congress",
+    "geology": "twin, twins, soul, person, individual, tremor",
 }
 KEYWORDS = {    # English glosses that always belong to a section
     "law": "justice, legal, illegal, witness, testimony, jury, accused, plaintiff, defendant, notary, evidence, complaint, tribunal, magistrate, jurisdiction, codification, legality",
@@ -40,12 +44,12 @@ KEYWORDS = {    # English glosses that always belong to a section
     "media": "radio, interview, journalism, editor, reporter, reportage, minister, ministry, president, politics, political, policy, elections, voter, senate, senator, embassy, propaganda, media, press conference, newsletter, advertisement, advertising, coalition, political party, government, communique, manifesto",
     "computing": "keyboard, printer, digital, digitization, computer, computing, hardware, software, programmer, online, download, upload, password, server, browser, database, algorithm, digitize, computerize, computerization, numerical, encoding, informatics",
 }
-SOURCES = {"tafsut": "math"}                        # whole sources that belong to one section
+SOURCES = {"tafsut": "math", "gram": "grammar", "media": "media", "geol": "geology"}                        # whole sources that belong to one section
 LABELS = {"grammar": r"\((n[ée]o\. )?gram\.?\)|\(ling\.?\)", "math": r"\(math[^)]*\)|\(g[ée]om[^)]*\)", "law": r"\((jur|dr)\.?\)|\(law\)", "computing": r"\(inform\.?\)|\(computer[^)]*\)"}
 # ====================================================================
 
 
-BLOCK = {s: {w.strip() for w in t.split(",")} for s, t in BLOCKED.items()}
+BLOCK = {s: {w.strip() for w in BLOCKED.get(s, "").split(",")} for s in SECTIONS}
 
 def wordnet_sections(zip_path):
     """meaning id -> set of sections, and word -> its main meaning for each part of speech"""
@@ -98,7 +102,8 @@ def classify(entries, enhits, zip_path, fixes):
     byword = {}
     for i, e in enumerate(entries):
         byword.setdefault(e["l"].lower(), []).append(i)
-        if e["s"] in SOURCES: out[SOURCES[e["s"]]].setdefault(i, 0)
+        for src, sense in {**e.get("also", {}), e["s"]: 0}.items():
+            if src in SOURCES: out[SOURCES[src]][i] = min(sense, out[SOURCES[src]].get(i, 99))
         for s, words in KEYWORDS.items():
             for j, m in enumerate(e["m"]):
                 if {re.sub(r"\([^)]*\)", "", g).strip().lower() for g in re.split("[,;]", m[2])} & {w.strip() for w in words.split(",")} \

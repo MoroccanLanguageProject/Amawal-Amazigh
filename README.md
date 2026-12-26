@@ -39,7 +39,7 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 
 ### Subject dictionaries
 
-The home page opens six themed lists: law, mathematics, grammar and linguistics, education and school, media and politics, and computing. They gather words already in the dictionary by meaning. To add or remove a word, edit [`data/themes.csv`](data/themes.csv): the word in Latin script, the section (`law math grammar school media computing`) and `add` or `remove`. The rules are at the top of `scripts/themes.py`.
+The home page opens seven themed lists: law, mathematics, grammar and linguistics, education and school, media and politics, computing, and geology. Grammar, media and geology hold the words of three IRCAM vocabularies. All lists also gather other words of the dictionary by meaning. To add or remove a word, edit [`data/themes.csv`](data/themes.csv): the word in Latin script, the section (`law math grammar school media computing geology`) and `add` or `remove`. The rules are at the top of `scripts/themes.py`.
 
 ### Reading a result
 
@@ -114,6 +114,8 @@ GitHub also rebuilds the data when that script changes, or from **Actions > Rebu
 
 `data/amaniss.json` comes from the PDF of the book, read by `scripts/import_amaniss.py`. The PDF itself is not in the repository.
 
+`data/ircam_grammar.csv`, `data/ircam_media.csv` and `data/ircam_geology.csv` hold the three IRCAM vocabularies, one word per line. To correct a word, edit its line; the dictionary rebuilds by itself. In `borrowed_from`, `fr:zinc` means the book records the borrowing and `fr?:film` means it was judged from the form.
+
 ## Licences
 
-The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM, Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.
+The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM general dictionary, Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. The three IRCAM vocabularies (grammar, media, geology) are © IRCAM: ask IRCAM before reusing them elsewhere. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.

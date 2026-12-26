@@ -12,21 +12,21 @@ const T = {
   count:s=>`${n(s.entries)} Tamazight entries, ${n(s.verbs)} conjugated verbs, ${n(s.roots)} root families, ${n(s.sentences)} Kabyle example sentences.`,
   exact:"Dictionary entries",partial:"Also found in",meaning:"Meaning",ok:"Cross-checked",warn:"Unverified",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",warnT:"Found through one pivot language only",
   none:q=>`No result for “${q}”. Check the spelling, or try the word in French, Arabic or English.`,ex:"Kabyle example sentences",pl:"plural",cs:"construct state",more:"Show more",loading:"Loading the dictionary…",err:"The dictionary could not be loaded. Check your connection and reload the page.",
-  syn:"Synonyms",ant:"Opposites",exs:"Examples",forms:"forms",dia:"In other dialects",root:"Same root",rootT:"Same consonants and a related meaning. From A. Amaniss where he gives the root, otherwise grouped automatically",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
+  orig:{ar:"Arabic",es:"Spanish",fr:"French",la:"Latin",tr:"Turkish","":""},loan:(l,w,s)=>l?`${s?"from ":"perhaps from "}${l}${w?": "+w:""}`:s?"borrowed":"perhaps borrowed",loanT:"Borrowing recorded by the source of this entry",loanP:"Not recorded by a source: guessed from its form and meaning, or because another dialect's word is a recorded loan",alt:"Words not marked as borrowed",hideL:"Hide borrowed words",hid:x=>`${n(x)} borrowed words hidden`,syn:"Synonyms",ant:"Opposites",exs:"Examples",forms:"forms",dia:"In other dialects",root:"Same root",rootT:"Same consonants and a related meaning. From A. Amaniss where he gives the root, otherwise grouped automatically",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
   v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Central Atlas",shi:"Tashelhit",kab:"Kabyle",rif:"Tarifit"},
  fr:{uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
   foot:"Gratuit et non commercial. Pour les sources écrites seulement en latin, le tifinagh est converti automatiquement.",
   count:s=>`${n(s.entries)} entrées tamazight, ${n(s.verbs)} verbes conjugués, ${n(s.roots)} familles de racines, ${n(s.sentences)} phrases d’exemple kabyles.`,
   exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",meaning:"Sens",ok:"Recoupé",warn:"Non vérifié",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",warnT:"Trouvé par une seule langue pivot",
   none:q=>`Aucun résultat pour « ${q} ». Vérifiez l’orthographe ou essayez le mot en français, arabe ou anglais.`,ex:"Phrases d’exemple kabyles",pl:"pluriel",cs:"état d’annexion",more:"Voir plus",loading:"Chargement du dictionnaire…",err:"Le dictionnaire n’a pas pu être chargé. Vérifiez la connexion et rechargez la page.",
-  syn:"Synonymes",ant:"Contraires",exs:"Exemples",forms:"formes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Mêmes consonnes et sens proche. D’après A. Amaniss quand il donne la racine, sinon regroupement automatique",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
+  orig:{ar:"l’arabe",es:"l’espagnol",fr:"le français",la:"le latin",tr:"le turc","":""},loan:(l,w,s)=>l?`${s?"de ":"peut-être de "}${l}${w?": "+w:""}`:s?"emprunt":"peut-être un emprunt",loanT:"Emprunt signalé par la source de cette entrée",loanP:"Non signalé par une source : supposé d’après la forme et le sens, ou parce que le mot est un emprunt attesté dans un autre parler",alt:"Mots non signalés comme emprunts",hideL:"Masquer les emprunts",hid:x=>`${n(x)} emprunts masqués`,syn:"Synonymes",ant:"Contraires",exs:"Exemples",forms:"formes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Mêmes consonnes et sens proche. D’après A. Amaniss quand il donne la racine, sinon regroupement automatique",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
   v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Atlas central",shi:"Tachelhit",kab:"Kabyle",rif:"Tarifit"},
  ar:{uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
   foot:"مجاني وغير تجاري. حُوِّلت الكلمات إلى تيفيناغ آليًا عندما يكون المصدر باللاتينية فقط.",
   count:s=>`${n(s.entries)} مدخل أمازيغي، ${n(s.verbs)} فعل مصرَّف، ${n(s.roots)} عائلة جذور، ${n(s.sentences)} جملة قبائلية.`,
   exact:"مداخل القاموس",partial:"ورد أيضًا في",meaning:"المعنى",ok:"متقاطع",warn:"غير مؤكَّد",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",warnT:"وُجد عبر لغة وسيطة واحدة فقط",
   none:q=>`لا توجد نتيجة لـ «${q}». تحقق من الإملاء أو جرّب الكلمة بالفرنسية أو العربية أو الإنجليزية.`,ex:"جمل قبائلية",pl:"الجمع",cs:"حالة الإلحاق",more:"عرض المزيد",loading:"جارٍ تحميل القاموس…",err:"تعذّر تحميل القاموس. تحقق من الاتصال وأعد تحميل الصفحة.",
-  syn:"مرادفات",ant:"أضداد",exs:"أمثلة",forms:"صيغ",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"الحروف الساكنة نفسها ومعنى قريب. نقلًا عن أ. أمانيس حين يذكر الجذر، وإلا فالتجميع آلي",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
+  orig:{ar:"العربية",es:"الإسبانية",fr:"الفرنسية",la:"اللاتينية",tr:"التركية","":""},loan:(l,w,s)=>l?`${s?"من ":"ربما من "}${l}${w?": "+w:""}`:s?"مقترضة":"ربما مقترضة",loanT:"اقتراض مسجَّل في مصدر هذا المدخل",loanP:"غير مسجَّل في مصدر: مُستنتج من شكل الكلمة ومعناها أو لأنه مقترض في لهجة أخرى",alt:"كلمات غير موسومة بالاقتراض",hideL:"إخفاء الكلمات المقترضة",hid:x=>`${n(x)} كلمة مقترضة مخفية`,syn:"مرادفات",ant:"أضداد",exs:"أمثلة",forms:"صيغ",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"الحروف الساكنة نفسها ومعنى قريب. نقلًا عن أ. أمانيس حين يذكر الجذر، وإلا فالتجميع آلي",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
   v:"فعل",n:"اسم",a:"صفة",r:"ظرف",zgh:"الأمازيغية المعيارية المغربية",tzm:"الأطلس المتوسط",shi:"تاشلحيت",kab:"القبائلية",rif:"تاريفيت"}};
 const L2T={a:"ⴰ",b:"ⴱ",c:"ⵛ","č":"ⵞ",d:"ⴷ","ḍ":"ⴹ",e:"ⴻ",f:"ⴼ",g:"ⴳ","ǧ":"ⴵ",h:"ⵀ","ḥ":"ⵃ",i:"ⵉ",j:"ⵊ",k:"ⴽ",l:"ⵍ",m:"ⵎ",n:"ⵏ",o:"ⵓ",p:"ⵒ",q:"ⵇ","ɣ":"ⵖ",r:"ⵔ","ṛ":"ⵕ",s:"ⵙ","ṣ":"ⵚ",t:"ⵜ","ṭ":"ⵟ",u:"ⵓ",v:"ⵠ",w:"ⵡ",x:"ⵅ",y:"ⵢ",z:"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"};
 const T2L={}; for(const k in L2T) if(!"oţḷ".includes(k)) T2L[L2T[k]]=k;
@@ -63,10 +63,13 @@ async function lexMap(c){const L=await lex(c);return D["map_"+c]??=new Map(L)}
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const rtl=l=>l==="ar"||l==="fa"?"rtl":"ltr";
 function word(txt,l){const s=el("span","",txt);s.lang=l;s.dir=rtl(l);return s}
+const loan=i=>{const o=D.entries[i][9];return o&&o[0]!=="ber"?o[2]:0};      // 0 no, 1 perhaps, 2 recorded
+let hideLoans=store.get("hideLoans")==="1";
 function card(i,conf,extra){
-  const [tif,lat,pos,v,,pl,cs,senses,forms]=D.entries[i], c=el("article","e"), w=el("div","w");
+  const [tif,lat,pos,v,,pl,cs,senses,forms,o]=D.entries[i], c=el("article","e"), w=el("div","w");
   const a=el("span","t",tif);a.lang="zgh";a.dir="ltr";const b=el("span","l",lat);b.dir="ltr";w.append(a,b);
   w.append(el("span","i",[t[pos],t[v]].filter(Boolean).join(" · ")));
+  if(loan(i)){const x=el("span","b loan",t.loan(t.orig[o[0]]??"",o[1],o[2]>1));x.title=o[2]>1?t.loanT:t.loanP;w.append(x)}
   if(conf){const x=el("span","b "+(conf>1?"ok":"warn"),conf>1?t.ok:t.warn);x.title=conf>1?t.okT:t.warnT;w.append(x)}
   c.append(w);
   const inf=[forms&&`${t.forms}: ${forms}`,pl&&`${t.pl}: ${pl} (${[...pl].map(x=>T2L[x]||x).join("")})`,cs&&`${t.cs}: ${cs} (${[...cs].map(x=>T2L[x]||x).join("")})`].filter(Boolean);
@@ -89,7 +92,8 @@ function chip(i,note){const e=D.entries[i],b=el("button","chip");b.type="button"
   b.title=[...new Set(e[7].map(m=>m[PIVOTS[ui]]||m[2]||m[0]||m[1]))].slice(0,3).join(" ; ");
   b.onclick=()=>{rev=true;$("q").value=e[0];paint();search();scrollTo({top:0})};return b}
 function relations(i,c){
-  const [s,d,r,a]=D.rel[0][i], add=(label,kids,title)=>{const p=el("div","rel"),h=el("span","rl",label);if(title)h.title=title;p.append(h,...kids);c.append(p)};
+  const [s,d,r,a,nat]=D.rel[0][i], add=(label,kids,title)=>{const p=el("div","rel"),h=el("span","rl",label);if(title)h.title=title;p.append(h,...kids);c.append(p)};
+  if(nat)add(t.alt,nat.map(o=>chip(o,t[D.entries[o][3]])));
   if(s)for(const [j,os] of s){if(j<0){add(t.syn,os.map(o=>chip(o)));continue}const m=D.entries[i][7][j],g=(m[PIVOTS[ui]]||m[0]||m[2]||m[1]);const x=s.length>1||D.entries[i][7].length>1?`${t.syn} (${g.length>40?g.slice(0,38)+"…":g})`:t.syn;add(x,os.map(o=>chip(o)))}
   if(a)add(t.ant,a.map(o=>chip(o)));
   if(d)add(t.dia,d.map(o=>chip(o,t[D.entries[o][3]])));
@@ -115,23 +119,24 @@ function list(items,make){const box=document.createDocumentFragment();let at=0;c
 
 async function fromLang(q,out){
   const f=fold(q).replace(ART[lang]||/^$/,"");let any=false;
-  const shown=new Set();
+  const shown=new Set();let hidden=0;const note=()=>{if(hidden)out.append(el("p","i",t.hid(hidden)))};
   if(lang in PIVOTS){
     const k=PIVOTS[lang],ex=[],pa=[],re=new RegExp("(^|[^\\p{L}])"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u");
     D.entries.forEach((e,i)=>{let best=0;e[7].forEach((m,j)=>{if(!m[k])return;const ps=parts(m[k],lang);
       const p=ps.indexOf(f);if(p>=0)best=Math.max(best,100-10*Math.min(j,4)-Math.min(p,5));else if(re.test(fold(m[k])))best=Math.max(best,1)});
-      if(best>1)ex.push([i,best]);else if(best)pa.push([i,best])});
+      if(best&&hideLoans&&loan(i)){hidden++;return}
+      if(best>1)ex.push([i,best-12*loan(i)]);else if(best)pa.push([i,best])});
     ex.sort((a,b)=>b[1]-a[1]);
     if(ex.length){any=true;out.append(el("h2","",t.exact),list(ex,x=>card(x[0])));ex.forEach(x=>shown.add(x[0]))}
     if(pa.length){any=true;const d=el("details");d.open=!ex.length;d.append(el("summary","",`${t.partial} (${n(pa.length)})`),list(pa,x=>card(x[0])));out.append(d)}
-    if(lang==="en"||any)return any;
+    note();if(lang==="en"||any||hidden)return any||hidden>0;
   }
   const L=await lex(lang), hit=[];
   for(const [k,ws] of L){const p=ws.findIndex(w=>fold(w)===f);if(p>=0)hit.push([k,p])}
   if(!hit.length)return any;
   const [en,fr,ar]=await Promise.all(["en","fr","ar"].map(lexMap));
   // Meanings that reach the same words are shown once; confirmed ones come first.
-  const groups=hit.map(([k,p])=>({k,p,links:D.meanings[k]})).sort((a,b)=>b.links[0][1]-a.links[0][1]||a.p-b.p||a.k-b.k);
+  const groups=hit.map(([k,p])=>({k,p,links:D.meanings[k].filter(x=>!(hideLoans&&loan(x[0])&&++hidden))})).filter(g=>g.links.length).sort((a,b)=>b.links[0][1]-a.links[0][1]||a.p-b.p||a.k-b.k);
   const sig=new Set(), use=groups.filter(g=>{const s=g.links.map(x=>x[0]).sort().join();if(sig.has(s))return false;sig.add(s);return true});
   out.append(list(use,g=>{const s=el("section"),h=el("h2","",t.meaning+": ");
     const lab=[["en",en],["fr",fr],["ar",ar]].filter(x=>x[1].has(g.k));
@@ -140,7 +145,7 @@ async function fromLang(q,out){
     (good.length?good:weak).forEach(([i,c])=>s.append(card(i,c)));
     if(good.length&&weak.length){const d=el("details");d.append(el("summary","",`${t.warn} (${n(weak.length)})`));weak.forEach(([i,c])=>d.append(card(i,c)));s.append(d)}
     return s}));
-  return true;
+  note();return true;
 }
 async function fromAmz(q,out){
   const f=amz(q);if(!f)return false;const r=[], strict=q.normalize("NFC").toLowerCase();
@@ -190,7 +195,9 @@ async function suggest(){
   else{const f=fold(q);for(const [,ws] of await lex(lang)){for(const w of ws)if(out.length<8&&fold(w).startsWith(f)&&!out.includes(w))out.push(w);if(out.length>7)break}}
   $("sug").replaceChildren(...out.map(w=>{const o=el("option");o.value=w;return o}));
 }
+$("hideLoans").onchange=e=>{hideLoans=e.target.checked;store.set("hideLoans",hideLoans?"1":"0");search(false)};
 function paint(){
+  $("hideLoans").checked=hideLoans;$("loanRow").hidden=rev;
   t=T[ui];document.documentElement.lang=ui;document.documentElement.dir=rtl(ui);
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   $("ui").value=ui;$("lang").value=lang;$("lang").setAttribute("aria-label",LANGS[lang]);

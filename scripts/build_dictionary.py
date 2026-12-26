@@ -3,7 +3,7 @@
 Run:  python scripts/build_dictionary.py
 Needs: Python 3.10+, git. No other packages.
 """
-import collections, csv, json, re, subprocess, unicodedata, urllib.parse, urllib.request
+import collections, csv, difflib, json, re, subprocess, unicodedata, urllib.parse, urllib.request
 from pathlib import Path
 
 # ============================== CONFIG ==============================
@@ -32,6 +32,8 @@ MAX_ENTRIES_PER_MEANING = 12
 MAX_SYNONYMS = 12
 MIN_SYNONYM_SCORE = 0.9          # 3.0 = identical glosses in French, Arabic and English
 MAX_DIALECT_MATCHES = 8
+MAX_ALTERNATIVES = 8            # words offered in place of a loan
+MIN_LOAN_CONSONANTS = 3         # shared consonants needed to suspect an Arabic loan
 MAX_FAMILY = 24                 # words shown for one root
 MAX_POLYSEMY_SINGLE_PIVOT = 3   # one pivot is trusted only if its word has <= this many meanings
 
@@ -46,7 +48,7 @@ REPOS = {
     "dglai": "madinal/amazigh-dictionary", "ahansal": "Lakhouane-Mehdi/awal-dictionary-source",
     "oulhaj": "madinal/english-amazigh-dictionary", "tiwizi": "kabylesystem/tiwizi",
     "tafsut": "az-dhb/kabyle-wordle", "omw": "omwn/omw-data",
-    "verbs": "agnagay/Amazigh-conjugation-dataset", "wold": "lexibank/wold"}
+    "verbs": "agnagay/Amazigh-conjugation-dataset", "wold": "lexibank/wold", "dallet_refs": "sferhah/DigitizedDallet"}
 # ====================================================================
 
 VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm"}
@@ -156,7 +158,10 @@ def src_wold():
     names = {r["ID"]: r["Name"] for r in csv.DictReader((base / "parameters.csv").open(encoding="utf8"))}
     swap = [("đ’", "ḍ"), ("t’", "ṭ"), ("z’", "ẓ"), ("s’", "ṣ"), ("r’", "ṛ"), ("ā’", "ar"), ("ā", "ar"), ("ŧ", "t"), ("đ", "d"),
             ("ƀ", "b"), ("ř", "l"), ("ə", "e"), ("š", "c"), ("ž", "j"), ("ħ", "ḥ"), ("ʕ", "ɛ"), ("ç", "k"), ("ŋ", "n"), ("ʔ", ""), ("’", ""), ("‘", "")]
-    merged = collections.OrderedDict()
+    donors = collections.defaultdict(list)
+    for b in csv.DictReader((base / "borrowings.csv").open(encoding="utf8")):
+        donors[b["Target_Form_ID"]].append((b["Source_relation"] != "immediate", donor_code(b["Source_languoid"]), b["Source_word"]))
+    merged, origin = collections.OrderedDict(), {}
     for x in csv.DictReader((base / "forms.csv").open(encoding="utf8")):
         if x["Language_ID"] != "TarifiytBerber": continue
         en = re.sub(r"\(\d+\)$", "", names[x["Parameter_ID"]]).strip()
@@ -166,8 +171,18 @@ def src_wold():
         w = re.sub(r"\([^)]*\)|[=?.-]", "", w).strip()
         if w and len(w.split()) <= 4 and re.fullmatch(r"[a-zɣɛḥḍṭṣṛẓčǧ ]+", w):
             merged.setdefault((w, p), []).append(re.sub("^the ", "", en))
+            grade = x["Borrowed"][:1]
+            if grade in "123":                            # clearly, probably, perhaps borrowed
+                _, code, word = min(donors.get(x["ID"]) or [(0, "", "")], key=lambda d: d[0])
+                if code != "ber": origin[w, p] = [code, word, 1 if grade == "3" else 2]
+            elif grade in "45": origin.setdefault((w, p), ["ber", "", 2])
     for (w, p), ens in merged.items():
-        yield dict(t=to_tif(w), l=w, p=p, m=[["", "", e] for e in dict.fromkeys(ens)])
+        yield dict(t=to_tif(w), l=w, p=p, m=[["", "", e] for e in dict.fromkeys(ens)], o=origin.get((w, p)))
+
+DONORS = [("arab", "ar"), ("spanish", "es"), ("french", "fr"), ("latin", "la"), ("turk", "tr"), ("berber", "ber")]
+
+def donor_code(name):
+    return next((c for k, c in DONORS if k in name.lower()), "")
 
 FORM_OF = re.compile(r"\b(state|plural|singular|participle|imperative|aorist|perfective|imperfective|spelling|alternative form) of \S+( \(.*\))?\.?$")
 
@@ -198,7 +213,13 @@ def src_kaikki():
             if not t and not l or re.search("^-|-$", t or l): continue      # affixes
             if "ř" in t + l: l = (l or to_lat(t)).replace("ř", "l"); t = to_tif(l)   # same spelling as src_wold
             pl = next((nfc(f["form"]) for f in x.get("forms", []) if f.get("tags") == ["plural"]), "")
-            yield dict(t=t or to_tif(l), l=l or to_lat(t), p=p, v=code, pl=to_tif(pl.replace("ř", "l")) if pl != "-" else "",
+            o = None
+            for tpl in x.get("etymology_templates", []):
+                a = tpl.get("args", {}); src = a.get("2", "")
+                if re.fullmatch(r"l?bor\+?|slbor|ubor|der\+?|uder\+?|inh\+?", tpl.get("name", "")):
+                    lang = "ar" if re.match(r"ar(-|$)|ary$|arq$|xaa$|aao$", src) else {"es": "es", "fr": "fr", "la": "la", "ota": "tr", "ber-pro": "ber", "ber": "ber"}.get(src, "")
+                    if lang: o = [lang, a.get("3", "") if lang != "ber" else "", 2]; break
+            yield dict(o=o, t=t or to_tif(l), l=l or to_lat(t), p=p, v=code, pl=to_tif(pl.replace("ř", "l")) if pl != "-" else "",
                        m=[["", "", ("to " if p == "v" and not g.startswith("to ") else "") + g] for g in en])
 
 def src_tafsut():
@@ -235,6 +256,19 @@ def src_oulhaj():
 def src_dallet():
     """Kabyle. Phonetic marks (labialised, affricate, spirant letters) are written back in the usual spelling."""
     marks = str.maketrans({"ʷ": "", "ᵂ": "", "ţ": "t", "ġ": "g", "ḋ": "d", "ḱ": "k", "ḃ": "b", "ṫ": "t", "ž": "z", "ż": "ẓ", "ċ": "c"})
+    refs = {}
+    def walk(node):                                       # Dallet's own etymological notes
+        if isinstance(node, dict):
+            if "meanings" in node:
+                note = " | ".join(node.get("etymologicalReferences") or [])
+                # "ar.", and B. = Beaussier, K. = Kazimirski, both dictionaries of Arabic
+                lang = "ar" if re.search(r"\bar\b|(^|\W)[BK]\.?(\W|$)", note) else "fr" if re.match("fr\\b", note) else "la" if re.match("lat\\b", note) else "tr" if "turc" in note else ""
+                for name in [node.get("name")] + (node.get("dalletNames") or []):
+                    if name and lang: refs.setdefault(nfc(name), [lang, "", 1 if "?" in note else 2])
+            for v in node.values(): walk(v)
+        elif isinstance(node, list):
+            for v in node: walk(v)
+    walk(load(repo("dallet_refs") / "DigitizedDallet/wwwroot/dictionary.json"))
     for x in load(repo("tiwizi") / "data/dict.json"):
         w = nfc(x["w"]).lower().translate(marks)
         if not re.fullmatch(r"[a-zɣɛḥḍṭṣṛẓčǧ]+(['’ -][a-zɣɛḥḍṭṣṛẓčǧ]+)*", w): continue
@@ -249,7 +283,7 @@ def src_dallet():
         infinitive = bool(re.search(r"(er|ir|re|oir)$", first)) or head.startswith(("Se ", "S'", "S’"))
         nominal = bool(re.match(r"[aiutl]", w))
         p = "v" if infinitive and not nominal else "n" if nominal and not infinitive else ""
-        yield dict(t=to_tif(w), l=w, p=p, m=m)
+        yield dict(t=to_tif(w), l=w, p=p, m=m, o=refs.get(nfc(x["w"])))
 
 # ------------------------------ relations ------------------------------
 
@@ -285,6 +319,57 @@ def skeletons(e):
         if k != out[0][0]: out.append((k, tag))
     return [(k, t) for k, t in out if 2 <= len(k) <= 5]
 
+AR2C = {"ب":"b","ت":"t","ث":"t","ج":"j","ح":"ḥ","خ":"x","د":"d","ذ":"d","ر":"r","ز":"z","س":"s","ش":"c","ص":"s","ض":"T","ط":"T",
+        "ظ":"T","ع":"ɛ","غ":"ɣ","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h"}
+TZ2C = {"ḍ":"T","ṭ":"T","ṣ":"s","ẓ":"z","ṛ":"r","ḷ":"l","č":"c","ǧ":"j","v":"b"}
+
+def squeeze(s):
+    return re.sub(r"(.)\1+", r"\1", s)
+
+def arabic_shape(word):
+    return squeeze("".join(AR2C.get(c, "") for c in norm_ar(word)))
+
+def amazigh_shapes(word):
+    """Consonants of a word, with and without the feminine t...t and the Arabic article l-."""
+    forms = {word}
+    if re.fullmatch(r"t.+t", word): forms |= {word[1:-1], word[1:]}
+    if re.fullmatch(r"(l|(.)\2).+t", word): forms.add(word[:-1])
+    forms |= {f[1:] for f in list(forms) if f.startswith("l")}
+    return {squeeze("".join(TZ2C.get(c, c) for c in f if c not in "aeiouwyʷ")) for f in forms}
+
+def international(e, shapes):
+    """True for words such as cholera or Eritrea, which look alike in Arabic and in European languages."""
+    for m in e["m"]:
+        for w in pieces(m[0], "fr") | pieces(m[2], "en"):
+            w = unicodedata.normalize("NFD", w).encode("ascii", "ignore").decode()
+            for a, b in (("ch", "k"), ("ph", "f"), ("th", "t"), ("qu", "k"), ("x", "ks"), ("c", "k"), ("p", "b"), ("v", "f"), ("g", "j")): w = w.replace(a, b)
+            w = squeeze(re.sub("[aeiouyhw]", "", re.sub("[^a-z]", "", w)))
+            if len(w) >= 2 and any(difflib.SequenceMatcher(None, w, s.replace("T", "t").replace("ɣ", "j").replace("q", "k").replace("c", "k")).ratio() >= 0.66 for s in shapes): return True
+    return False
+
+def find_loans(entries, arabic):
+    """Mark likely Arabic loans: the word has the same consonants as an Arabic word of the same meaning."""
+    known = collections.defaultdict(list)
+    fold = lambda w: re.sub("[eʷ' -]", "", w)
+    st = [set().union(*map(stems, e["m"])) for e in entries]
+    for i, e in enumerate(entries):
+        if e.get("o"): known[fold(e["l"])].append(i)
+    for i, e in enumerate(entries):
+        if e.get("o") or " " in e["l"]: continue
+        shapes = amazigh_shapes(e["l"])
+        words = set(arabic.get(i, ())) | {w for m in e["m"] for w in pieces(m[1], "ar")}
+        article = e["p"] != "v" and re.match(r"l|(.)\1", e["l"])      # l- or its assimilated form (dd-, ss-...)
+        need = MIN_LOAN_CONSONANTS - bool(article)
+        hit = next((w for w in sorted(words) if " " not in w and len(arabic_shape(w)) >= need and arabic_shape(w) in shapes), None)
+        if hit and not international(e, shapes): e["o"] = ["ar", hit, 1]; continue
+        # Amazigh nouns start with a vowel or t; a noun starting with l- carries the Arabic article
+        if e["p"] == "n" and re.match(r"l[^aeiuo]", e["l"]) and not any(m[0][:1].isupper() and e["s"] != "amaniss" and e["s"] != "dallet" for m in e["m"]): e["o"] = ["", "", 1]; continue
+        for k in known.get(fold(e["l"]), ()):             # the same word is documented elsewhere
+            if st[k] & st[i] and entries[k]["o"][0] != "ber": e["o"] = [*entries[k]["o"][:2], 1]; break
+
+def is_loan(e):
+    return bool(e.get("o")) and e["o"][0] != "ber"
+
 def relations(entries):
     n = len(entries); rel = [dict() for _ in range(n)]
     # Synonyms: one sense of each word shares a gloss in at least two pivot languages.
@@ -319,8 +404,22 @@ def relations(entries):
                         if b["v"] and e["v"] and b["v"] != e["v"] and len(glo[o][oj][k]) <= 3 and (b["p"] == e["p"] or not b["p"] or not e["p"]) \
                            and (k == 0 or (e["p"] == "v") == e["m"][j][2].startswith("to ") | (e["p"] == "v" and e["v"] == "zgh")):
                             dia[o] += 1 / (1 + j + oj)
+        if is_loan(e):                                    # words with this meaning that are not marked as loans
+            alt = collections.Counter(dia)
+            for (o, j), sc in syn[i].items(): alt[o] += sc
+            for j, s in enumerate(senses):
+                for k in (0, 2):
+                    for g in pieces(re.split(r"[,;.]", e["m"][j][k])[0], ("fr", "ar", "en")[k]):
+                        for (o, oj) in by[k, g] if len(by[k, g]) <= 90 else ():
+                            b = entries[o]
+                            if b["v"] == e["v"] and o != i and len(glo[o][oj][k]) <= 3 and (b["p"] == e["p"] or not b["p"] or not e["p"]): alt[o] += 1.5 / (1 + j + oj)
+            seen, best = {e["t"]}, []
+            for o, sc in sorted(alt.items(), key=lambda x: (-(entries[x[0]]["v"] == e["v"]), -bool(entries[x[0]].get("o")), -x[1])):
+                if is_loan(entries[o]) or entries[o]["t"] in seen or " " in entries[o]["l"]: continue
+                seen.add(entries[o]["t"]); best.append(o)
+            if best: rel[i]["n"] = best[:MAX_ALTERNATIVES]
         seen, best = set(), []
-        for o, _ in dia.most_common():
+        for o, _ in sorted(dia.items(), key=lambda x: (is_loan(entries[x[0]]), -x[1])):
             if (entries[o]["t"], entries[o]["v"]) in seen or any(o == q for q, _ in syn[i]): continue
             seen.add((entries[o]["t"], entries[o]["v"])); best.append(o)
         if best: rel[i]["d"] = best[:MAX_DIALECT_MATCHES]
@@ -367,8 +466,8 @@ def relations(entries):
             ids[key] = len(families); families.append([f["k"], members[:MAX_FAMILY]])
         rel[i]["r"] = ids[key]
     author_relations(entries, rel, families, st)
-    stats = {k: sum(k in x for x in rel) for k in "sdra"}
-    return [[x.get("s", 0), x.get("d", 0), x.get("r", -1), x.get("a", 0)] for x in rel], families, stats
+    stats = {k: sum(k in x for x in rel) for k in "sdran"}
+    return [[x.get("s", 0), x.get("d", 0), x.get("r", -1), x.get("a", 0), x.get("n", 0)] for x in rel], families, stats
 
 def author_relations(entries, rel, families, st):
     """Relations stated by an author come before the computed ones."""
@@ -484,12 +583,20 @@ def main():
                     support[syn][add(e, "wikt")] = {"wikt", "direct"}
         print(f"wikt     {len(entries) - n:6} entries")
 
+    arabic = collections.defaultdict(set)
+    for s, who in support.items():
+        for i, p in who.items():
+            arabic[i].update(lex["arb"].get(s, ()))        # every possible meaning: the consonants must match too
+    find_loans(entries, arabic)
+    loans = collections.Counter((e["v"], e["o"][0] if e.get("o") else "", e["o"][2] if e.get("o") else 0) for e in entries)
+    print("origins:", {str(k): v for k, v in sorted(loans.items())})
+
     syns, lexout = [], {c: [] for c in LANGS}
     stats = collections.Counter()
     for s in sorted(support):
         links = [(i, len(p)) for i, p in support[s].items() if len(p) >= 2 or (s, i) in weak]
         if not links: continue
-        links.sort(key=lambda x: (-x[1], rank.get((s, x[0]), 1))); links = links[:MAX_ENTRIES_PER_MEANING]
+        links.sort(key=lambda x: (x[1] < 2, is_loan(entries[x[0]]), -x[1], rank.get((s, x[0]), 1))); links = links[:MAX_ENTRIES_PER_MEANING]
         k = len(syns)
         syns.append([[i, min(n, 3)] for i, n in links])
         stats["meanings"] += 1; stats["confirmed"] += links[0][1] >= 2
@@ -499,12 +606,12 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True); (OUT_DIR / "lex").mkdir(exist_ok=True)
     def dump(name, obj):
         (OUT_DIR / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
-    dump("entries.json", [[e["t"], e["l"], e["p"], e["v"], e["s"], e.get("pl", ""), e.get("cs", ""), e["m"], e.get("forms", "")] for e in entries])
+    dump("entries.json", [[e["t"], e["l"], e["p"], e["v"], e["s"], e.get("pl", ""), e.get("cs", ""), e["m"], e.get("forms", ""), e.get("o") or 0] for e in entries])
     dump("meanings.json", syns)
     for c in LANGS: dump(f"lex/{c}.json", lexout[c])
     rel, families, rstats = relations(entries)
     families_used = {x[2] for x in rel} - {-1}
-    print("synonyms, dialect matches, root families, antonyms:", rstats, len(families_used), "roots")
+    print("synonyms, dialect matches, root families, antonyms, words for loans:", rstats, len(families_used), "roots")
     dump("examples.json", {i: e["ex"] for i, e in enumerate(entries) if e.get("ex")})
     nverbs = 0
     if ENABLED["verbs"]:

@@ -48,12 +48,18 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 | **Cross-checked** | At least two of French, Arabic and English agree, or Wiktionary lists the word |
 | **Unverified** | Only one language supports the link. Check it before you rely on it |
 | **Opposites**, **Examples** | Given by Ali Amaniss for Central Atlas words. Examples are translated into French |
+| **from Arabic**, **perhaps from Arabic** | A loan recorded by the source, or one guessed from form and meaning |
+| **Words not marked as borrowed** | For a loan, other words with the same meaning, its own dialect first |
 | **Synonyms** | Words with the same meaning, grouped by sense |
 | **In other dialects** | The same meaning in Tarifit, Tashelhit, Central Atlas or Kabyle |
 | **Same root** | Words sharing consonants and a related meaning. Central Atlas roots come from Ali Amaniss. Click any word to open it |
 | **Conjugation** | Full verb table in both scripts |
 
 Most synonyms and roots, and all cross-checks, are computed automatically. No linguist has reviewed them, so mistakes remain. Please [report wrong entries](https://github.com/MoroccanLanguageProject/Amawal-Amazigh/issues).
+
+### Borrowed words
+
+Loans are marked, not removed, because people use them. Other words with the same meaning are listed before them where possible. Tick **Hide borrowed words** to leave loans out of a search. Many loans are still unmarked, mostly in Tashelhit, Central Atlas and Standard Moroccan.
 
 ### Link to a word
 
@@ -67,10 +73,10 @@ Everything is plain JSON in [`docs/data`](docs/data).
 
 | File | Content |
 |---|---|
-| `entries.json` | One row per word: Tifinagh, Latin, part of speech, variety, source, plural, construct state, senses as `[French, Arabic, English]`, then verb forms when known |
+| `entries.json` | One row per word: Tifinagh, Latin, part of speech, variety, source, plural, construct state, senses as `[French, Arabic, English]`, verb forms when known, then origin as `[language, source word, certainty]`, or 0 |
 | `meanings.json` | For each meaning, a list of `[entry number, confidence]`. Confidence 1 is unverified, 2 or 3 is cross-checked |
 | `lex/<language>.json` | `[meaning number, [words]]` for each language |
-| `relations.json` | For each entry: synonyms, dialect matches, root family, opposites. Then the root families |
+| `relations.json` | For each entry: synonyms, dialect matches, root family, opposites, words for a loan. Then the root families |
 | `examples.json` | Central Atlas examples with French translation, by entry number |
 | `verbs.json` | Conjugation tables |
 | `sentences.json` | Kabyle sentences with French translation and Tatoeba number |
@@ -78,7 +84,7 @@ Everything is plain JSON in [`docs/data`](docs/data).
 ```python
 import json
 entries = json.load(open("docs/data/entries.json", encoding="utf8"))
-for tifinagh, latin, pos, variety, source, plural, construct, senses, forms in entries:
+for tifinagh, latin, pos, variety, source, plural, construct, senses, forms, origin in entries:
     if latin == "kcm":
         print(tifinagh, variety, senses)
 ```

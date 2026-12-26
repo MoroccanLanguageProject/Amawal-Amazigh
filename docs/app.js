@@ -49,7 +49,7 @@ function fold(s){
 const ART={fr:/^(le |la |les |un |une |des |l'|se |s'|du |de la )/,en:/^(to be |to |a |an |the )/,ar:/^ال(?=..)/};
 const parts=(g,l)=>fold(g.replace(/\([^)]*\)|\[[^\]]*\]/g," ")).split(/[,;/|،؛.]/).map(x=>x.trim().replace(ART[l],"")).filter(Boolean);
 
-const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
+const get=async u=>{const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw Error(u);return r.json()};
 const once={}; const data=(k,u)=>once[k]??=get(u).then(d=>D[k]=d).catch(e=>{delete once[k];throw e});
 async function base(){
   await Promise.all([data("entries","data/entries.json"),data("meanings","data/meanings.json"),data("rel","data/relations.json"),data("ex","data/examples.json")]);
@@ -125,8 +125,8 @@ async function fromLang(q,out){
     D.entries.forEach((e,i)=>{let best=0;e[7].forEach((m,j)=>{if(!m[k])return;const ps=parts(m[k],lang);
       const p=ps.indexOf(f);if(p>=0)best=Math.max(best,100-10*Math.min(j,4)-Math.min(p,5));else if(re.test(fold(m[k])))best=Math.max(best,1)});
       if(best&&hideLoans&&loan(i)){hidden++;return}
-      if(best>1)ex.push([i,best-12*loan(i)]);else if(best)pa.push([i,best])});
-    ex.sort((a,b)=>b[1]-a[1]);
+      if(best>1)ex.push([i,best]);else if(best)pa.push([i,best])});
+    ex.sort((a,b)=>!!loan(a[0])-!!loan(b[0])||b[1]-a[1]);          // borrowed words after the others
     if(ex.length){any=true;out.append(el("h2","",t.exact),list(ex,x=>card(x[0])));ex.forEach(x=>shown.add(x[0]))}
     if(pa.length){any=true;const d=el("details");d.open=!ex.length;d.append(el("summary","",`${t.partial} (${n(pa.length)})`),list(pa,x=>card(x[0])));out.append(d)}
     note();if(lang==="en"||any||hidden)return any||hidden>0;

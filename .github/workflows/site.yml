@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/build_dictionary.py, data/amaniss.json, .github/workflows/site.yml]
+    paths: [scripts/build_dictionary.py, data/amaniss.json, data/corrections.csv, .github/workflows/site.yml]
 permissions:
   contents: write
   pages: write

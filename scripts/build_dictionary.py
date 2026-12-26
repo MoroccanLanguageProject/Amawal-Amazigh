@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = ROOT / "sources_cache"        # downloads (ignored by git)
 OUT_DIR = ROOT / "docs" / "data"
+CORRECTIONS = ROOT / "data" / "corrections.csv"     # origins fixed by hand, always win
 
 # Switch a source on only when you have the right to republish it.
 ENABLED = {
@@ -111,7 +112,7 @@ def src_ahansal():
     merged = collections.OrderedDict()
     for x in load(repo("ahansal") / "src/data/dictionary.json"):
         if x["section"] == "God Phrases": continue
-        en = nfc(x["english"]).replace(", ", " – "); p = "v" if en.startswith("to ") else ""
+        en = nfc(x["english"]).replace("*", "").replace(", ", " – "); p = "v" if en.startswith("to ") else ""
         for w in re.split(r"[;/,]", re.sub(r"\([^)]*\)", "", nfc(x["tamazight"]))):
             for a, b in fix: w = w.replace(a, b)
             w = re.sub(r"\s+", " ", w.replace("*", "").lower()).strip(" -")
@@ -347,13 +348,31 @@ def international(e, shapes):
             if len(w) >= 2 and any(difflib.SequenceMatcher(None, w, s.replace("T", "t").replace("ɣ", "j").replace("q", "k").replace("c", "k")).ratio() >= 0.66 for s in shapes): return True
     return False
 
+def same_meaning(a, b):
+    """The main gloss of one word is a gloss of the other, in French or English."""
+    for x, l in ((0, "fr"), (2, "en")):
+        ga, gb = ([pieces(m[x], l) for m in e["m"]] for e in (a, b))
+        if ga and gb and (ga[0] & set().union(*gb) or gb[0] & set().union(*ga)): return True
+    return False
+
 def find_loans(entries, arabic):
     """Mark likely Arabic loans: the word has the same consonants as an Arabic word of the same meaning."""
+    fixed = {}
+    if CORRECTIONS.exists():
+        for r in csv.DictReader(CORRECTIONS.open(encoding="utf8")):
+            code = {"amazigh": "ber", "loan": ""}.get(r["origin"].strip(), r["origin"].strip())
+            fixed[nfc(r["word"]).lower(), r["dialect"].strip()] = [code, r["source_word"].strip(), 2]
+    for e in entries:
+        fix = fixed.get((e["l"].lower(), e["v"])) or fixed.get((e["l"].lower(), "all"))
+        if fix: e["o"] = fix
     known = collections.defaultdict(list)
+    # looser key, so that tyyara, tiara and ttiyara meet: no vowels, no y/w, no emphasis
+    loose = lambda w: squeeze("".join(TZ2C.get(c, c) for c in w if c not in "aeiouwyʷ' -")).replace("T", "t")
+    near = collections.defaultdict(list)
     fold = lambda w: re.sub("[eʷ' -]", "", w)
     st = [set().union(*map(stems, e["m"])) for e in entries]
     for i, e in enumerate(entries):
-        if e.get("o"): known[fold(e["l"])].append(i)
+        if e.get("o"): known[fold(e["l"])].append(i); near[loose(e["l"])].append(i)
     for i, e in enumerate(entries):
         if e.get("o") or " " in e["l"]: continue
         shapes = amazigh_shapes(e["l"])
@@ -366,6 +385,9 @@ def find_loans(entries, arabic):
         if e["p"] == "n" and re.match(r"l[^aeiuo]", e["l"]) and not any(m[0][:1].isupper() and e["s"] != "amaniss" and e["s"] != "dallet" for m in e["m"]): e["o"] = ["", "", 1]; continue
         for k in known.get(fold(e["l"]), ()):             # the same word is documented elsewhere
             if st[k] & st[i] and entries[k]["o"][0] != "ber": e["o"] = [*entries[k]["o"][:2], 1]; break
+        if e.get("o") or len(loose(e["l"])) < 2 or " " in e["l"]: continue
+        same = [k for k in near.get(loose(e["l"]), ()) if " " not in entries[k]["l"] and same_meaning(entries[k], e)]
+        if same and all(is_loan(entries[k]) for k in same): e["o"] = [*entries[same[0]]["o"][:2], 1]
 
 def is_loan(e):
     return bool(e.get("o")) and e["o"][0] != "ber"
@@ -524,8 +546,20 @@ def load_wordnet():
     return lex
 
 def main():
-    entries, seen, same = [], {}, collections.defaultdict(list)
+    entries, seen, same, near = [], {}, collections.defaultdict(list), collections.defaultdict(list)
     def add(e, src):
+        v = e.get("v") or VARIETY.get(src, "")
+        if "sec" not in e:                                # the same word of the same dialect from another source
+            for k in near[e["t"], v]:
+                b = entries[k]
+                if b["s"] == src or (b["p"] and e["p"] and b["p"] != e["p"]): continue
+                have = [set().union(*(pieces(m[x], l) for m in b["m"])) for x, l in enumerate(("fr", "ar", "en"))]
+                new = [[pieces(m[x], l) for x, l in enumerate(("fr", "ar", "en"))] for m in e["m"]]
+                if not any(n[x] & have[x] for n in new for x in range(3)): continue
+                b["m"] += [m for m, n in zip(e["m"], new) if any(n[x] - have[x] for x in range(3))]
+                b["p"] = b["p"] or e["p"]; b["pl"] = b.get("pl") or e.get("pl", "")
+                if e.get("o") and (not b.get("o") or b["o"][2] < e["o"][2]): b["o"] = e["o"]
+                return k
         key = (e["t"], e["p"], src)
         for k in same[key]:                               # merge true duplicates, keep homographs apart
             have = entries[k]["m"]
@@ -534,7 +568,7 @@ def main():
                 return k
         same[key].append(len(entries))
         e["s"] = src; e.setdefault("v", VARIETY.get(src, ""))
-        seen[key] = len(entries); entries.append(e)
+        seen[key] = len(entries); near[e["t"], e["v"]].append(len(entries)); entries.append(e)
         return seen[key]
 
     for name in ("dglai", "verbs", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "dallet"):

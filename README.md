@@ -59,7 +59,7 @@ Most synonyms and roots, and all cross-checks, are computed automatically. No li
 
 ### Borrowed words
 
-Loans are marked, not removed, because people use them. Other words with the same meaning are listed before them where possible. Tick **Hide borrowed words** to leave loans out of a search. Many loans are still unmarked, mostly in Tashelhit, Central Atlas and Standard Moroccan.
+Loans are marked, not removed, because people use them. Other words with the same meaning are listed before them where possible. Tick **Hide borrowed words** to leave loans out of a search. To correct an origin, add a line to [`data/corrections.csv`](data/corrections.csv): the word in Latin script, the dialect (`zgh tzm shi rif kab`, or `all`), the origin (`ar es fr la tr`, `loan` if unknown, or `amazigh`) and the source word if you know it. Corrections always win. Many loans are still unmarked, mostly in Tashelhit, Central Atlas and Standard Moroccan.
 
 ### Link to a word
 

@@ -27,6 +27,9 @@ ENABLED = {
     "gram":    True,   # IRCAM/INALCO grammatical vocabulary, 2009, fr/ar/en (permission reported by the maintainer), data/ircam_grammar.csv
     "media":   True,   # IRCAM media vocabulary, 2008, fr/en (permission reported by the maintainer), data/ircam_media.csv
     "geol":    True,   # IRCAM geology lexicon, S. Kamel, 2006, fr (permission reported by the maintainer), data/ircam_geology.csv
+    "conj":    True,   # IRCAM conjugation manual, 2012, verbs with fr/ar glosses, data/ircam_verbs.csv
+    "ngram":   True,   # words of IRCAM's Nouvelle grammaire, 2008, fr, data/ircam_new_grammar.csv
+    "animal":  True,   # Lexique animal, M. Oussous, Tawalt, fr/ar, used if data/animals.csv is present
     "tafsut":  True,   # Kabyle maths lexicon, fr (CC BY 4.0)
     "oulhaj":  True,   # English-Tashelhit, L. Oulhaj (permission reported by the maintainer)
     "dallet":  True,   # Kabyle-French, J.-M. Dallet, 1982 (permission reported by the maintainer)
@@ -58,7 +61,7 @@ REPOS = {
     "verbs": "agnagay/Amazigh-conjugation-dataset", "wold": "lexibank/wold", "dallet_refs": "sferhah/DigitizedDallet"}
 # ====================================================================
 
-VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm", "gram": "zgh", "media": "zgh", "geol": "zgh"}
+VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm", "gram": "zgh", "media": "zgh", "geol": "zgh", "conj": "zgh", "ngram": "zgh", "animal": "mul"}
 L2T = {"a":"ⴰ","b":"ⴱ","c":"ⵛ","č":"ⵞ","d":"ⴷ","ḍ":"ⴹ","e":"ⴻ","f":"ⴼ","g":"ⴳ","ǧ":"ⴵ","h":"ⵀ","ḥ":"ⵃ",
        "i":"ⵉ","j":"ⵊ","k":"ⴽ","l":"ⵍ","m":"ⵎ","n":"ⵏ","o":"ⵓ","p":"ⵒ","q":"ⵇ","ɣ":"ⵖ","r":"ⵔ","ṛ":"ⵕ",
        "s":"ⵙ","ṣ":"ⵚ","t":"ⵜ","ṭ":"ⵟ","u":"ⵓ","v":"ⵠ","w":"ⵡ","x":"ⵅ","y":"ⵢ","z":"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"}
@@ -246,17 +249,41 @@ def src_amaniss():
         yield dict(t=to_tif(w), l=w, p=p, pl=to_tif(pl), m=[[g, "", ""] for g in x["m"]], root=root, sec=x["sec"], drv=x["drv"],
                    syn=x["syn"], ant=x["ant"], dial=x["dial"], ex=x["ex"], forms=", ".join(x["forms"][:3]) if p == "v" else "")
 
-def src_ircam(name):
+def src_csv(name):
     """IRCAM subject vocabularies, one CSV line per word. borrowed_from is "fr:zinc" when the book records the borrowing, "fr?:film" when it was judged from the form."""
-    with (ROOT / "data" / f"ircam_{name}.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT / "data" / f"{name}.csv").open(encoding="utf8", newline="") as f:
         for r in csv.DictReader(f):
             lang, _, word = r["borrowed_from"].partition(":")
             yield dict(t=r["tifinagh"], l=r["word"], p=r["type"], pl=to_tif(r["plural"]), cs=to_tif(r["construct"]), forms=r["verb_forms"],
                        m=[[r["french"], r["arabic"], r["english"]]], o=[lang.rstrip("?"), word, 1 if lang.endswith("?") else 2] if lang else None)
 
-def src_gram(): return src_ircam("grammar")
-def src_media(): return src_ircam("media")
-def src_geol(): return src_ircam("geology")
+def src_gram(): return src_csv("ircam_grammar")
+def src_media(): return src_csv("ircam_media")
+def src_geol(): return src_csv("ircam_geology")
+def src_ngram(): return src_csv("ircam_new_grammar")
+
+def src_animal():
+    """Names collected from many dialects, so they carry no single dialect label."""
+    if not (ROOT / "data" / "animals.csv").exists(): return []
+    words = collections.OrderedDict()
+    for e in src_csv("animals"):
+        w = words.setdefault((e["l"], e["p"]), e)
+        if w is not e:
+            w["m"] += e["m"]; w["o"] = w["o"] or e["o"]; w["pl"] = w["pl"] or e["pl"]
+    return words.values()
+
+def manual_verbs():
+    """Verb -> its conjugation patterns and [French, Arabic] senses, from the conjugation manual"""
+    out = collections.OrderedDict()
+    with (ROOT / "data" / "ircam_verbs.csv").open(encoding="utf8", newline="") as f:
+        for r in csv.DictReader(f):
+            v = out.setdefault(r["tifinagh"], dict(l=r["word"], types=[], m=[]))
+            v["types"] += [int(n) for n in r["pattern"].split("/") if n and int(n) not in v["types"]]
+            v["m"].append([r["french"], r["arabic"], ""])
+    return out
+
+def src_conj():
+    for t, v in manual_verbs().items(): yield dict(t=t, l=v["l"], p="v", m=v["m"])
 
 def src_oulhaj():
     merged = collections.OrderedDict()
@@ -399,6 +426,8 @@ def find_loans(entries, arabic):
         need = MIN_LOAN_CONSONANTS - bool(article)
         hit = next((w for w in sorted(words) if " " not in w and len(arabic_shape(w)) >= need and arabic_shape(w) in shapes), None)
         if hit and not international(e, shapes): e["o"] = ["ar", hit, 1]; continue
+        # The animal lexicon gives Amazigh names and marks its own loans, so the weaker clues below are not used on it
+        if e["s"] == "animal" and not re.match(r"l[^aeiuo]", e["l"]): continue
         # Amazigh nouns start with a vowel or t; a noun starting with l- carries the Arabic article
         # or its assimilated form (ssuq, ttaksi). The Ahansal source leaves nouns unlabelled but writes verbs as "to ..."
         noun = e["p"] == "n" or (e["s"] == "ahansal" and e["p"] == "")
@@ -572,13 +601,15 @@ def main():
     def add(e, src):
         v = e.get("v") or VARIETY.get(src, "")
         if "sec" not in e:                                # the same word of the same dialect from another source
-            for k in near[e["t"], v]:
+            for k in [k for x in ((v,) if v != "mul" else ("mul", "zgh", "tzm", "shi")) for k in near[e["t"], x]]:
                 b = entries[k]
                 if b["s"] == src or (b["p"] and e["p"] and b["p"] != e["p"]): continue
                 have = [set().union(*(pieces(m[x], l) for m in b["m"])) for x, l in enumerate(("fr", "ar", "en"))]
                 new = [[pieces(m[x], l) for x, l in enumerate(("fr", "ar", "en"))] for m in e["m"]]
                 if not any(n[x] & have[x] for n in new for x in range(3)): continue
-                b["m"] += [m for m, n in zip(e["m"], new) if any(n[x] - have[x] for x in range(3))]
+                if src in ("conj", "animal"):             # only what is really new, or Arabic where there was none
+                    b["m"] += [m for m, n in zip(e["m"], new) if not any(n[x] & have[x] for x in range(3)) or (n[1] and not have[1])]
+                else: b["m"] += [m for m, n in zip(e["m"], new) if any(n[x] - have[x] for x in range(3))]
                 b["p"] = b["p"] or e["p"]; b["pl"] = b.get("pl") or e.get("pl", ""); b["cs"] = b.get("cs") or e.get("cs", ""); b["forms"] = b.get("forms") or e.get("forms", "")
                 sense = max(range(len(b["m"])), key=lambda j: sum(len(pieces(b["m"][j][x], l) & new[0][x]) for x, l in enumerate(("fr", "ar", "en"))))
                 b.setdefault("also", {}).setdefault(src, sense)       # the subject books keep their section after a merge
@@ -595,7 +626,7 @@ def main():
         seen[key] = len(entries); near[e["t"], e["v"]].append(len(entries)); entries.append(e)
         return seen[key]
 
-    for name in ("dglai", "verbs", "gram", "media", "geol", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "dallet"):
+    for name in ("dglai", "verbs", "conj", "gram", "ngram", "media", "geol", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "animal", "dallet"):
         if ENABLED[name]:
             n = len(entries)
             for e in globals()["src_" + name]():
@@ -679,7 +710,11 @@ def main():
     nverbs = 0
     if ENABLED["verbs"]:
         verbs = write_verbs(); nverbs = len(verbs); dump("verbs.json", verbs)
-    dump("relations.json", [rel, families, list(verbs) if nverbs else []])
+    # verbs of the manual without a full table: shown with the model verb of their pattern (31 = irregular, no model)
+    like = {t: [n for n in v["types"] if n <= 30] for t, v in manual_verbs().items() if not (nverbs and t in verbs)} if ENABLED["conj"] else {}
+    like = {t: n for t, n in like.items() if n}
+    dump("patterns.json", load(ROOT / "data" / "ircam_patterns.json"))
+    dump("relations.json", [rel, families, list(verbs) if nverbs else [], like])
     print("entries", len(entries), "| distinct words", len({e["t"] for e in entries}), dict(stats))
     words = {c: len({w.lower() for _, ws in v for w in ws}) for c, v in lexout.items()}
     print("searchable words:", words)
@@ -693,6 +728,9 @@ def main():
             if not any(count[t] < SENTENCES_PER_WORD for t in toks): continue
             count.update(toks); seen_fr.add(x["fr"]); out.append([x["id"], x["kab"], x["fr"]])
             if len(out) >= MAX_SENTENCES: break
+        if (ROOT / "data" / "ircam_sentences.csv").exists():                              # Moroccan sentences first; "p" + page of the grammar
+            with (ROOT / "data" / "ircam_sentences.csv").open(encoding="utf8", newline="") as f:
+                out = [["p" + r["page"], r["latin"], r["french"]] for r in csv.DictReader(f)] + out
         nsent = len(out); dump("sentences.json", out); print("sentences", nsent)
     dump("stats.json", dict(entries=len(entries), distinct=len({e["t"] for e in entries}), sentences=nsent, verbs=nverbs, roots=len(families_used),
                             meanings=stats["meanings"], confirmed=stats["confirmed"], words=words,

@@ -75,3 +75,4 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:8px;bor
 .sw a{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;text-decoration:none}.sw .t{color:var(--ink);font-size:1.2rem}.sw .l{font-weight:600}.sw a:hover .l{text-decoration:underline}.sw .i{color:var(--mute);font-size:.85rem}
 @media(max-width:560px){.sw li{grid-template-columns:1fr}.sw .i{display:none}}
 #out>a:first-child{display:inline-block;margin-top:22px}
+.like{margin:10px 0 4px;font-weight:600}.s .src{color:var(--mute);font-size:.8rem}

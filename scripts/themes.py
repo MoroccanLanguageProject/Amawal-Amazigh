@@ -8,7 +8,7 @@ import csv, re, urllib.request, zipfile
 
 # ============================== CONFIG ==============================
 WORDNET_URL = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
-SECTIONS = ["law", "math", "grammar", "school", "media", "computing", "geology"]
+SECTIONS = ["law", "math", "grammar", "school", "media", "computing", "geology", "animals"]
 TOPICS = {      # subjects, as word.sense
     "law": "law.2 crime.1 government.? criminal_law.1 civil_law.1 roman_law.1 legislation.1 legislation.2 contract_law.1 case_law.1 military_law.1 law.6",
     "math": "mathematics.1 geometry.1 arithmetic.1 algebra.1 statistics.1 matrix_algebra.1",
@@ -17,6 +17,7 @@ TOPICS = {      # subjects, as word.sense
     "media": "politics.2 politics.1 television.1 broadcasting.1 broadcasting.2 broadcast_medium.1 publication.4 legislature.1 diplomacy.1 government.1",
     "computing": "computer_science.1 computer.1 programming.2 computer_graphics.1",
     "geology": "geology.1 mineralogy.1 paleontology.1 seismology.1",
+    "animals": "zoology.1 ornithology.1 entomology.1",
 }
 KINDS = {       # everything that is a kind of ...
     "law": "lawyer.1 court.1 crime.1 legal_document.1 judge.1 legal_action.1 criminal.1 law.1 law.2 punishment.1 lawsuit.1 trial.3 judgment.1 legal_right.1 contract.1 prison.1",
@@ -26,6 +27,7 @@ KINDS = {       # everything that is a kind of ...
     "media": "journalist.1 newspaper.1 press.1 broadcasting.1 broadcaster.1 politician.1 politician.2 political_party.1 election.1 legislature.1 head_of_state.1 diplomat.1 news.1 journalism.1 political_orientation.1 political_system.1 ministry.2 ministry.4 minister.2 magazine.1 vote.1 political_movement.1 parliament.1 citizen.1 autocracy.1 democracy.1",
     "computing": "computer.1 software.1 file.1 computer_network.1 computer_file.1 internet.1 web_site.1 website.1 computer_keyboard.1 peripheral.1 computer_user.1 programmer.1 computer_memory_unit.1 computer_circuit.1 database.1 programming_language.1 electronic_mail.1 computer_screen.1 printer.3 data.1 computer_science.1 password.1",
     "geology": "rock.2 mineral.1 volcano.1 volcano.2 earthquake.1 geological_time.1 fossil.2 earth_science.1 gem.2 sedimentary_rock.1",
+    "animals": "animal.1",
 }
 BLOCKED = {     # English words that usually mean something else ("belt" is not geometry): never enough on their own
     "grammar": "opposite, name, brand, so, new, modern, stem, root, form, loan, signature, mrs, mister, mr, designation, ending, hybrid, term, tense, expression",
@@ -34,6 +36,7 @@ BLOCKED = {     # English words that usually mean something else ("belt" is not 
     "school": "pupil, course, quill, primer, an, epi, demonstrator, tutor, instructor, test, academic, lecturer",
     "computing": "net, address, format, alphabet, catalogue, basic, list, menu, save, store, procedure, method, scroll, site, contents, table of contents, spool, command, statement, timetable, enumeration, typewriter, overwrite, file, disk, disc",
     "media": "party, labour, labor, king, layabout, idler, press, assassin, news, civilization, envoy, primary, interrogate, civilian, upheaval, appropriation, send, transmit, independent, freeman, sheet, rag, chancellor, glossy, paper, sovereign, update, congress",
+    "animals": "fact of supporting, abdomen of grasshoppers, moans, snitch, gray, grey, giant, needle, marabout, mad, saint, queen, human, human being, humanity, mankind, protrude, manure, manger, feeder, chip, scorpio, tame, voracious, critter, brute, creature, game, prey, pet, male, female, young, baby, mate, fry, imago, head, stray, domestic, racer, mount, mountain, survivor, offspring, chicken out, coward",
     "geology": "twin, twins, soul, person, individual, tremor",
 }
 KEYWORDS = {    # English glosses that always belong to a section
@@ -44,7 +47,7 @@ KEYWORDS = {    # English glosses that always belong to a section
     "media": "radio, interview, journalism, editor, reporter, reportage, minister, ministry, president, politics, political, policy, elections, voter, senate, senator, embassy, propaganda, media, press conference, newsletter, advertisement, advertising, coalition, political party, government, communique, manifesto",
     "computing": "keyboard, printer, digital, digitization, computer, computing, hardware, software, programmer, online, download, upload, password, server, browser, database, algorithm, digitize, computerize, computerization, numerical, encoding, informatics",
 }
-SOURCES = {"tafsut": "math", "gram": "grammar", "media": "media", "geol": "geology"}                        # whole sources that belong to one section
+SOURCES = {"tafsut": "math", "gram": "grammar", "media": "media", "geol": "geology", "animal": "animals"}                        # whole sources that belong to one section
 LABELS = {"grammar": r"\((n[ée]o\. )?gram\.?\)|\(ling\.?\)", "math": r"\(math[^)]*\)|\(g[ée]om[^)]*\)", "law": r"\((jur|dr)\.?\)|\(law\)", "computing": r"\(inform\.?\)|\(computer[^)]*\)"}
 # ====================================================================
 

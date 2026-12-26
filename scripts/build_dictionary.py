@@ -20,8 +20,8 @@ ENABLED = {
     "kaikki":  True,   # Wiktionary Tarifit, Tashelhit, Central Atlas (CC BY-SA); needs internet access to kaikki.org
     "wikt":    True,   # Wiktionary words via Open Multilingual Wordnet (CC BY-SA)
     "tafsut":  True,   # Kabyle maths lexicon, fr (CC BY 4.0)
-    "oulhaj":  False,  # English-Tashelhit, all rights with the author: ASK FIRST
-    "dallet":  False,  # Kabyle-French, Dallet 1982, in copyright: ASK FIRST
+    "oulhaj":  True,   # English-Tashelhit, L. Oulhaj (permission reported by the maintainer)
+    "dallet":  True,   # Kabyle-French, J.-M. Dallet, 1982 (permission reported by the maintainer)
 }
 BUILD_SENTENCES = True          # Kabyle-French example sentences (Tatoeba, CC BY 2.0 FR)
 SENTENCES_PER_WORD = 4
@@ -221,11 +221,23 @@ def src_oulhaj():
         yield dict(t=to_tif(w), l=w, p=p, m=[["", "", e] for e in dict.fromkeys(ens)])
 
 def src_dallet():
+    """Kabyle. Phonetic marks (labialised, affricate, spirant letters) are written back in the usual spelling."""
+    marks = str.maketrans({"ʷ": "", "ᵂ": "", "ţ": "t", "ġ": "g", "ḋ": "d", "ḱ": "k", "ḃ": "b", "ṫ": "t", "ž": "z", "ż": "ẓ", "ċ": "c"})
     for x in load(repo("tiwizi") / "data/dict.json"):
-        fr = [f.rstrip(".") for m in x["m"] for f in m["fr"] if f and "#NULL" not in f]
-        w = nfc(x["w"]).lower()
-        if fr and re.fullmatch(r"[^\W\d_ʷ]+([ '-][^\W\d_]+)*", w):
-            yield dict(t=to_tif(w), l=w, p="", m=[[f, "", ""] for f in fr])
+        w = nfc(x["w"]).lower().translate(marks)
+        if not re.fullmatch(r"[a-zɣɛḥḍṭṣṛẓčǧ]+(['’ -][a-zɣɛḥḍṭṣṛẓčǧ]+)*", w): continue
+        m = []
+        for sense in x["m"]:
+            # "Mm. ss. que ..." only points to a neighbouring entry
+            g = " ; ".join(f.strip().rstrip(".") for f in sense["fr"] if f and "#NULL" not in f and not re.match(r"M?m\. ?ss|Id\.|V\. ", f, re.I))
+            if g: m.append([g, "", ""])
+        if not m: continue
+        head = m[0][0]
+        first = re.split(r"[ ,;.’']", re.sub(r"^(Se |S['’])", "", head))[0].lower()
+        infinitive = bool(re.search(r"(er|ir|re|oir)$", first)) or head.startswith(("Se ", "S'", "S’"))
+        nominal = bool(re.match(r"[aiutl]", w))
+        p = "v" if infinitive and not nominal else "n" if nominal and not infinitive else ""
+        yield dict(t=to_tif(w), l=w, p=p, m=m)
 
 # ------------------------------ relations ------------------------------
 
@@ -283,18 +295,18 @@ def relations(entries):
                 a, b = entries[i], entries[o[0]]
                 if len(ls) >= 2 and a["t"] != b["t"] and a["p"] == b["p"] and a["p"] and score[o] >= MIN_SYNONYM_SCORE:
                     syn[i][o[0], j] = max(syn[i][o[0], j], score[o])
-    # Same meaning in another variety: only an English gloss to compare, so ask for an exact, focused match.
+    # Same meaning in another variety: the main French or English gloss must match exactly.
     for i, senses in enumerate(glo):
         e = entries[i]; dia = collections.Counter()
         for j, s in enumerate(senses):
-            head = pieces(re.split(r"[,;]", e["m"][j][2])[0], "en")      # the main gloss only
-            for g in head:
-                if len(by[2, g]) > 60: continue
-                for (o, oj) in by[2, g]:
-                    b = entries[o]
-                    if b["v"] and e["v"] and b["v"] != e["v"] and len(glo[o][oj][2]) <= 3 and (b["p"] == e["p"] or not b["p"] or not e["p"]) \
-                       and (e["p"] == "v") == e["m"][j][2].startswith("to ") | (e["p"] == "v" and e["v"] == "zgh"):
-                        dia[o] += 1 / (1 + j + oj)
+            for k in (0, 2):
+                for g in pieces(re.split(r"[,;.]", e["m"][j][k])[0], ("fr", "ar", "en")[k]):
+                    if len(by[k, g]) > 90: continue
+                    for (o, oj) in by[k, g]:
+                        b = entries[o]
+                        if b["v"] and e["v"] and b["v"] != e["v"] and len(glo[o][oj][k]) <= 3 and (b["p"] == e["p"] or not b["p"] or not e["p"]) \
+                           and (k == 0 or (e["p"] == "v") == e["m"][j][2].startswith("to ") | (e["p"] == "v" and e["v"] == "zgh")):
+                            dia[o] += 1 / (1 + j + oj)
         seen, best = set(), []
         for o, _ in dia.most_common():
             if (entries[o]["t"], entries[o]["v"]) in seen or any(o == q for q, _ in syn[i]): continue

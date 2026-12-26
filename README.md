@@ -95,4 +95,4 @@ GitHub also rebuilds the data when that script changes, or from **Actions > Rebu
 
 ## Licences
 
-The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.
+The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.

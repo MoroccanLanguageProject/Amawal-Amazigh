@@ -19,6 +19,7 @@ ENABLED = {
     "wold":    True,   # Tarifit vocabulary by M. Kossmann, World Loanword Database (CC BY 4.0)
     "kaikki":  True,   # Wiktionary Tarifit, Tashelhit, Central Atlas (CC BY-SA); needs internet access to kaikki.org
     "wikt":    True,   # Wiktionary words via Open Multilingual Wordnet (CC BY-SA)
+    "amaniss": True,   # Central Atlas-French, A. Amaniss, 2012 (permission reported by the maintainer), data/amaniss.json
     "tafsut":  True,   # Kabyle maths lexicon, fr (CC BY 4.0)
     "oulhaj":  True,   # English-Tashelhit, L. Oulhaj (permission reported by the maintainer)
     "dallet":  True,   # Kabyle-French, J.-M. Dallet, 1982 (permission reported by the maintainer)
@@ -48,11 +49,11 @@ REPOS = {
     "verbs": "agnagay/Amazigh-conjugation-dataset", "wold": "lexibank/wold"}
 # ====================================================================
 
-VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif"}
+VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm"}
 L2T = {"a":"ⴰ","b":"ⴱ","c":"ⵛ","č":"ⵞ","d":"ⴷ","ḍ":"ⴹ","e":"ⴻ","f":"ⴼ","g":"ⴳ","ǧ":"ⴵ","h":"ⵀ","ḥ":"ⵃ",
        "i":"ⵉ","j":"ⵊ","k":"ⴽ","l":"ⵍ","m":"ⵎ","n":"ⵏ","o":"ⵓ","p":"ⵒ","q":"ⵇ","ɣ":"ⵖ","r":"ⵔ","ṛ":"ⵕ",
-       "s":"ⵙ","ṣ":"ⵚ","t":"ⵜ","ṭ":"ⵟ","u":"ⵓ","v":"ⵠ","w":"ⵡ","x":"ⵅ","y":"ⵢ","z":"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ"}
-T2L = {t: l for l, t in L2T.items() if l not in "oţ"}
+       "s":"ⵙ","ṣ":"ⵚ","t":"ⵜ","ṭ":"ⵟ","u":"ⵓ","v":"ⵠ","w":"ⵡ","x":"ⵅ","y":"ⵢ","z":"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"}
+T2L = {t: l for l, t in L2T.items() if l not in "oţḷ"}
 
 
 def repo(key):
@@ -206,6 +207,17 @@ def src_tafsut():
         if fr and "tafsut" in x["source"]:
             yield dict(t=to_tif(x["word"]), l=nfc(x["word"]), p="", m=[[f, "", ""] for f in fr])
 
+def src_amaniss():
+    """Built from the book's PDF by import_amaniss.py. Carries the author's own roots, synonyms and dialect notes."""
+    for x in load(ROOT / "data" / "amaniss.json"):
+        w = x["w"]
+        if not x["m"] or not re.fullmatch(r"[^\W\d_]+([ '-][^\W\d_]+)*", w): continue
+        p = "v" if x["verb"] else "n" if re.search(r"n\.\s?[mf]|dim\.|augm\.|plur|sing", x["tags"]) or x["forms"] or re.match("t?[aiu]", w) else ""
+        pl = x["forms"][0] if p == "n" and x["forms"] and re.fullmatch(r"[^\W\d_]+([ -][^\W\d_]+)*", x["forms"][0]) else ""
+        root = x["root"].lower().translate(str.maketrans({"š": "c", "ġ": "ɣ", "ε": "ɛ", " ": "", ".": "", "e": "ɛ" if "ɛ" in w else "e"}))
+        yield dict(t=to_tif(w), l=w, p=p, pl=to_tif(pl), m=[[g, "", ""] for g in x["m"]], root=root, sec=x["sec"], drv=x["drv"],
+                   syn=x["syn"], ant=x["ant"], dial=x["dial"], ex=x["ex"], forms=", ".join(x["forms"][:3]) if p == "v" else "")
+
 def src_oulhaj():
     merged = collections.OrderedDict()
     for e in load(repo("oulhaj") / "data/dictionary_data_v2.json"):
@@ -354,8 +366,46 @@ def relations(entries):
                 seen.add(entries[o]["t"]); members.append([o, t if entries[o]["p"] == "v" else ""])
             ids[key] = len(families); families.append([f["k"], members[:MAX_FAMILY]])
         rel[i]["r"] = ids[key]
-    stats = {k: sum(k in x for x in rel) for k in "sdr"}
-    return [[x.get("s", 0), x.get("d", 0), x.get("r", -1)] for x in rel], families, stats
+    author_relations(entries, rel, families, st)
+    stats = {k: sum(k in x for x in rel) for k in "sdra"}
+    return [[x.get("s", 0), x.get("d", 0), x.get("r", -1), x.get("a", 0)] for x in rel], families, stats
+
+def author_relations(entries, rel, families, st):
+    """Relations stated by an author come before the computed ones."""
+    fold = lambda w: re.sub("[eʷ' -]", "", w)
+    index = collections.defaultdict(list)
+    for i, e in enumerate(entries): index[fold(e["l"])].append(i)
+    def find(w, i, varieties):
+        c = [o for o in index.get(fold(w), ()) if o != i and entries[o]["v"] in varieties]
+        return sorted(c, key=lambda o: (entries[o]["s"] != entries[i]["s"], entries[o]["p"] != entries[i]["p"]))[:1]
+    regions = {"kabylie": ("kab",), "sous": ("shi",), "rif": ("rif",)}
+    sections = collections.defaultdict(list)
+    for i, e in enumerate(entries):
+        if "sec" not in e: continue
+        sections[e["sec"]].append(i)
+        for key, words in (("s", e["syn"]), ("a", e["ant"])):
+            ids = list(dict.fromkeys(o for w in words for o in find(w, i, ("tzm", "zgh"))))
+            if ids and key == "s": rel[i]["s"] = [(-1, ids)] + rel[i].get("s", [])
+            elif ids: rel[i]["a"] = ids
+        ids = list(dict.fromkeys(o for r, words in e["dial"].items() for w in words for o in find(w, i, regions.get(r, ()))))
+        if ids: rel[i]["d"] = (ids + [o for o in rel[i].get("d", []) if o not in ids])[:MAX_DIALECT_MATCHES]
+    for sec, own in sections.items():
+        members = list(own)
+        for i in own:                                     # the same word in the other sources, with its computed family
+            for o in index[fold(entries[i]["l"])]:
+                if "sec" in entries[o] or not st[o] & st[i]: continue
+                members.append(o)
+                if "r" in rel[o]: members += [x for x, _ in families[rel[o]["r"]][1] if "sec" not in entries[x]]
+        seen, shown = set(), []
+        order = {i: n for n, i in enumerate(dict.fromkeys(members))}
+        for o in sorted(order, key=lambda o: (entries[o]["p"] != "v", order[o])):
+            if fold(entries[o]["l"]) in seen: continue
+            seen.add(fold(entries[o]["l"]))
+            tag = {"s": "s", "ss": "s", "tu": "tt", "ttu": "tt", "tt": "tt", "m": "m", "mm": "m", "my": "m"}.get(entries[o].get("drv", ""), "") if entries[o]["p"] == "v" else ""
+            shown.append([o, tag])
+        if len(shown) < 2: continue
+        families.append([entries[own[0]]["root"], shown[:MAX_FAMILY]])
+        for o in order: rel[o]["r"] = len(families) - 1
 
 # ------------------------------ wordnet ------------------------------
 
@@ -388,7 +438,7 @@ def main():
         seen[key] = len(entries); entries.append(e)
         return seen[key]
 
-    for name in ("dglai", "verbs", "ahansal", "wold", "kaikki", "tafsut", "oulhaj", "dallet"):
+    for name in ("dglai", "verbs", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "dallet"):
         if ENABLED[name]:
             n = len(entries)
             for e in globals()["src_" + name]():
@@ -449,11 +499,13 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True); (OUT_DIR / "lex").mkdir(exist_ok=True)
     def dump(name, obj):
         (OUT_DIR / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
-    dump("entries.json", [[e["t"], e["l"], e["p"], e["v"], e["s"], e.get("pl", ""), e.get("cs", ""), e["m"]] for e in entries])
+    dump("entries.json", [[e["t"], e["l"], e["p"], e["v"], e["s"], e.get("pl", ""), e.get("cs", ""), e["m"], e.get("forms", "")] for e in entries])
     dump("meanings.json", syns)
     for c in LANGS: dump(f"lex/{c}.json", lexout[c])
     rel, families, rstats = relations(entries)
-    print("synonyms, dialect matches, root families:", rstats, len(families), "roots")
+    families_used = {x[2] for x in rel} - {-1}
+    print("synonyms, dialect matches, root families, antonyms:", rstats, len(families_used), "roots")
+    dump("examples.json", {i: e["ex"] for i, e in enumerate(entries) if e.get("ex")})
     nverbs = 0
     if ENABLED["verbs"]:
         verbs = write_verbs(); nverbs = len(verbs); dump("verbs.json", verbs)
@@ -472,7 +524,7 @@ def main():
             count.update(toks); seen_fr.add(x["fr"]); out.append([x["id"], x["kab"], x["fr"]])
             if len(out) >= MAX_SENTENCES: break
         nsent = len(out); dump("sentences.json", out); print("sentences", nsent)
-    dump("stats.json", dict(entries=len(entries), distinct=len({e["t"] for e in entries}), sentences=nsent, verbs=nverbs, roots=len(families),
+    dump("stats.json", dict(entries=len(entries), distinct=len({e["t"] for e in entries}), sentences=nsent, verbs=nverbs, roots=len(families_used),
                             meanings=stats["meanings"], confirmed=stats["confirmed"], words=words,
                             sources=collections.Counter(e["s"] for e in entries)))
 

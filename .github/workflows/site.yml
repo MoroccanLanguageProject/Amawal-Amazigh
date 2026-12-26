@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/build_dictionary.py, .github/workflows/site.yml]
+    paths: [scripts/build_dictionary.py, data/amaniss.json, .github/workflows/site.yml]
 permissions:
   contents: write
   pages: write
@@ -14,7 +14,7 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     env:
-      MIN_ENTRIES: 45000        # stop instead of publishing a broken build
+      MIN_ENTRIES: 55000        # stop instead of publishing a broken build
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

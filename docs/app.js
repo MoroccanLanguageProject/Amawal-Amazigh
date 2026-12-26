@@ -12,24 +12,24 @@ const T = {
   count:s=>`${n(s.entries)} Tamazight entries, ${n(s.verbs)} conjugated verbs, ${n(s.roots)} root families, ${n(s.sentences)} Kabyle example sentences.`,
   exact:"Dictionary entries",partial:"Also found in",meaning:"Meaning",ok:"Cross-checked",warn:"Unverified",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",warnT:"Found through one pivot language only",
   none:q=>`No result for “${q}”. Check the spelling, or try the word in French, Arabic or English.`,ex:"Kabyle example sentences",pl:"plural",cs:"construct state",more:"Show more",loading:"Loading the dictionary…",err:"The dictionary could not be loaded. Check your connection and reload the page.",
-  syn:"Synonyms",dia:"In other dialects",root:"Same root",rootT:"Grouped automatically: same consonants and a related meaning",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
+  syn:"Synonyms",ant:"Opposites",exs:"Examples",forms:"forms",dia:"In other dialects",root:"Same root",rootT:"Same consonants and a related meaning. From A. Amaniss where he gives the root, otherwise grouped automatically",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
   v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Central Atlas",shi:"Tashelhit",kab:"Kabyle",rif:"Tarifit"},
  fr:{uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
   foot:"Gratuit et non commercial. Pour les sources écrites seulement en latin, le tifinagh est converti automatiquement.",
   count:s=>`${n(s.entries)} entrées tamazight, ${n(s.verbs)} verbes conjugués, ${n(s.roots)} familles de racines, ${n(s.sentences)} phrases d’exemple kabyles.`,
   exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",meaning:"Sens",ok:"Recoupé",warn:"Non vérifié",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",warnT:"Trouvé par une seule langue pivot",
   none:q=>`Aucun résultat pour « ${q} ». Vérifiez l’orthographe ou essayez le mot en français, arabe ou anglais.`,ex:"Phrases d’exemple kabyles",pl:"pluriel",cs:"état d’annexion",more:"Voir plus",loading:"Chargement du dictionnaire…",err:"Le dictionnaire n’a pas pu être chargé. Vérifiez la connexion et rechargez la page.",
-  syn:"Synonymes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Regroupement automatique : mêmes consonnes et sens proche",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
+  syn:"Synonymes",ant:"Contraires",exs:"Exemples",forms:"formes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Mêmes consonnes et sens proche. D’après A. Amaniss quand il donne la racine, sinon regroupement automatique",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
   v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Atlas central",shi:"Tachelhit",kab:"Kabyle",rif:"Tarifit"},
  ar:{uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
   foot:"مجاني وغير تجاري. حُوِّلت الكلمات إلى تيفيناغ آليًا عندما يكون المصدر باللاتينية فقط.",
   count:s=>`${n(s.entries)} مدخل أمازيغي، ${n(s.verbs)} فعل مصرَّف، ${n(s.roots)} عائلة جذور، ${n(s.sentences)} جملة قبائلية.`,
   exact:"مداخل القاموس",partial:"ورد أيضًا في",meaning:"المعنى",ok:"متقاطع",warn:"غير مؤكَّد",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",warnT:"وُجد عبر لغة وسيطة واحدة فقط",
   none:q=>`لا توجد نتيجة لـ «${q}». تحقق من الإملاء أو جرّب الكلمة بالفرنسية أو العربية أو الإنجليزية.`,ex:"جمل قبائلية",pl:"الجمع",cs:"حالة الإلحاق",more:"عرض المزيد",loading:"جارٍ تحميل القاموس…",err:"تعذّر تحميل القاموس. تحقق من الاتصال وأعد تحميل الصفحة.",
-  syn:"مرادفات",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"تجميع آلي: الحروف الساكنة نفسها ومعنى قريب",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
+  syn:"مرادفات",ant:"أضداد",exs:"أمثلة",forms:"صيغ",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"الحروف الساكنة نفسها ومعنى قريب. نقلًا عن أ. أمانيس حين يذكر الجذر، وإلا فالتجميع آلي",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
   v:"فعل",n:"اسم",a:"صفة",r:"ظرف",zgh:"الأمازيغية المعيارية المغربية",tzm:"الأطلس المتوسط",shi:"تاشلحيت",kab:"القبائلية",rif:"تاريفيت"}};
-const L2T={a:"ⴰ",b:"ⴱ",c:"ⵛ","č":"ⵞ",d:"ⴷ","ḍ":"ⴹ",e:"ⴻ",f:"ⴼ",g:"ⴳ","ǧ":"ⴵ",h:"ⵀ","ḥ":"ⵃ",i:"ⵉ",j:"ⵊ",k:"ⴽ",l:"ⵍ",m:"ⵎ",n:"ⵏ",o:"ⵓ",p:"ⵒ",q:"ⵇ","ɣ":"ⵖ",r:"ⵔ","ṛ":"ⵕ",s:"ⵙ","ṣ":"ⵚ",t:"ⵜ","ṭ":"ⵟ",u:"ⵓ",v:"ⵠ",w:"ⵡ",x:"ⵅ",y:"ⵢ",z:"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ"};
-const T2L={}; for(const k in L2T) if(!"oţ".includes(k)) T2L[L2T[k]]=k;
+const L2T={a:"ⴰ",b:"ⴱ",c:"ⵛ","č":"ⵞ",d:"ⴷ","ḍ":"ⴹ",e:"ⴻ",f:"ⴼ",g:"ⴳ","ǧ":"ⴵ",h:"ⵀ","ḥ":"ⵃ",i:"ⵉ",j:"ⵊ",k:"ⴽ",l:"ⵍ",m:"ⵎ",n:"ⵏ",o:"ⵓ",p:"ⵒ",q:"ⵇ","ɣ":"ⵖ",r:"ⵔ","ṛ":"ⵕ",s:"ⵙ","ṣ":"ⵚ",t:"ⵜ","ṭ":"ⵟ",u:"ⵓ",v:"ⵠ",w:"ⵡ",x:"ⵅ",y:"ⵢ",z:"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"};
+const T2L={}; for(const k in L2T) if(!"oţḷ".includes(k)) T2L[L2T[k]]=k;
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let ui=store.get("ui")||({fr:"fr",ar:"ar"}[(navigator.language||"").slice(0,2)]||"en"), lang="fr", rev=false, D={}, t=T[ui];
@@ -52,7 +52,7 @@ const parts=(g,l)=>fold(g.replace(/\([^)]*\)|\[[^\]]*\]/g," ")).split(/[,;/|،؛
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
 const once={}; const data=(k,u)=>once[k]??=get(u).then(d=>D[k]=d).catch(e=>{delete once[k];throw e});
 async function base(){
-  await Promise.all([data("entries","data/entries.json"),data("meanings","data/meanings.json"),data("rel","data/relations.json")]);
+  await Promise.all([data("entries","data/entries.json"),data("meanings","data/meanings.json"),data("rel","data/relations.json"),data("ex","data/examples.json")]);
   if(!D.keys){D.keys=D.entries.map(e=>amz(e[0]));D.lkeys=D.entries.map(e=>amz(e[1]));D.pkeys=D.entries.map(e=>e[5]?e[5].split(/[,;/ ]+/).map(amz):[]);
 D.verbSet=new Set(D.rel[2]);
     D.back=new Map();D.meanings.forEach((m,k)=>m.forEach(([i,c])=>{(D.back.get(i)||D.back.set(i,[]).get(i)).push([k,c])}))}
@@ -64,12 +64,12 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 const rtl=l=>l==="ar"||l==="fa"?"rtl":"ltr";
 function word(txt,l){const s=el("span","",txt);s.lang=l;s.dir=rtl(l);return s}
 function card(i,conf,extra){
-  const [tif,lat,pos,v,,pl,cs,senses]=D.entries[i], c=el("article","e"), w=el("div","w");
+  const [tif,lat,pos,v,,pl,cs,senses,forms]=D.entries[i], c=el("article","e"), w=el("div","w");
   const a=el("span","t",tif);a.lang="zgh";a.dir="ltr";const b=el("span","l",lat);b.dir="ltr";w.append(a,b);
   w.append(el("span","i",[t[pos],t[v]].filter(Boolean).join(" · ")));
   if(conf){const x=el("span","b "+(conf>1?"ok":"warn"),conf>1?t.ok:t.warn);x.title=conf>1?t.okT:t.warnT;w.append(x)}
   c.append(w);
-  const inf=[pl&&`${t.pl}: ${pl} (${[...pl].map(x=>T2L[x]||x).join("")})`,cs&&`${t.cs}: ${cs} (${[...cs].map(x=>T2L[x]||x).join("")})`].filter(Boolean);
+  const inf=[forms&&`${t.forms}: ${forms}`,pl&&`${t.pl}: ${pl} (${[...pl].map(x=>T2L[x]||x).join("")})`,cs&&`${t.cs}: ${cs} (${[...cs].map(x=>T2L[x]||x).join("")})`].filter(Boolean);
   if(inf.length){const p=el("p","i",inf.join(" · "));c.append(p)}
   const g=el("dl","g");
   for(const [l,k] of Object.entries(PIVOTS)){const x=[...new Set(senses.map(s=>s[k]).filter(Boolean))];if(!x.length)continue;
@@ -89,11 +89,14 @@ function chip(i,note){const e=D.entries[i],b=el("button","chip");b.type="button"
   b.title=[...new Set(e[7].map(m=>m[PIVOTS[ui]]||m[2]||m[0]||m[1]))].slice(0,3).join(" ; ");
   b.onclick=()=>{rev=true;$("q").value=e[0];paint();search();scrollTo({top:0})};return b}
 function relations(i,c){
-  const [s,d,r]=D.rel[0][i], add=(label,kids,title)=>{const p=el("div","rel"),h=el("span","rl",label);if(title)h.title=title;p.append(h,...kids);c.append(p)};
-  if(s)for(const [j,os] of s){const m=D.entries[i][7][j],g=(m[PIVOTS[ui]]||m[0]||m[2]||m[1]);const x=s.length>1||D.entries[i][7].length>1?`${t.syn} (${g.length>40?g.slice(0,38)+"…":g})`:t.syn;add(x,os.map(o=>chip(o)))}
+  const [s,d,r,a]=D.rel[0][i], add=(label,kids,title)=>{const p=el("div","rel"),h=el("span","rl",label);if(title)h.title=title;p.append(h,...kids);c.append(p)};
+  if(s)for(const [j,os] of s){if(j<0){add(t.syn,os.map(o=>chip(o)));continue}const m=D.entries[i][7][j],g=(m[PIVOTS[ui]]||m[0]||m[2]||m[1]);const x=s.length>1||D.entries[i][7].length>1?`${t.syn} (${g.length>40?g.slice(0,38)+"…":g})`:t.syn;add(x,os.map(o=>chip(o)))}
+  if(a)add(t.ant,a.map(o=>chip(o)));
   if(d)add(t.dia,d.map(o=>chip(o,t[D.entries[o][3]])));
   if(r>=0){const [k,ms]=D.rel[1][r],o=ms.filter(x=>D.entries[x[0]][0]!==D.entries[i][0]);
     if(o.length)add(`${t.root} ${[...k].map(x=>L2T[x]||x).join(" ")} (${[...k].join("-").toUpperCase()})`,o.map(([x,tag])=>chip(x,t.drv[tag])),t.rootT)}
+  const ex=D.ex[i];if(ex){const box=el("div","exs");for(const [z,f] of ex){const p=el("p"),b=el("span","",z);b.dir="ltr";b.lang="tzm";const tf=el("span","",toTif(z));tf.dir="ltr";tf.lang="zgh";p.append(tf,el("br"),b,el("br"),word(f,"fr"));box.append(p)}
+    const dt=el("details");dt.append(el("summary","",`${t.exs} (${n(ex.length)})`),box);c.append(dt)}
 }
 const PRON=["ⵏⴽⴽⵉ",["ⴽⵢⵢⵉ","ⴽⵎⵎⵉ"],["ⵏⵜⵜⴰ","ⵏⵜⵜⴰⵜ"],["ⵏⴽⴽⵯⵏⵉ","ⵏⴽⴽⵯⵏⵜⵉ"],["ⴽⵯⵏⵏⵉ","ⴽⵯⵏⵏⵉⵎⵜⵉ"],["ⵏⵜⵏⵉ","ⵏⵜⵏⵜⵉ"]];
 function form(w){const s=el("td"),a=el("div","",w||"–"),b=el("div","cl",lat(w));a.lang="zgh";a.dir=b.dir="ltr";s.append(a,b);return s}

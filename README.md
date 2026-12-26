@@ -39,16 +39,19 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 
 ![The verb kcm with its synonyms, other dialects, root family and conjugation](images/word-kcm.png)
 
+![The verb rwel with synonyms, opposites, root family and examples](images/word-rwel.png)
+
 | On the page | Meaning |
 |---|---|
 | **Cross-checked** | At least two of French, Arabic and English agree, or Wiktionary lists the word |
 | **Unverified** | Only one language supports the link. Check it before you rely on it |
+| **Opposites**, **Examples** | Given by Ali Amaniss for Central Atlas words. Examples are translated into French |
 | **Synonyms** | Words with the same meaning, grouped by sense |
 | **In other dialects** | The same meaning in Tarifit, Tashelhit, Central Atlas or Kabyle |
-| **Same root** | Words sharing consonants and a related meaning. Click any word to open it |
+| **Same root** | Words sharing consonants and a related meaning. Central Atlas roots come from Ali Amaniss. Click any word to open it |
 | **Conjugation** | Full verb table in both scripts |
 
-Synonyms, roots and cross-checks are computed automatically. No linguist has reviewed them, so mistakes remain. Please [report wrong entries](https://github.com/MoroccanLanguageProject/Amawal-Amazigh/issues).
+Most synonyms and roots, and all cross-checks, are computed automatically. No linguist has reviewed them, so mistakes remain. Please [report wrong entries](https://github.com/MoroccanLanguageProject/Amawal-Amazigh/issues).
 
 ### Link to a word
 
@@ -62,17 +65,18 @@ Everything is plain JSON in [`docs/data`](docs/data).
 
 | File | Content |
 |---|---|
-| `entries.json` | One row per word: Tifinagh, Latin, part of speech, variety, source, plural, construct state, then senses as `[French, Arabic, English]` |
+| `entries.json` | One row per word: Tifinagh, Latin, part of speech, variety, source, plural, construct state, senses as `[French, Arabic, English]`, then verb forms when known |
 | `meanings.json` | For each meaning, a list of `[entry number, confidence]`. Confidence 1 is unverified, 2 or 3 is cross-checked |
 | `lex/<language>.json` | `[meaning number, [words]]` for each language |
-| `relations.json` | Synonyms, dialect matches and root families |
+| `relations.json` | For each entry: synonyms, dialect matches, root family, opposites. Then the root families |
+| `examples.json` | Central Atlas examples with French translation, by entry number |
 | `verbs.json` | Conjugation tables |
 | `sentences.json` | Kabyle sentences with French translation and Tatoeba number |
 
 ```python
 import json
 entries = json.load(open("docs/data/entries.json", encoding="utf8"))
-for tifinagh, latin, pos, variety, source, plural, construct, senses in entries:
+for tifinagh, latin, pos, variety, source, plural, construct, senses, forms in entries:
     if latin == "kcm":
         print(tifinagh, variety, senses)
 ```
@@ -93,6 +97,8 @@ It needs Python 3.10+ and git. All settings are at the top of the script. To add
 
 GitHub also rebuilds the data when that script changes, or from **Actions > Rebuild dictionary > Run workflow**. GitHub Pages publishes the `/docs` folder of `main`.
 
+`data/amaniss.json` comes from the PDF of the book, read by `scripts/import_amaniss.py`. The PDF itself is not in the repository.
+
 ## Licences
 
-The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.
+The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM, Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.

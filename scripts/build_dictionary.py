@@ -24,9 +24,9 @@ ENABLED = {
     "kaikki":  True,   # Wiktionary Tarifit, Tashelhit, Central Atlas (CC BY-SA); needs internet access to kaikki.org
     "wikt":    True,   # Wiktionary words via Open Multilingual Wordnet (CC BY-SA)
     "amaniss": True,   # Central Atlas-French, A. Amaniss, 2012 (permission reported by the maintainer), data/amaniss.json
-    "gram":    True,   # IRCAM/INALCO grammatical vocabulary, 2009, fr/ar/en, data/ircam_grammar.csv
-    "media":   True,   # IRCAM media vocabulary, 2008, fr/en, data/ircam_media.csv
-    "geol":    True,   # IRCAM geology lexicon, S. Kamel, 2006, fr, data/ircam_geology.csv
+    "gram":    True,   # IRCAM/INALCO grammatical vocabulary, 2009, fr/ar/en (permission reported by the maintainer), data/ircam_grammar.csv
+    "media":   True,   # IRCAM media vocabulary, 2008, fr/en (permission reported by the maintainer), data/ircam_media.csv
+    "geol":    True,   # IRCAM geology lexicon, S. Kamel, 2006, fr (permission reported by the maintainer), data/ircam_geology.csv
     "tafsut":  True,   # Kabyle maths lexicon, fr (CC BY 4.0)
     "oulhaj":  True,   # English-Tashelhit, L. Oulhaj (permission reported by the maintainer)
     "dallet":  True,   # Kabyle-French, J.-M. Dallet, 1982 (permission reported by the maintainer)

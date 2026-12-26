@@ -39,7 +39,7 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 
 ### Subject dictionaries
 
-The home page opens eight themed lists: law, mathematics, grammar and linguistics, education and school, media and politics, computing, geology, and animals. Grammar, media and geology hold the words of three IRCAM vocabularies. All lists also gather other words of the dictionary by meaning. To add or remove a word, edit [`data/themes.csv`](data/themes.csv): the word in Latin script, the section (`law math grammar school media computing geology animals`) and `add` or `remove`. The rules are at the top of `scripts/themes.py`.
+The home page opens eight themed lists: law, mathematics, grammar and linguistics, education and school, media and politics, computing, geology, and animals. Grammar, media and geology hold the words of three IRCAM vocabularies, and animals holds those of M. Oussous's animal lexicon. All lists also gather other words of the dictionary by meaning. To add or remove a word, edit [`data/themes.csv`](data/themes.csv): the word in Latin script, the section (`law math grammar school media computing geology animals`) and `add` or `remove`. The rules are at the top of `scripts/themes.py`.
 
 ### Reading a result
 
@@ -87,7 +87,7 @@ Everything is plain JSON in [`docs/data`](docs/data).
 | `themes.json` | For each subject, a list of `[entry number, sense number]` |
 | `verbs.json` | Conjugation tables |
 | `patterns.json` | The 30 model verbs of IRCAM's conjugation manual, used for verbs without a table of their own |
-| `sentences.json` | Kabyle sentences with French translation and Tatoeba number |
+| `sentences.json` | Example sentences with French translation: Moroccan ones from the *Nouvelle grammaire* (`p` + page), then Kabyle ones (Tatoeba number) |
 
 ```python
 import json
@@ -115,8 +115,8 @@ GitHub also rebuilds the data when that script changes, or from **Actions > Rebu
 
 `data/amaniss.json` comes from the PDF of the book, read by `scripts/import_amaniss.py`. The PDF itself is not in the repository.
 
-`data/ircam_grammar.csv`, `data/ircam_media.csv` and `data/ircam_geology.csv` hold the three IRCAM vocabularies, one word per line. `data/ircam_verbs.csv` lists the verbs of IRCAM's conjugation manual with their pattern number, `data/ircam_patterns.json` holds the table of the model verb of each pattern, and `data/ircam_new_grammar.csv` holds words of IRCAM's *Nouvelle grammaire*. To correct a word, edit its line; the dictionary rebuilds by itself. In `borrowed_from`, `fr:zinc` means the book records the borrowing and `fr?:film` means it was judged from the form.
+`data/ircam_grammar.csv`, `data/ircam_media.csv` and `data/ircam_geology.csv` hold the three IRCAM vocabularies, one word per line. `data/ircam_verbs.csv` lists the verbs of IRCAM's conjugation manual with their pattern number, `data/ircam_patterns.json` holds the table of the model verb of each pattern, and `data/ircam_new_grammar.csv` holds words of IRCAM's *Nouvelle grammaire*, with its example sentences in `data/ircam_sentences.csv`. `data/animals.csv` holds the animal lexicon. To correct a word, edit its line; the dictionary rebuilds by itself. In `borrowed_from`, `fr:zinc` means the book records the borrowing and `fr?:film` means it was judged from the form.
 
 ## Licences
 
-The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM (general dictionary and grammar, media and geology vocabularies), Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. The words taken from IRCAM's conjugation manual and *Nouvelle grammaire* are © IRCAM. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.
+The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM (general dictionary, grammar, media and geology vocabularies, conjugation manual and *Nouvelle grammaire*), Oussous/Tawalt (animal lexicon), Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.

@@ -47,7 +47,8 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 |---|---|
 | **Cross-checked** | At least two of French, Arabic and English agree, or Wiktionary lists the word |
 | **Unverified** | Only one language supports the link. Check it before you rely on it |
-| **Opposites**, **Examples** | Given by Ali Amaniss for Central Atlas words. Examples are translated into French |
+| **Opposites**, **Examples** | Opposites come from Ali Amaniss, examples from Ali Amaniss and Bennasser Oussikoum, for Central Atlas words. Examples are translated into French |
+| **partly automatic** | Some English or Arabic translations of the Ayt Wirra words were made by a machine and checked against WordNet |
 | **from Arabic**, **perhaps from Arabic** | A loan recorded by the source, or one guessed from form and meaning |
 | **Words not marked as borrowed** | For a loan, other words with the same meaning, its own dialect first |
 | **Synonyms** | Words with the same meaning, grouped by sense |
@@ -110,8 +111,8 @@ GitHub also rebuilds the data when that script changes, or from **Actions > Rebu
 
 `data/amaniss.json` comes from the PDF of the book, read by `scripts/import_amaniss.py`. The PDF itself is not in the repository.
 
-`data/ircam_grammar.csv`, `data/ircam_media.csv` and `data/ircam_geology.csv` hold the three IRCAM vocabularies, one word per line. `data/ircam_verbs.csv` lists the verbs of IRCAM's conjugation manual with their pattern number, `data/ircam_patterns.json` holds the table of the model verb of each pattern, and `data/ircam_new_grammar.csv` holds words of IRCAM's *Nouvelle grammaire*, with its example sentences in `data/ircam_sentences.csv`. `data/animals.csv` holds the animal lexicon. To correct a word, edit its line; the dictionary rebuilds by itself. In `borrowed_from`, `fr:zinc` means the book records the borrowing and `fr?:film` means it was judged from the form.
+`data/ircam_grammar.csv`, `data/ircam_media.csv` and `data/ircam_geology.csv` hold the three IRCAM vocabularies, one word per line. `data/ircam_verbs.csv` lists the verbs of IRCAM's conjugation manual with their pattern number, `data/ircam_patterns.json` holds the table of the model verb of each pattern, and `data/ircam_new_grammar.csv` holds words of IRCAM's *Nouvelle grammaire*, with its example sentences in `data/ircam_sentences.csv`. `data/animals.csv` holds the animal lexicon, and `data/ayt_wirra.csv` the Ayt Wirra dictionary, one meaning per line. To correct a word, edit its line; the dictionary rebuilds by itself. In `borrowed_from`, `fr:zinc` means the book records the borrowing and `fr?:film` means it was judged from the form.
 
 ## Licences
 
-The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM (general dictionary, grammar, media and geology vocabularies, conjugation manual and *Nouvelle grammaire*), Oussous/Tawalt (animal lexicon), Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.
+The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM (general dictionary, grammar, media and geology vocabularies, conjugation manual and *Nouvelle grammaire*), Oussous/Tawalt (animal lexicon), Oussikoum (Ayt Wirra dictionary), Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](https://moroccanlanguageproject.github.io/Amawal-Amazigh/sources.html) before you reuse it.

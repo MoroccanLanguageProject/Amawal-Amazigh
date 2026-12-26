@@ -28,12 +28,14 @@ ENABLED = {
     "conj":    True,   # IRCAM conjugation manual, 2012, verbs with fr/ar glosses, data/ircam_verbs.csv
     "ngram":   True,   # words of IRCAM's Nouvelle grammaire, 2008, fr, data/ircam_new_grammar.csv
     "animal":  True,   # Lexique animal, M. Oussous, Tawalt, fr/ar, used if data/animals.csv is present
+    "wirra":   True,   # Central Atlas-French, dialect of the Ayt Wirra, B. Oussikoum, IRCAM (permission reported by the maintainer), data/ayt_wirra.csv
     "tafsut":  True,   # Kabyle maths lexicon, fr (CC BY 4.0)
     "oulhaj":  True,   # English-Tashelhit, L. Oulhaj (permission reported by the maintainer)
     "dallet":  True,   # Kabyle-French, J.-M. Dallet, 1982 (permission reported by the maintainer)
 }
 BUILD_SENTENCES = True          # Kabyle-French example sentences (Tatoeba, CC BY 2.0 FR)
 SENTENCES_PER_WORD = 4
+EXAMPLES_PER_WORD = 5            # examples shown under a word of the Ayt Wirra dictionary
 SENTENCE_WORDS = (2, 9)
 MAX_SENTENCES = 30000
 MAX_ENTRIES_PER_MEANING = 12
@@ -59,7 +61,7 @@ REPOS = {
     "verbs": "agnagay/Amazigh-conjugation-dataset", "wold": "lexibank/wold", "dallet_refs": "sferhah/DigitizedDallet"}
 # ====================================================================
 
-VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm", "gram": "zgh", "media": "zgh", "geol": "zgh", "conj": "zgh", "ngram": "zgh", "animal": "mul"}
+VARIETY = {"dglai": "zgh", "ahansal": "tzm", "oulhaj": "shi", "dallet": "kab", "tafsut": "kab", "verbs": "zgh", "wold": "rif", "amaniss": "tzm", "gram": "zgh", "media": "zgh", "geol": "zgh", "conj": "zgh", "ngram": "zgh", "animal": "mul", "wirra": "tzm"}
 L2T = {"a":"ⴰ","b":"ⴱ","c":"ⵛ","č":"ⵞ","d":"ⴷ","ḍ":"ⴹ","e":"ⴻ","f":"ⴼ","g":"ⴳ","ǧ":"ⴵ","h":"ⵀ","ḥ":"ⵃ",
        "i":"ⵉ","j":"ⵊ","k":"ⴽ","l":"ⵍ","m":"ⵎ","n":"ⵏ","o":"ⵓ","p":"ⵒ","q":"ⵇ","ɣ":"ⵖ","r":"ⵔ","ṛ":"ⵕ",
        "s":"ⵙ","ṣ":"ⵚ","t":"ⵜ","ṭ":"ⵟ","u":"ⵓ","v":"ⵠ","w":"ⵡ","x":"ⵅ","y":"ⵢ","z":"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"}
@@ -270,6 +272,25 @@ def src_animal():
             w["m"] += e["m"]; w["o"] = w["o"] or e["o"]; w["pl"] = w["pl"] or e["pl"]
     return words.values()
 
+def src_wirra():
+    """One line per meaning; the meanings of a word are grouped. English and Arabic are machine translations that
+    WordNet links to the French word: they are shown as such (4th item = 1) and never count as evidence."""
+    words = collections.OrderedDict()
+    with (ROOT / "data" / "ayt_wirra.csv").open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            e = words.setdefault((r["word"], r["type"]), dict(t=to_tif(r["word"]), l=r["word"], p=r["type"], pl="", cs="", forms="", m=[], ex=[]))
+            e["pl"] = e["pl"] or to_tif(r["plural"]); e["cs"] = e["cs"] or to_tif(r["construct"]); e["forms"] = e["forms"] or r["verb_forms"]
+            if r["borrowed_from"]: lang, _, w = r["borrowed_from"].partition(":"); e["o"] = [lang, w, 2]
+            low = lambda x: x if re.match(r"(?:Dieu|Ange|Gabriel|Satan|Coran|Ramadan|Islam|Maroc|[A-ZÀ-Ý]{2})", x) else x[:1].lower() + x[1:]
+            fr, full = low(r["french"]), low(r["definition"])
+            if full != fr and full.endswith(": " + fr): full = full[:-len(fr) - 2]
+            if full != fr: fr += " (" + full.replace("(", "[").replace(")", "]") + ")"
+            m = [fr, r["arabic"], r["english"]] + ([1] if r["arabic"] or r["english"] else [])
+            if m not in e["m"]: e["m"].append(m)
+            x = [r["example"], r["example_french"]]
+            if x[0] and x not in e["ex"] and len(e["ex"]) < EXAMPLES_PER_WORD: e["ex"].append(x)
+    return words.values()
+
 def manual_verbs():
     """Verb -> its conjugation patterns and [French, Arabic] senses, from the conjugation manual"""
     out = collections.OrderedDict()
@@ -429,7 +450,7 @@ def find_loans(entries, arabic):
         # Amazigh nouns start with a vowel or t; a noun starting with l- carries the Arabic article
         # or its assimilated form (ssuq, ttaksi). The Ahansal source leaves nouns unlabelled but writes verbs as "to ..."
         noun = e["p"] == "n" or (e["s"] == "ahansal" and e["p"] == "")
-        name = any(m[0][:1].isupper() and e["s"] not in ("amaniss", "dallet") for m in e["m"])
+        name = any(m[0][:1].isupper() and e["s"] not in ("amaniss", "dallet", "wirra") for m in e["m"])
         passive = any(re.match("Passif|Ss. pass", m[0]) for m in e["m"])
         if noun and not name and not passive and (re.match(r"l[^aeiuo]", e["l"]) or re.match(r"([cdḍjnrṛsṣtṭzẓ])\1.{3}", e["l"])): e["o"] = ["", "", 1]; continue
         for k in known.get(fold(e["l"]), ()):             # the same word is documented elsewhere
@@ -444,7 +465,7 @@ def is_loan(e):
 def relations(entries):
     n = len(entries); rel = [dict() for _ in range(n)]
     # Synonyms: one sense of each word shares a gloss in at least two pivot languages.
-    glo = [[[pieces(g, l) for g, l in zip(m, ("fr", "ar", "en"))] for m in e["m"]] for e in entries]
+    glo = [[[pieces(g, l) for g, l in zip(m if len(m) < 4 else [m[0], "", ""], ("fr", "ar", "en"))] for m in e["m"]] for e in entries]
     by = collections.defaultdict(set)
     for i, senses in enumerate(glo):
         for j, s in enumerate(senses):
@@ -609,6 +630,7 @@ def main():
                     b["m"] += [m for m, n in zip(e["m"], new) if not any(n[x] & have[x] for x in range(3)) or (n[1] and not have[1])]
                 else: b["m"] += [m for m, n in zip(e["m"], new) if any(n[x] - have[x] for x in range(3))]
                 b["p"] = b["p"] or e["p"]; b["pl"] = b.get("pl") or e.get("pl", ""); b["cs"] = b.get("cs") or e.get("cs", ""); b["forms"] = b.get("forms") or e.get("forms", "")
+                if e.get("ex"): b["ex"] = (b.get("ex") or []) + [x for x in e["ex"] if x not in (b.get("ex") or [])]
                 if e.get("o") and (not b.get("o") or b["o"][2] < e["o"][2]): b["o"] = e["o"]
                 return k
         key = (e["t"], e["p"], src)
@@ -622,7 +644,7 @@ def main():
         seen[key] = len(entries); near[e["t"], e["v"]].append(len(entries)); entries.append(e)
         return seen[key]
 
-    for name in ("dglai", "verbs", "conj", "gram", "ngram", "media", "geol", "ahansal", "wold", "amaniss", "kaikki", "tafsut", "oulhaj", "animal", "dallet"):
+    for name in ("dglai", "verbs", "conj", "gram", "ngram", "media", "geol", "ahansal", "wold", "amaniss", "wirra", "kaikki", "tafsut", "oulhaj", "animal", "dallet"):
         if ENABLED[name]:
             n = len(entries)
             for e in globals()["src_" + name]():
@@ -644,6 +666,7 @@ def main():
     weak = set()
     for i, e in enumerate(entries):
         for order, m in enumerate(e["m"]):
+            if len(m) > 3: m = [m[0], "", ""]                 # machine translations are not evidence
             hits = collections.defaultdict(set)
             for lang, gloss in zip(("fr", "ar", "en"), m):
                 for w in pieces(gloss, lang):

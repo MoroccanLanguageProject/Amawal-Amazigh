@@ -172,7 +172,7 @@ async function sentences(q,out,token){
 }
 let run=0;
 async function search(push=true){
-  const q=$("q").value.trim(),out=$("out"),token=++run;if(!q){out.replaceChildren();return}
+  const q=$("q").value.trim(),out=$("out"),token=++run;$("hero").classList.toggle("small",!!q);if(!q){out.replaceChildren();return}
   if(/[\u2d30-\u2d7f]/.test(q)&&!rev){rev=true;paint()}
   if(push)history.replaceState(null,"","#"+new URLSearchParams({l:lang,d:rev?"z":"",q}));
   out.replaceChildren(el("p","",t.loading));

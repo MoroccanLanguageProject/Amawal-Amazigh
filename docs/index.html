@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agaraw n wawal amazigh: Tamazight dictionary in 20 languages</title>
 <meta name="description" content="Free Tamazight dictionary: search in 20 languages, results in Tifinagh and Latin script.">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Agaraw n wawal amazigh">
+<meta property="og:description" content="Free Tamazight dictionary in 20 languages, in Tifinagh and Latin script.">
+<meta property="og:image" content="https://moroccanlanguageproject.github.io/Amawal-Amazigh/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#142c55">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><span class="tif" lang="zgh">ⴰⴳⴰⵔⴰⵡ ⵏ ⵡⴰⵡⴰⵍ ⴰⵎⴰⵣⵉⵖ</span><span lang="zgh-Latn">Agaraw n wawal amazigh</span></a>
+<h1 class="sr">Agaraw n wawal amazigh</h1>
+<div class="hero" id="hero"><a href="./"><picture><source srcset="img/banner.webp" type="image/webp"><img src="img/banner.jpg" width="1493" height="640" alt="Agaraw n wawal amazigh, ⴰⴳⴰⵔⴰⵡ ⵏ ⵡⴰⵡⴰⵍ ⴰⵎⴰⵣⵉⵖ"></picture></a>
   <label class="ui"><span class="sr" data-t="uiLang"></span>
-    <select id="ui"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label>
+    <select id="ui"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label></div>
 </header>
 <main>
   <form id="form" role="search">
@@ -31,6 +38,6 @@
 </main>
 <footer><p id="count"></p><p data-t="foot"></p><p><a href="sources.html" data-t="sources"></a></p></footer>
 <noscript>This dictionary needs JavaScript.</noscript>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -35,7 +35,7 @@ const FILES = {
 "img/banner.webp": "ee1e79befc5cd4e3",
 "img/icon-180.png": "305d5f2a5744dfde",
 "img/icon-192.png": "7f429e2c578d800c",
-"index.html": "6b87efba094e5b33",
+"index.html": "eb2e9e47102f1441",
 "install.js": "bb430e57dd588f55",
 "manifest.webmanifest": "230d976fcd032569",
 "style.css": "a6f955cbaf0fbc5f"

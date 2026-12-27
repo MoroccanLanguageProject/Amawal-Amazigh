@@ -25,6 +25,8 @@ Press the arrow button to swap direction, then type in Tifinagh or Latin. Typing
 
 You don't need special letters. These all find the same word: `ⵜⴰⵎⵖⴰⵔⵜ`, `tamɣart`, `tamghart`.
 
+In Tifinagh, the silent ⴻ is written only between two identical consonants (ⴰⴽⵔⴻⵔ), as in the IRCAM dictionary. You can type it or leave it out.
+
 | You can type | For |
 |---|---|
 | `gh` | ɣ ⵖ |
@@ -47,13 +49,13 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 |---|---|
 | **Cross-checked** | At least two of French, Arabic and English agree, or Wiktionary lists the word |
 | **Unverified** | Only one language supports the link. Check it before you rely on it |
-| **Opposites**, **Examples** | Opposites come from Ali Amaniss, examples from Ali Amaniss and Bennasser Oussikoum, for Central Atlas words. Examples are translated into French |
+| **Opposites**, **Examples** | Opposites come from Ali Amaniss, examples from Ali Amaniss and Bennasser Oussikoum, for Central words. Examples are translated into French |
 | **partly automatic** | Some English or Arabic translations of the Ayt Wirra words were made by a machine and checked against WordNet |
 | **from Arabic**, **perhaps from Arabic** | A loan recorded by the source, or one guessed from form and meaning |
 | **Words not marked as borrowed** | For a loan, other words with the same meaning, its own dialect first |
 | **Synonyms** | Words with the same meaning, grouped by sense |
-| **In other dialects** | The same meaning in Tarifit, Tashelhit, Central Atlas or Kabyle |
-| **Same root** | Words sharing consonants and a related meaning. Central Atlas roots come from Ali Amaniss. Click any word to open it |
+| **In other dialects** | The same meaning in the North (Agafa), Centre (Ammas), South (Iffus) or in Kabyle |
+| **Same root** | Words sharing consonants and a related meaning. Roots of Central words come from Ali Amaniss. Click any word to open it |
 | **Conjugation** | Full verb table in both scripts |
 
 Most synonyms and roots, and all cross-checks, are computed automatically. No linguist has reviewed them, so mistakes remain. Please [report wrong entries](https://github.com/MoroccanLanguageProject/Amawal-Amazigh/issues).
@@ -73,6 +75,16 @@ The dictionary can be installed like an app. It then has its own icon and works 
 
 Open it once with internet and leave it open until it says it is ready. Updates arrive by themselves: only the changed files are downloaded.
 
+### Names of the dialects
+
+Dialects are named by their place in Morocco.
+
+| Name | Place | Also called | Code in the data |
+|---|---|---|---|
+| Tamaziɣt n ugafa (Agafa), ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵓⴳⴰⴼⴰ | Northern | Tarifit | `rif` |
+| Tamaziɣt n wammas (Ammas), ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵡⴰⵎⵎⴰⵙ | Central | Tamazight of the Atlas | `tzm` |
+| Tamaziɣt n iffus (Iffus), ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵉⴼⴼⵓⵙ | Southern | Tashelhit | `shi` |
+
 ### Link to a word
 
     https://moroccanlanguageproject.github.io/Amawal-Amazigh/#l=LANGUAGE&d=&q=WORD
@@ -89,7 +101,7 @@ Everything is plain JSON in [`docs/data`](docs/data).
 | `meanings.json` | For each meaning, a list of `[entry number, confidence]`. Confidence 1 is unverified, 2 or 3 is cross-checked |
 | `lex/<language>.json` | `[meaning number, [words]]` for each language |
 | `relations.json` | For each entry: synonyms, dialect matches, root family, opposites, words for a loan. Then the root families |
-| `examples.json` | Central Atlas examples with French translation, by entry number |
+| `examples.json` | Central examples with French translation, by entry number |
 | `verbs.json` | Conjugation tables |
 | `patterns.json` | The 30 model verbs of IRCAM's conjugation manual, used for verbs without a table of their own |
 | `sentences.json` | Example sentences with French translation: Moroccan ones from the *Nouvelle grammaire* (`p` + page), then Kabyle ones (Tatoeba number) |

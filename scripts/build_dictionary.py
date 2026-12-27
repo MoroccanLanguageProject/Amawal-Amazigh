@@ -82,8 +82,15 @@ def load(path):
 def nfc(s):
     return unicodedata.normalize("NFC", s or "").strip()
 
+def silent_e(t):
+    """Standard spelling: the silent vowel is written only between two identical consonants (akrer), as in IRCAM's dictionary."""
+    def keep(m):
+        a, b = t[:m.start()].rstrip("ⵯ")[-1:], t[m.end():][:1]
+        return "ⴻ" if a == b and a.strip() else ""
+    return re.sub("ⴻ+", keep, t or "") or t
+
 def to_tif(s):
-    return "".join(L2T.get(c, c) for c in nfc(s).lower())
+    return silent_e("".join(L2T.get(c, c) for c in nfc(s).lower()))
 
 def to_lat(s):
     return "".join(T2L.get(c, c) for c in nfc(s))
@@ -616,9 +623,11 @@ def load_wordnet():
     return lex
 
 def main():
-    entries, seen, same, near = [], {}, collections.defaultdict(list), collections.defaultdict(list)
+    entries, seen, same, near = [], {}, collections.defaultdict(list), collections.defaultdict(list); spelled = set()
     def add(e, src):
         v = e.get("v") or VARIETY.get(src, "")
+        for x in ("t", "pl", "cs"):
+            if e.get(x): e[x] = silent_e(e[x])
         if "sec" not in e:                                # the same word of the same dialect from another source
             for k in [k for x in ((v,) if v != "mul" else ("mul", "zgh", "tzm", "shi")) for k in near[e["t"], x]]:
                 b = entries[k]
@@ -633,7 +642,7 @@ def main():
                 if e.get("ex"): b["ex"] = (b.get("ex") or []) + [x for x in e["ex"] if x not in (b.get("ex") or [])]
                 if e.get("o") and (not b.get("o") or b["o"][2] < e["o"][2]): b["o"] = e["o"]
                 return k
-        key = (e["t"], e["p"], src)
+        key = (e["t"], e["p"], src, e["l"]); spelled.add(key[:3])     # ger and gre are both ⴳⵔ: two words
         for k in same[key]:                               # merge true duplicates, keep homographs apart
             have = entries[k]["m"]
             if any(m in have for m in e["m"]):
@@ -648,7 +657,7 @@ def main():
         if ENABLED[name]:
             n = len(entries)
             for e in globals()["src_" + name]():
-                if name == "verbs" and (e["t"], "v", "dglai") in seen: continue    # already there with fuller glosses
+                if name == "verbs" and (e["t"], "v", "dglai") in spelled: continue    # already there with fuller glosses
                 if e["t"] and any(any(m) for m in e["m"]): add(e, name)
             print(f"{name:8} {len(entries) - n:6} entries")
 

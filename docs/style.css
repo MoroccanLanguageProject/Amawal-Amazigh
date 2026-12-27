@@ -75,3 +75,13 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:8px;bor
 #update{position:fixed;z-index:5;inset-inline:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#142c55;color:#fff6e2;border:1px solid #e2b15c;border-radius:12px;box-shadow:0 6px 24px #0005}
 #update button{background:#e2b15c;color:#142c55;border:0}
 #app button:not(.x){background:var(--btn);color:var(--on);border-color:var(--btn);font-weight:600;cursor:pointer}
+/* Tifinagh keyboard */
+.box #kbBtn{display:flex;align-items:center;gap:5px;padding-inline:10px;background:var(--chip);color:var(--ind);border-color:var(--line);font-weight:400}
+.box #kbBtn[aria-expanded=true]{background:var(--btn);color:var(--on);border-color:var(--btn)}
+#kb{margin:12px auto 0;max-width:640px;user-select:none;-webkit-user-select:none;touch-action:manipulation}#kb[hidden]{display:none}
+#kb .row{display:flex;justify-content:center;gap:5px;margin-bottom:6px}
+.k{flex:1 1 0;min-width:0;max-width:60px;height:50px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;background:var(--bg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k b{font-size:1.35rem;font-weight:400}.k small{font-size:.68rem;color:var(--mute)}
+.k:active{background:var(--btn);color:var(--on)}.k:active small{color:inherit}
+.k.wide{flex-grow:1.6;max-width:90px;font-size:1.2rem}.k.space{flex-grow:2.4;max-width:170px;font-size:.85rem;color:var(--mute)}.k.go{flex-grow:2;max-width:120px;font-size:.9rem;font-weight:600;background:var(--btn);color:var(--on)}
+@media(max-width:480px){#kb{margin-inline:-12px}#kb .row{gap:4px}.box button[type=submit]{padding-inline:14px}.box #kbBtn svg,.box #kbBtn[aria-expanded=true]~button{display:none}.box #kbBtn{min-width:44px;justify-content:center;font-size:1.2rem}.k.go{flex-grow:2.6;font-size:.82rem}}

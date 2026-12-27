@@ -8,34 +8,34 @@ const MAX_SHOWN = 25, MAX_SENTENCES = 6;
 const HIDE_LOANS = true;      // leave borrowed words out; typing the borrowed word itself still finds it
 // ==========================================
 const T = {
- en:{uiLang:"Interface language",search:"Search",ph:"Type a word",phz:"Type a word in Tifinagh or Latin",try:"Try",sources:"Sources and licences",
+ en:{kb:"Tifinagh keyboard",kbDel:"Delete",kbSp:"Space",uiLang:"Interface language",search:"Search",ph:"Type a word",phz:"Type a word in Tifinagh or Latin",try:"Try",sources:"Sources and licences",
   foot:"Free and non-commercial. Tifinagh for sources written only in Latin is converted automatically.",
   count:s=>`${n(s.entries)} Tamazight entries, ${n(s.verbs)} conjugated verbs, ${n(s.roots)} root families, ${n(s.sentences)} example sentences.`,
   exact:"Dictionary entries",partial:"Also found in",meaning:"Meaning",ok:"Cross-checked",warn:"Unverified",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",warnT:"Found through one pivot language only",mt:"partly automatic",mtT:"Some of these translations were made by a machine and checked against WordNet",
   none:q=>`No result for “${q}”. Check the spelling, or try the word in French, Arabic or English.`,ex:"Example sentences",pl:"plural",cs:"construct state",more:"Show more",loading:"Loading the dictionary…",err:"The dictionary could not be loaded. Check your connection and reload the page.",
   orig:{ar:"Arabic",es:"Spanish",fr:"French",la:"Latin",tr:"Turkish","":""},loan:(l,w,s)=>l?`${s?"from ":"perhaps from "}${l}${w?": "+w:""}`:s?"borrowed":"perhaps borrowed",loanT:"Borrowing recorded by the source of this entry",loanP:"Not recorded by a source: guessed from its form and meaning, or because another dialect's word is a recorded loan",alt:"Words not marked as borrowed",only:q=>`Only borrowed words were found for “${q}”. No Amazigh word for it is in the dictionary yet.`,syn:"Synonyms",ant:"Opposites",exs:"Examples",forms:"forms",dia:"In other dialects",root:"Same root",rootT:"Same consonants and a related meaning. From A. Amaniss where he gives the root, otherwise grouped automatically",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
-  v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Ammas (Central)",shi:"Iffus (Southern)",kab:"Kabyle",rif:"Agafa (Northern)",mul:"Several dialects",like:(w,k)=>`Conjugated like ${w} (pattern ${k} of the IRCAM manual)`},
- fr:{uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
+  v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Ammas (Central)",shi:"Iffus (Southern)",kab:"Kabyle",rif:"Agafa (Northern)",mul:"Several dialects",like:(w,k)=>`Conjugated like ${w} (pattern ${k})`},
+ fr:{kb:"Clavier tifinagh",kbDel:"Effacer",kbSp:"Espace",uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",sources:"Sources et licences",
   foot:"Gratuit et non commercial. Pour les sources écrites seulement en latin, le tifinagh est converti automatiquement.",
   count:s=>`${n(s.entries)} entrées tamazight, ${n(s.verbs)} verbes conjugués, ${n(s.roots)} familles de racines, ${n(s.sentences)} phrases d’exemple.`,
   exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",meaning:"Sens",ok:"Recoupé",warn:"Non vérifié",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",warnT:"Trouvé par une seule langue pivot",mt:"en partie automatique",mtT:"Certaines de ces traductions ont été faites par une machine et vérifiées avec WordNet",
   none:q=>`Aucun résultat pour « ${q} ». Vérifiez l’orthographe ou essayez le mot en français, arabe ou anglais.`,ex:"Phrases d’exemple",pl:"pluriel",cs:"état d’annexion",more:"Voir plus",loading:"Chargement du dictionnaire…",err:"Le dictionnaire n’a pas pu être chargé. Vérifiez la connexion et rechargez la page.",
   orig:{ar:"l’arabe",es:"l’espagnol",fr:"le français",la:"le latin",tr:"le turc","":""},loan:(l,w,s)=>l?`${s?"de ":"peut-être de "}${l}${w?": "+w:""}`:s?"emprunt":"peut-être un emprunt",loanT:"Emprunt signalé par la source de cette entrée",loanP:"Non signalé par une source : supposé d’après la forme et le sens, ou parce que le mot est un emprunt attesté dans un autre parler",alt:"Mots non signalés comme emprunts",only:q=>`Seuls des emprunts ont été trouvés pour « ${q} ». Aucun mot amazigh n’est encore dans le dictionnaire.`,syn:"Synonymes",ant:"Contraires",exs:"Exemples",forms:"formes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Mêmes consonnes et sens proche. D’après A. Amaniss quand il donne la racine, sinon regroupement automatique",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
-  v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Ammas (Centre)",shi:"Iffus (Sud)",kab:"Kabyle",rif:"Agafa (Nord)",mul:"Divers parlers",like:(w,k)=>`Se conjugue comme ${w} (type ${k} du manuel de l’IRCAM)`},
- ar:{uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
+  v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Ammas (Centre)",shi:"Iffus (Sud)",kab:"Kabyle",rif:"Agafa (Nord)",mul:"Divers parlers",like:(w,k)=>`Se conjugue comme ${w} (type ${k})`},
+ ar:{kb:"لوحة مفاتيح تيفيناغ",kbDel:"حذف",kbSp:"مسافة",uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",sources:"المصادر والتراخيص",
   foot:"مجاني وغير تجاري. حُوِّلت الكلمات إلى تيفيناغ آليًا عندما يكون المصدر باللاتينية فقط.",
   count:s=>`${n(s.entries)} مدخل أمازيغي، ${n(s.verbs)} فعل مصرَّف، ${n(s.roots)} عائلة جذور، ${n(s.sentences)} جملة.`,
   exact:"مداخل القاموس",partial:"ورد أيضًا في",meaning:"المعنى",ok:"متقاطع",warn:"غير مؤكَّد",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",warnT:"وُجد عبر لغة وسيطة واحدة فقط",mt:"آلية جزئياً",mtT:"بعض هذه الترجمات آلية وتمت مقارنتها بقاعدة WordNet",
   none:q=>`لا توجد نتيجة لـ «${q}». تحقق من الإملاء أو جرّب الكلمة بالفرنسية أو العربية أو الإنجليزية.`,ex:"جمل أمثلة",pl:"الجمع",cs:"حالة الإلحاق",more:"عرض المزيد",loading:"جارٍ تحميل القاموس…",err:"تعذّر تحميل القاموس. تحقق من الاتصال وأعد تحميل الصفحة.",
   orig:{ar:"العربية",es:"الإسبانية",fr:"الفرنسية",la:"اللاتينية",tr:"التركية","":""},loan:(l,w,s)=>l?`${s?"من ":"ربما من "}${l}${w?": "+w:""}`:s?"مقترضة":"ربما مقترضة",loanT:"اقتراض مسجَّل في مصدر هذا المدخل",loanP:"غير مسجَّل في مصدر: مُستنتج من شكل الكلمة ومعناها أو لأنه مقترض في لهجة أخرى",alt:"كلمات غير موسومة بالاقتراض",only:q=>`لم توجد لـ «${q}» إلا كلمات مقترضة. لا توجد كلمة أمازيغية في القاموس بعد.`,syn:"مرادفات",ant:"أضداد",exs:"أمثلة",forms:"صيغ",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"الحروف الساكنة نفسها ومعنى قريب. نقلًا عن أ. أمانيس حين يذكر الجذر، وإلا فالتجميع آلي",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
-  v:"فعل",n:"اسم",a:"صفة",r:"ظرف",zgh:"الأمازيغية المعيارية المغربية",tzm:"Ammas (الوسط)",shi:"Iffus (الجنوب)",kab:"القبائلية",rif:"Agafa (الشمال)",mul:"لهجات مختلفة",like:(w,k)=>`يُصرَّف مثل ${w} (النموذج ${k} في دليل المعهد الملكي)`}};
+  v:"فعل",n:"اسم",a:"صفة",r:"ظرف",zgh:"الأمازيغية المعيارية المغربية",tzm:"Ammas (الوسط)",shi:"Iffus (الجنوب)",kab:"القبائلية",rif:"Agafa (الشمال)",mul:"لهجات مختلفة",like:(w,k)=>`يُصرَّف مثل ${w} (النموذج ${k})`}};
 const L2T={a:"ⴰ",b:"ⴱ",c:"ⵛ","č":"ⵞ",d:"ⴷ","ḍ":"ⴹ",e:"ⴻ",f:"ⴼ",g:"ⴳ","ǧ":"ⴵ",h:"ⵀ","ḥ":"ⵃ",i:"ⵉ",j:"ⵊ",k:"ⴽ",l:"ⵍ",m:"ⵎ",n:"ⵏ",o:"ⵓ",p:"ⵒ",q:"ⵇ","ɣ":"ⵖ",r:"ⵔ","ṛ":"ⵕ",s:"ⵙ","ṣ":"ⵚ",t:"ⵜ","ṭ":"ⵟ",u:"ⵓ",v:"ⵠ",w:"ⵡ",x:"ⵅ",y:"ⵢ",z:"ⵣ","ẓ":"ⵥ","ɛ":"ⵄ","ʷ":"ⵯ","ţ":"ⵜⵙ","ḷ":"ⵍ"};
 const T2L={}; for(const k in L2T) if(!"oţḷ".includes(k)) T2L[L2T[k]]=k;
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let ui=store.get("ui")||({fr:"fr",ar:"ar"}[(navigator.language||"").slice(0,2)]||"en"), lang="fr", rev=false, D={}, t=T[ui];
 function n(x){return Number(x).toLocaleString(ui==="ar"?"ar-MA":ui)}
-// The silent ⴻ is written only between two identical consonants, as in IRCAM's spelling
+// The silent ⴻ is written only between two identical consonants
 const toTif=s=>s.normalize("NFC").toLowerCase().replace(/./gu,c=>L2T[c]||c).replace(/ⴻ+/g,(m,i,t)=>{const a=t.slice(0,i).replace(/ⵯ+$/,"").slice(-1);return a&&a===t[i+m.length]&&a!==" "?"ⴻ":""});
 // Dialects are named by their place in Morocco
 const PLACE={rif:["ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵓⴳⴰⴼⴰ","Tamaziɣt n ugafa"],tzm:["ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵡⴰⵎⵎⴰⵙ","Tamaziɣt n wammas"],shi:["ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵉⴼⴼⵓⵙ","Tamaziɣt n iffus"]};
@@ -180,7 +180,7 @@ async function sentences(q,out,token){
   if(!hit.length)return false;
   out.append(el("h2","",t.ex));
   hit.forEach(([id,k,fr])=>{const s=el("div","s"),a=el("div","",toTif(k)),b=el("div","",k),c=el("div");a.dir=b.dir="ltr";const book=String(id)[0]==="p";b.lang=book?"zgh":"kab";c.append(word(fr,"fr")," ");
-    if(book)c.append(el("span","src",`${t.zgh} · Nouvelle grammaire de l’amazighe, IRCAM, p. ${id.slice(1)}`));
+    if(book)c.append(el("span","src",`${t.zgh} · Nouvelle grammaire de l’amazighe, p. ${id.slice(1)}`));
     else{const l=el("a","",`${t.kab} · Tatoeba #${id}`);l.href="https://tatoeba.org/sentences/show/"+id;c.append(l)}s.append(a,b,c);out.append(s)});
   return true;
 }
@@ -215,10 +215,41 @@ function paint(){
   const ex=rev?["ⴰⵎⴰⵏ","argaz","tamazight"]:[EXAMPLES[lang]];const h=$("hint");h.replaceChildren(t.try+":");
   ex.forEach(w=>{const b=el("button","",w);b.type="button";b.onclick=()=>{$("q").value=w;search()};h.append(b)});
   if(D.stats)$("count").textContent=t.count(D.stats);
+  paintKeyboard();
 }
+// Tifinagh keyboard: on screen for touch and mouse. While it is open, a physical keyboard types Tifinagh too.
+const KEYS=["azertyuiɛḥ","qsdfghjklm","wxcɣbnʷ","ẓṛṭṣḍ"], TYPED={o:"ɛ",p:"ḥ",v:"ɣ",Z:"ẓ",R:"ṛ",T:"ṭ",S:"ṣ",D:"ḍ",W:"ʷ"};
+let kbOpen=false;
+function insert(x){const q=$("q"),n=q.value.length,a=q.selectionStart??n,b=q.selectionEnd??n;
+  if(x)q.setRangeText(x,a,b,"end");else if(a!==b)q.setRangeText("",a,b,"end");else if(a)q.setRangeText("",a-1,a,"end");
+  q.dispatchEvent(new Event("input",{bubbles:true}))}
+function keyboard(open){
+  kbOpen=open;const q=$("q"),k=$("kb");k.hidden=!open;$("kbBtn").setAttribute("aria-expanded",open);
+  q.inputMode=open?"none":"search";                         // the phone's own keyboard stays closed
+  if(open&&!rev){rev=true;q.value="";paint();search(false)}
+  if(open)q.focus()}
+function key(cls,txt,label,act,repeat,late){
+  const b=el("button",cls);b.type="button";b.tabIndex=-1;b.setAttribute("aria-label",label);b.append(...[].concat(txt));let wait,again;
+  const stop=()=>{clearTimeout(wait);clearInterval(again)};
+  b.onpointerdown=e=>{if(e.button)return;e.preventDefault();if(document.activeElement!==$("q"))$("q").focus();if(!late)act();if(repeat)wait=setTimeout(()=>again=setInterval(act,70),450)};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
+  b.onclick=e=>{if(late||!e.detail)act()};                   // screen readers send a click without a pointer; Search waits for the finger to lift
+  return b}
+function paintKeyboard(){
+  $("kbBtn").setAttribute("aria-label",t.kb);$("kbBtn").title=t.kb;$("kb").setAttribute("aria-label",t.kb);
+  $("kb").replaceChildren(...KEYS.map((row,i)=>{const d=el("div","row");
+    for(const c of row)d.append(key("k",[el("b","",toTif(c==="e"?"e":c)||"ⴻ"),el("small","",c)],c,()=>insert(c==="e"?"ⴻ":L2T[c]||c)));
+    if(i===2)d.append(key("k wide","⌫",t.kbDel,()=>insert(""),true));
+    if(i===3)d.append(key("k space",t.kbSp,t.kbSp,()=>insert(" ")),key("k go",t.search,t.search,()=>{if(innerWidth<700){keyboard(false);$("q").blur()}search()},false,true));
+    return d}))}
+$("kbBtn").onclick=()=>keyboard(!kbOpen);
+$("q").addEventListener("beforeinput",e=>{
+  if(!kbOpen||e.isComposing||e.inputType!=="insertText"||e.data?.length!==1)return;
+  const c=TYPED[e.data]||TYPED[e.data.toLowerCase()]||e.data.toLowerCase(),x=c==="e"?"ⴻ":L2T[c];
+  if(x&&x!==e.data){e.preventDefault();insert(x)}});
 for(const c in LANGS){const o=el("option","",LANGS[c]);o.value=c;$("lang").append(o)}
 $("form").onsubmit=e=>{e.preventDefault();search()};
-$("swap").onclick=()=>{rev=!rev;paint();$("q").value="";search(false);$("q").focus()};
+$("swap").onclick=()=>{rev=!rev;if(!rev)keyboard(false);paint();$("q").value="";search(false);$("q").focus()};
 $("lang").onchange=e=>{lang=e.target.value;store.set("lang",lang);paint();if(rev)search();else{$("q").value="";search(false)}};
 $("ui").onchange=e=>{ui=e.target.value;store.set("ui",ui);paint();search(false)};
 $("q").oninput=()=>{clearTimeout(sugT);sugT=setTimeout(()=>suggest().catch(()=>{}),180)};

@@ -25,6 +25,8 @@ Press the arrow button to swap direction, then type in Tifinagh or Latin. Typing
 
 You don't need special letters. These all find the same word: `ⵜⴰⵎⵖⴰⵔⵜ`, `tamɣart`, `tamghart`.
 
+No Tifinagh keyboard? Press the **ⵣ** button next to the search box. It opens an on-screen keyboard that works by touch or mouse. While it is open, your computer keyboard types Tifinagh too: `a` gives ⴰ, `v` ⵖ, `o` ⵄ, `p` ⵃ, and Shift with `d r s t z` gives ⴹ ⵕ ⵚ ⵟ ⵥ.
+
 In Tifinagh, the silent ⴻ is written only between two identical consonants (ⴰⴽⵔⴻⵔ), as in the IRCAM dictionary. You can type it or leave it out.
 
 | You can type | For |

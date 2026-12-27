@@ -1,7 +1,7 @@
 // Made by scripts/build_app.py from scripts/sw_template.js: edit the template, not docs/sw.js.
 // Keeps the dictionary on the phone. Each file is stored with its fingerprint, so an update downloads only what changed.
 const FILES = {
-"app.js": "67a94476de51f50f",
+"app.js": "02ca7eb191bbb2d3",
 "data/entries.json": "3096c9150f06cc10",
 "data/examples.json": "33bc1abc946f6c0a",
 "data/lex/ar.json": "8b9b282d7cce2166",
@@ -35,10 +35,9 @@ const FILES = {
 "img/banner.webp": "ee1e79befc5cd4e3",
 "img/icon-180.png": "305d5f2a5744dfde",
 "img/icon-192.png": "7f429e2c578d800c",
-"index.html": "2c3232e0a3140bea",
+"index.html": "6b87efba094e5b33",
 "install.js": "bb430e57dd588f55",
 "manifest.webmanifest": "230d976fcd032569",
-"sources.html": "dc6334676bd97d27",
 "style.css": "a6f955cbaf0fbc5f"
 };
 const SHELL = ["index.html", "app.js", "install.js", "style.css", "manifest.webmanifest", "fonts/NotoSansTifinagh-Regular.ttf", "img/banner.webp", "img/backdrop.jpg", "img/icon-180.png", "data/stats.json"];

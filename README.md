@@ -21,7 +21,7 @@ Languages: French, Arabic, English, Chinese, Japanese, Korean, Spanish, Italian,
 
 ### From Tamazight to another language
 
-Press the arrow button to swap direction, then type in Tifinagh or Latin. Typing Tifinagh swaps the direction for you.
+Press the ⇄ button to swap direction, then type in Tifinagh or Latin. Typing Tifinagh swaps the direction for you.
 
 You don't need special letters. These all find the same word: `ⵜⴰⵎⵖⴰⵔⵜ`, `tamɣart`, `tamghart`.
 

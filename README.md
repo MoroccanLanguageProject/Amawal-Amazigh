@@ -61,6 +61,12 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 
 Most synonyms and roots, and all cross-checks, are computed automatically. No linguist has reviewed them, so mistakes remain. Please [report wrong entries](https://github.com/MoroccanLanguageProject/Amawal-Amazigh/issues).
 
+### Listen to a word
+
+Tap the sound button next to a word. The first time, the app asks to download the voice, about 42 MB, once. After that it also works without internet. The sound is made on your device from the Tifinagh letters, for any word, and no recording is stored. It is a computer voice, so it can make mistakes, above all with very short words.
+
+The voice comes from the recordings of Abdelhaque Id Ali, a Southern speaker, used with his agreement. The scripts that made it are in [`scripts/voice`](scripts/voice).
+
 ### Borrowed words
 
 Borrowed words are left out of search results automatically, including those marked "perhaps". If you type a borrowed word itself, you still find it, with its origin and other words for the same meaning. They all stay in the data files. To show them again, set `HIDE_LOANS` to `false` at the top of `docs/app.js`.
@@ -140,3 +146,5 @@ GitHub also rebuilds the data when that script changes, or from **Actions > Rebu
 ## Licences
 
 The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM (general dictionary, grammar, media and geology vocabularies, conjugation manual and *Nouvelle grammaire*), Oussous/Tawalt (animal lexicon), Oussikoum (Ayt Wirra dictionary), Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](SOURCES.md) before you reuse it.
+
+The voice in `docs/voice/` is under CC BY-NC 4.0: free to copy and reuse with credit, but not for commercial use, because it starts from a Meta model with that licence. Do not use it to imitate Abdelhaque Id Ali. See [`docs/voice/LICENSE.txt`](docs/voice/LICENSE.txt).

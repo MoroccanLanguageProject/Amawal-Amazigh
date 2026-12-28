@@ -23,6 +23,10 @@ This site is free and non-commercial. The code is MIT. Each data source keeps it
 | [Moroccan Tamazight verbs conjugation dataset](https://doi.org/10.5281/zenodo.19495572) | Conjugation tables, extra verbs | CC BY 4.0. Its author lists IRCAM's conjugation manual and M. Chafik's dictionary among the sources |
 | Maarten Kossmann, Tarifiyt Berber vocabulary, in [World Loanword Database](https://wold.clld.org), via [Lexibank](https://github.com/lexibank/wold) | Northern (Agafa) entries, respelled: ř as l, long a as ar | CC BY 4.0 |
 | [Wiktionary](https://en.wiktionary.org/), via [kaikki.org](https://kaikki.org) | Northern, Southern and Central entries. ř is written as l | CC BY-SA |
+| Abdelhaque Id Ali, [TOSD](https://huggingface.co/datasets/Tamazight-NLP/TOSD), shared by Mohamed Aymane Farhi and Tamazight-NLP | Recordings used to train the voice | Apache License 2.0. His agreement for this open source project reported by the project maintainer, December 2026 |
+| [mms-tts-shi](https://huggingface.co/facebook/mms-tts-shi), Meta, Massively Multilingual Speech | Starting point of the voice | CC BY-NC 4.0 |
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | Runs the voice on the device | MIT |
+| [finetune-hf-vits](https://github.com/ylacombe/finetune-hf-vits), Yoach Lacombe | Training settings of the voice | MIT |
 | Noto Sans Tifinagh | Font | SIL Open Font License 1.1 |
 
 ## How a translation is found

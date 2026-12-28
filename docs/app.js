@@ -73,7 +73,7 @@ const out_=i=>HIDE_LOANS&&loan(i)>0, native=ids=>ids.filter(i=>!out_(i));
 let hidden=0;
 function card(i,conf,extra){
   const [tif,lat,pos,v,,pl,cs,senses,forms,o]=D.entries[i], c=el("article","e"), w=el("div","w");
-  const a=el("span","t",tif);a.lang="zgh";a.dir="ltr";const b=el("span","l",lat);b.dir="ltr";w.append(a,b);
+  const a=el("span","t",tif);a.lang="zgh";a.dir="ltr";const b=el("span","l",lat);b.dir="ltr";w.append(a);const h=window.sayButton?.(tif);if(h)w.append(h);w.append(b);
   w.append(el("span","i",[t[pos],place(v)].filter(Boolean).join(" · ")));
   if(loan(i)){const x=el("span","b loan",t.loan(t.orig[o[0]]??"",o[1],o[2]>1));x.title=o[2]>1?t.loanT:t.loanP;w.append(x)}
   if(conf>1){const x=el("span","b ok",t.ok);x.title=t.okT;w.append(x)}

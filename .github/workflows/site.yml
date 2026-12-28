@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/build_dictionary.py, data/amaniss.json, data/ircam_grammar.csv, data/ircam_media.csv, data/ircam_geology.csv, data/ircam_verbs.csv, data/ircam_patterns.json, data/ircam_new_grammar.csv, data/ircam_sentences.csv, data/animals.csv, data/ayt_wirra.csv, data/corrections.csv, scripts/build_app.py, scripts/sw_template.js, docs/app.js, docs/install.js, docs/style.css, docs/index.html, .github/workflows/site.yml]
+    paths: [scripts/build_dictionary.py, data/amaniss.json, data/ircam_grammar.csv, data/ircam_media.csv, data/ircam_geology.csv, data/ircam_verbs.csv, data/ircam_patterns.json, data/ircam_new_grammar.csv, data/ircam_sentences.csv, data/animals.csv, data/ayt_wirra.csv, data/corrections.csv, scripts/build_app.py, scripts/sw_template.js, docs/app.js, docs/install.js, docs/voice.js, docs/voice-worker.js, docs/style.css, docs/index.html, .github/workflows/site.yml]
 permissions:
   contents: write
   pages: write

@@ -15,7 +15,8 @@ SHELL = ["index.html", "app.js", "install.js", "style.css", "manifest.webmanifes
 files = {}
 for f in sorted(DOCS.rglob("*")):
     p = f.relative_to(DOCS).as_posix()
-    if f.is_file() and p not in SKIP: files[p] = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+    if f.is_file() and p not in SKIP and not p.startswith("voice/"):   # the voice is kept by voice-worker.js, after a first tap
+        files[p] = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
 missing = [p for p in SHELL if p not in files]
 if missing: raise SystemExit(f"missing files: {missing}")
 text = TEMPLATE.read_text(encoding="utf8")

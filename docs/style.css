@@ -91,3 +91,9 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:8px;bor
 .k.wide{flex-grow:1.6;max-width:90px;font-size:1.2rem}.k.space{flex-grow:2.4;max-width:170px;font-size:.85rem;color:var(--mute)}.k.go{flex-grow:2;max-width:120px;font-size:.9rem;font-weight:600;background:var(--btn);color:var(--on)}
 @media(max-width:480px){#kb{margin-inline:-12px}#kb .row{gap:4px}.box button[type=submit]{padding-inline:14px}.box #kbBtn svg,.box #kbBtn[aria-expanded=true]~button{display:none}.box #kbBtn{min-width:44px;justify-content:center;font-size:1.2rem}.k.go{flex-grow:2.6;font-size:.82rem}}
 @media(max-width:480px){.tz{padding:0 10px}.box input{font-size:1.1rem;padding-inline:10px}.box button[type=submit]{padding-inline:11px}.box{gap:6px}}
+.say{flex:none;align-self:center;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--chip);border-color:var(--line);color:var(--ind);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.say:hover{border-color:var(--gold)}.say.on{background:var(--btn);color:var(--on);border-color:var(--btn)}
+.say.busy svg{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.say.busy svg{animation:none;opacity:.5}}
+#voice{position:fixed;z-index:20;inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;max-width:560px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 12px 40px #0006}
+#voice[hidden]{display:none}#voice p{flex:1 1 240px;margin:0}#voice small{color:var(--mute)}
+#voice button{background:var(--btn);color:var(--on);border-color:var(--btn);font-weight:600;cursor:pointer}#voice .no{background:none;color:var(--ink);border-color:var(--line);font-weight:400}

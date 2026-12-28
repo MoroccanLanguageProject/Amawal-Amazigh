@@ -1,7 +1,7 @@
 // Made by scripts/build_app.py from scripts/sw_template.js: edit the template, not docs/sw.js.
 // Keeps the dictionary on the phone. Each file is stored with its fingerprint, so an update downloads only what changed.
 const FILES = {
-"app.js": "0c5486d946b7a01d",
+"app.js": "e05aa703caee7913",
 "data/entries.json": "3096c9150f06cc10",
 "data/examples.json": "33bc1abc946f6c0a",
 "data/lex/ar.json": "8b9b282d7cce2166",
@@ -35,10 +35,12 @@ const FILES = {
 "img/banner.webp": "ee1e79befc5cd4e3",
 "img/icon-180.png": "305d5f2a5744dfde",
 "img/icon-192.png": "7f429e2c578d800c",
-"index.html": "f911f84fcc07c8fc",
+"index.html": "f77a92afc71e6bbc",
 "install.js": "bb430e57dd588f55",
 "manifest.webmanifest": "230d976fcd032569",
-"style.css": "a6f955cbaf0fbc5f"
+"style.css": "d4c70bff2a24eca9",
+"voice-worker.js": "95594936de68edd4",
+"voice.js": "b918c64a6d46e022"
 };
 const SHELL = ["index.html", "app.js", "install.js", "style.css", "manifest.webmanifest", "fonts/NotoSansTifinagh-Regular.ttf", "img/banner.webp", "img/backdrop.jpg", "img/icon-180.png", "data/stats.json"];
 const CACHE = "agaraw", FULL = "is-full";

@@ -95,5 +95,5 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:8px;bor
 .say:hover{border-color:var(--gold)}.say.on{background:var(--btn);color:var(--on);border-color:var(--btn)}
 .say.busy svg{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.say.busy svg{animation:none;opacity:.5}}
 #voice{position:fixed;z-index:20;inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;max-width:560px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 12px 40px #0006}
-#voice[hidden]{display:none}#voice p{flex:1 1 240px;margin:0}#voice small{color:var(--mute)}
+#voice[hidden]{display:none}#voice p{flex:1 1 240px;margin:0}
 #voice button{background:var(--btn);color:var(--on);border-color:var(--btn);font-weight:600;cursor:pointer}#voice .no{background:none;color:var(--ink);border-color:var(--line);font-weight:400}

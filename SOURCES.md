@@ -27,7 +27,7 @@ This site is free and non-commercial. The code is MIT. Each data source keeps it
 
 ## How a translation is found
 
-French, Arabic and English search the dictionary directly. Other languages pass through a shared meaning. “Cross-checked” means that at least two of French, Arabic and English agree, or that Wiktionary lists the word. This check is automatic, not a review by a linguist. “Unverified” means that only one language supports the link.
+French, Arabic and English search the dictionary directly first. All 20 languages then use the shared meanings. “Cross-checked” means that at least two of French, Arabic and English agree, or that Wiktionary lists the word. This check is automatic, not a review by a linguist. A link supported by only one of these languages is shown without a label.
 
 ## Names of the dialects
 

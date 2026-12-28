@@ -11,21 +11,21 @@ const T = {
  en:{swap:"Swap languages",kb:"Tifinagh keyboard",kbDel:"Delete",kbSp:"Space",uiLang:"Interface language",search:"Search",ph:"Type a word",phz:"Type a word in Tifinagh or Latin",try:"Try",
   foot:"Free and non-commercial. Tifinagh for sources written only in Latin is converted automatically.",
   count:s=>`${n(s.entries)} Tamazight entries, ${n(s.verbs)} conjugated verbs, ${n(s.roots)} root families, ${n(s.sentences)} example sentences.`,
-  exact:"Dictionary entries",partial:"Also found in",bridge:"More words with this meaning",meaning:"Meaning",ok:"Cross-checked",warn:"Unverified",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",warnT:"Found through one pivot language only",mt:"partly automatic",mtT:"Some of these translations were made by a machine and checked against WordNet",
+  exact:"Dictionary entries",partial:"Also found in",bridge:"More words with this meaning",meaning:"Meaning",ok:"Cross-checked",okT:"Two or more pivot languages agree, or listed directly in Wiktionary",mt:"partly automatic",mtT:"Some of these translations were made by a machine and checked against WordNet",
   none:q=>`No result for “${q}”. Check the spelling, or try the word in French, Arabic or English.`,ex:"Example sentences",pl:"plural",cs:"construct state",more:"Show more",loading:"Loading the dictionary…",err:"The dictionary could not be loaded. Check your connection and reload the page.",
   orig:{ar:"Arabic",es:"Spanish",fr:"French",la:"Latin",tr:"Turkish","":""},loan:(l,w,s)=>l?`${s?"from ":"perhaps from "}${l}${w?": "+w:""}`:s?"borrowed":"perhaps borrowed",loanT:"Borrowing recorded by the source of this entry",loanP:"Not recorded by a source: guessed from its form and meaning, or because another dialect's word is a recorded loan",alt:"Words not marked as borrowed",only:q=>`Only borrowed words were found for “${q}”. No Amazigh word for it is in the dictionary yet.`,syn:"Synonyms",ant:"Opposites",exs:"Examples",forms:"forms",dia:"In other dialects",root:"Same root",rootT:"Same consonants and a related meaning. From A. Amaniss where he gives the root, otherwise grouped automatically",conj:"Conjugation",hide:"Hide",found:(f,l)=>`${f} is a form of ${l}`,drv:{s:"causative",tt:"passive",m:"reciprocal"},ten:["Aorist","Perfective","Negative perfective","Imperfective"],imp:"Imperative",impi:"Intensive imperative",pat:"Pattern",
   v:"verb",n:"noun",a:"adjective",r:"adverb",zgh:"Standard Moroccan",tzm:"Ammas (Central)",shi:"Iffus (Southern)",kab:"Kabyle",rif:"Agafa (Northern)",mul:"Several dialects",like:(w,k)=>`Conjugated like ${w} (pattern ${k})`},
  fr:{swap:"Inverser les langues",kb:"Clavier tifinagh",kbDel:"Effacer",kbSp:"Espace",uiLang:"Langue de l’interface",search:"Chercher",ph:"Tapez un mot",phz:"Tapez un mot en tifinagh ou en latin",try:"Essayez",
   foot:"Gratuit et non commercial. Pour les sources écrites seulement en latin, le tifinagh est converti automatiquement.",
   count:s=>`${n(s.entries)} entrées tamazight, ${n(s.verbs)} verbes conjugués, ${n(s.roots)} familles de racines, ${n(s.sentences)} phrases d’exemple.`,
-  exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",bridge:"Autres mots de même sens",meaning:"Sens",ok:"Recoupé",warn:"Non vérifié",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",warnT:"Trouvé par une seule langue pivot",mt:"en partie automatique",mtT:"Certaines de ces traductions ont été faites par une machine et vérifiées avec WordNet",
+  exact:"Entrées du dictionnaire",partial:"Aussi trouvé dans",bridge:"Autres mots de même sens",meaning:"Sens",ok:"Recoupé",okT:"Au moins deux langues pivots concordent, ou mot présent dans le Wiktionnaire",mt:"en partie automatique",mtT:"Certaines de ces traductions ont été faites par une machine et vérifiées avec WordNet",
   none:q=>`Aucun résultat pour « ${q} ». Vérifiez l’orthographe ou essayez le mot en français, arabe ou anglais.`,ex:"Phrases d’exemple",pl:"pluriel",cs:"état d’annexion",more:"Voir plus",loading:"Chargement du dictionnaire…",err:"Le dictionnaire n’a pas pu être chargé. Vérifiez la connexion et rechargez la page.",
   orig:{ar:"l’arabe",es:"l’espagnol",fr:"le français",la:"le latin",tr:"le turc","":""},loan:(l,w,s)=>l?`${s?"de ":"peut-être de "}${l}${w?": "+w:""}`:s?"emprunt":"peut-être un emprunt",loanT:"Emprunt signalé par la source de cette entrée",loanP:"Non signalé par une source : supposé d’après la forme et le sens, ou parce que le mot est un emprunt attesté dans un autre parler",alt:"Mots non signalés comme emprunts",only:q=>`Seuls des emprunts ont été trouvés pour « ${q} ». Aucun mot amazigh n’est encore dans le dictionnaire.`,syn:"Synonymes",ant:"Contraires",exs:"Exemples",forms:"formes",dia:"Dans d’autres parlers",root:"Même racine",rootT:"Mêmes consonnes et sens proche. D’après A. Amaniss quand il donne la racine, sinon regroupement automatique",conj:"Conjugaison",hide:"Masquer",found:(f,l)=>`${f} est une forme de ${l}`,drv:{s:"factitif",tt:"passif",m:"réciproque"},ten:["Aoriste","Accompli","Accompli négatif","Inaccompli"],imp:"Impératif",impi:"Impératif intensif",pat:"Modèle",
   v:"verbe",n:"nom",a:"adjectif",r:"adverbe",zgh:"Standard marocain",tzm:"Ammas (Centre)",shi:"Iffus (Sud)",kab:"Kabyle",rif:"Agafa (Nord)",mul:"Divers parlers",like:(w,k)=>`Se conjugue comme ${w} (type ${k})`},
  ar:{swap:"تبديل اللغتين",kb:"لوحة مفاتيح تيفيناغ",kbDel:"حذف",kbSp:"مسافة",uiLang:"لغة الواجهة",search:"بحث",ph:"اكتب كلمة",phz:"اكتب كلمة بتيفيناغ أو باللاتينية",try:"جرّب",
   foot:"مجاني وغير تجاري. حُوِّلت الكلمات إلى تيفيناغ آليًا عندما يكون المصدر باللاتينية فقط.",
   count:s=>`${n(s.entries)} مدخل أمازيغي، ${n(s.verbs)} فعل مصرَّف، ${n(s.roots)} عائلة جذور، ${n(s.sentences)} جملة.`,
-  exact:"مداخل القاموس",partial:"ورد أيضًا في",bridge:"كلمات أخرى بالمعنى نفسه",meaning:"المعنى",ok:"متقاطع",warn:"غير مؤكَّد",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",warnT:"وُجد عبر لغة وسيطة واحدة فقط",mt:"آلية جزئياً",mtT:"بعض هذه الترجمات آلية وتمت مقارنتها بقاعدة WordNet",
+  exact:"مداخل القاموس",partial:"ورد أيضًا في",bridge:"كلمات أخرى بالمعنى نفسه",meaning:"المعنى",ok:"متقاطع",okT:"تتفق لغتان وسيطتان أو أكثر، أو الكلمة موجودة في ويكاموس",mt:"آلية جزئياً",mtT:"بعض هذه الترجمات آلية وتمت مقارنتها بقاعدة WordNet",
   none:q=>`لا توجد نتيجة لـ «${q}». تحقق من الإملاء أو جرّب الكلمة بالفرنسية أو العربية أو الإنجليزية.`,ex:"جمل أمثلة",pl:"الجمع",cs:"حالة الإلحاق",more:"عرض المزيد",loading:"جارٍ تحميل القاموس…",err:"تعذّر تحميل القاموس. تحقق من الاتصال وأعد تحميل الصفحة.",
   orig:{ar:"العربية",es:"الإسبانية",fr:"الفرنسية",la:"اللاتينية",tr:"التركية","":""},loan:(l,w,s)=>l?`${s?"من ":"ربما من "}${l}${w?": "+w:""}`:s?"مقترضة":"ربما مقترضة",loanT:"اقتراض مسجَّل في مصدر هذا المدخل",loanP:"غير مسجَّل في مصدر: مُستنتج من شكل الكلمة ومعناها أو لأنه مقترض في لهجة أخرى",alt:"كلمات غير موسومة بالاقتراض",only:q=>`لم توجد لـ «${q}» إلا كلمات مقترضة. لا توجد كلمة أمازيغية في القاموس بعد.`,syn:"مرادفات",ant:"أضداد",exs:"أمثلة",forms:"صيغ",dia:"في لهجات أخرى",root:"من الجذر نفسه",rootT:"الحروف الساكنة نفسها ومعنى قريب. نقلًا عن أ. أمانيس حين يذكر الجذر، وإلا فالتجميع آلي",conj:"التصريف",hide:"إخفاء",found:(f,l)=>`${f} صيغة من ${l}`,drv:{s:"متعدٍّ",tt:"مبني للمجهول",m:"تبادلي"},ten:["الصيغة المبهمة","الماضي","الماضي المنفي","غير التام"],imp:"الأمر",impi:"الأمر الدال على التكرار",pat:"نموذج",
   v:"فعل",n:"اسم",a:"صفة",r:"ظرف",zgh:"الأمازيغية المعيارية المغربية",tzm:"Ammas (الوسط)",shi:"Iffus (الجنوب)",kab:"القبائلية",rif:"Agafa (الشمال)",mul:"لهجات مختلفة",like:(w,k)=>`يُصرَّف مثل ${w} (النموذج ${k})`}};
@@ -76,7 +76,7 @@ function card(i,conf,extra){
   const a=el("span","t",tif);a.lang="zgh";a.dir="ltr";const b=el("span","l",lat);b.dir="ltr";w.append(a,b);
   w.append(el("span","i",[t[pos],place(v)].filter(Boolean).join(" · ")));
   if(loan(i)){const x=el("span","b loan",t.loan(t.orig[o[0]]??"",o[1],o[2]>1));x.title=o[2]>1?t.loanT:t.loanP;w.append(x)}
-  if(conf){const x=el("span","b "+(conf>1?"ok":"warn"),conf>1?t.ok:t.warn);x.title=conf>1?t.okT:t.warnT;w.append(x)}
+  if(conf>1){const x=el("span","b ok",t.ok);x.title=t.okT;w.append(x)}
   c.append(w);
   const inf=[forms&&`${t.forms}: ${forms}`,pl&&`${t.pl}: ${pl} (${[...pl].map(x=>T2L[x]||x).join("")})`,cs&&`${t.cs}: ${cs} (${[...cs].map(x=>T2L[x]||x).join("")})`].filter(Boolean);
   if(inf.length){const p=el("p","i",inf.join(" · "));c.append(p)}
@@ -84,7 +84,7 @@ function card(i,conf,extra){
   for(const [l,k] of Object.entries(PIVOTS)){const x=[...new Set(senses.map(s=>s[k]).filter(Boolean))];if(!x.length)continue;
     const dd=el("dd");dd.append(word(x.slice(0,8).join(" ; "),l));if(senses.some(s=>s[3]&&s[k])&&l!=="fr"){const a=el("span","b warn",t.mt);a.title=t.mtT;dd.append(" ",a)}g.append(el("dt","",LANGS[l]),dd)}
   if(extra?.length){g.append(el("dt","",LANGS[lang]));const dd=el("dd");
-    extra.forEach(([ws,cf],j)=>{if(j)dd.append(" ; ");dd.append(word(ws.join(", "),lang));if(cf<2){dd.append(" ");const x=el("span","b warn",t.warn);x.title=t.warnT;dd.append(x)}});g.append(dd)}
+    extra.forEach(([ws],j)=>{if(j)dd.append(" ; ");dd.append(word(ws.join(", "),lang))});g.append(dd)}
   c.append(g);relations(i,c);
   if((D.verbSet?.has(tif)||D.like[tif])&&pos==="v"&&(v==="zgh"||!v)){const b=el("button","more",t.conj);b.type="button";let box;
     b.setAttribute("aria-expanded","false");
@@ -154,9 +154,7 @@ async function lookup(f,out){
   const found=use.length&&list(use,g=>{const s=el("section"),h=el("h2","",t.meaning+": ");
     const lab=[["en",en],["fr",fr],["ar",ar]].filter(x=>x[1].has(g.k));
     lab.forEach(([l,m],i)=>{if(i)h.append(" · ");h.append(word(m.get(g.k).slice(0,3).join(", "),l))});
-    s.append(h);const good=g.links.filter(x=>x[1]>1),weak=g.links.filter(x=>x[1]<2);
-    (good.length?good:weak).forEach(([i,c])=>s.append(card(i,c)));
-    if(good.length&&weak.length){const d=el("details");d.append(el("summary","",`${t.warn} (${n(weak.length)})`));weak.forEach(([i,c])=>d.append(card(i,c)));s.append(d)}
+    s.append(h);[...g.links].sort((a,b)=>(b[1]>1)-(a[1]>1)).forEach(([i,c])=>s.append(card(i,c)));   // one pivot language is enough
     return s});
   if(found&&shown.size){const d=el("details");d.append(el("summary","",`${t.bridge} (${n(new Set(use.flatMap(g=>g.links.map(x=>x[0]))).size)})`),found);out.append(d)}
   else if(found)out.append(found);

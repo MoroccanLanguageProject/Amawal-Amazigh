@@ -50,7 +50,6 @@ A conjugated verb works too: [uzzlɣ](https://moroccanlanguageproject.github.io/
 | On the page | Meaning |
 |---|---|
 | **Cross-checked** | At least two of French, Arabic and English agree, or Wiktionary lists the word |
-| **Unverified** | Only one language supports the link. Check it before you rely on it |
 | **Opposites**, **Examples** | Opposites come from Ali Amaniss, examples from Ali Amaniss and Bennasser Oussikoum, for Central words. Examples are translated into French |
 | **partly automatic** | Some English or Arabic translations of the Ayt Wirra words were made by a machine and checked against WordNet |
 | **from Arabic**, **perhaps from Arabic** | A loan recorded by the source, or one guessed from form and meaning |
@@ -100,7 +99,7 @@ Everything is plain JSON in [`docs/data`](docs/data).
 | File | Content |
 |---|---|
 | `entries.json` | One row per word: Tifinagh, Latin, part of speech, variety, source, plural, construct state, senses as `[French, Arabic, English]`, verb forms when known, then origin as `[language, source word, certainty]`, or 0 |
-| `meanings.json` | For each meaning, a list of `[entry number, confidence]`. Confidence 1 is unverified, 2 or 3 is cross-checked |
+| `meanings.json` | For each meaning, a list of `[entry number, confidence]`. Confidence 1 means one pivot language supports the link, 2 or 3 is cross-checked |
 | `lex/<language>.json` | `[meaning number, [words]]` for each language |
 | `relations.json` | For each entry: synonyms, dialect matches, root family, opposites, words for a loan. Then the root families |
 | `examples.json` | Central examples with French translation, by entry number |

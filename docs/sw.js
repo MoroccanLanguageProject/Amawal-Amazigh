@@ -35,11 +35,11 @@ const FILES = {
 "img/banner.webp": "ee1e79befc5cd4e3",
 "img/icon-180.png": "305d5f2a5744dfde",
 "img/icon-192.png": "7f429e2c578d800c",
-"index.html": "6706d400bbaf8587",
+"index.html": "61cb4ed513ba97b6",
 "install.js": "bb430e57dd588f55",
 "manifest.webmanifest": "230d976fcd032569",
 "style.css": "839f2a203bf47e3d",
-"voice-worker.js": "b2e74c2b21999d39",
+"voice-worker.js": "3245cef3b3f71d57",
 "voice.js": "94101a0e36ec7ffa"
 };
 const SHELL = ["index.html", "app.js", "install.js", "style.css", "manifest.webmanifest", "fonts/NotoSansTifinagh-Regular.ttf", "img/banner.webp", "img/backdrop.jpg", "img/icon-180.png", "data/stats.json"];

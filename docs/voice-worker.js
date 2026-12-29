@@ -72,6 +72,8 @@ async function mbrola(pho){
 const SOUND={a:"a",b:"b",g:"g",d:"d",f:"f",k:"k",h:"h",x:"x",q:"q",i:"i",j:"Z",l:"l",m:"m",n:"n",u:"u",r:"r",s:"s",c:"S",t:"t",w:"w",y:"j",z:"z",p:"b",v:"v",
   "ḍ":"d.","ḥ":"X","ɛ":"H","ṛ":"r","ɣ":"G","ṣ":"s.","ṭ":"t.","ẓ":"z.",e:"i","ʷ":"w"};
 const TIME={b:70,g:70,d:65,f:95,k:85,h:70,x:105,q:90,j:85,l:62,m:70,n:62,r:45,s:100,c:105,t:80,w:60,y:60,z:80,"ḍ":75,"ḥ":105,"ɛ":85,"ṛ":50,"ɣ":80,"ṣ":105,"ṭ":85,"ẓ":85,"ʷ":35,p:85,v:75};
+// Slower, clearer speech: vowels stretch most, then l m n r w y, then the others
+const SLOW=c=>"aiue".includes(c)?1.3:"lmnrwyṛɛɣʷ".includes(c)?1.16:1.08;
 const curve=(t,X,Y)=>{if(t<=X[0])return Y[0];for(let i=1;i<X.length;i++)if(t<=X[i])return Y[i-1]+(Y[i]-Y[i-1])*(t-X[i-1])/(X[i]-X[i-1]);return Y[Y.length-1]};
 async function sayWord(word,alone,last){
   const S=[]; for(const c of read(word).replace(/ǧ/g,"dj").replace(/č/g,"tc")){const p=S[S.length-1];if(p&&p.c===c&&!"aiue".includes(c))p.long=true;else S.push({c})}
@@ -80,7 +82,7 @@ async function sayWord(word,alone,last){
     if("aiue".includes(c)&&o.length&&/^[dtsz]\.$/.test(o[o.length-1]))p+=".";o.push(p)});return o};
   let st=S.findLastIndex?.(x=>"aiu".includes(x.c))??-1; if(st<0)st=S.map(x=>"aiu".includes(x.c)).lastIndexOf(true); if(st<0)st=S.map(x=>x.c).lastIndexOf("e"); if(st<0)st=0;
   const D=S.map(({c,long},i)=>{const end=i===N-1&&last;
-    return (c==="e"?48:"aiu".includes(c)?{a:98,i:82,u:84}[c]*(i===st?1.42:1)*(end?1.25:1):TIME[c]*(long?1.85:1)*(end?1.2:1))*(alone?1:.88)});
+    return (c==="e"?48:"aiu".includes(c)?{a:98,i:82,u:84}[c]*(i===st?1.42:1)*(end?1.25:1):TIME[c]*(long?1.85:1)*(end?1.2:1))*SLOW(c)*(alone?1:.88)});
   const sum=D.reduce((a,b)=>a+b,0)/1000, top=(D.slice(0,st).reduce((a,b)=>a+b,0)+D[st]*.35)/1000, Y=last?[108,132,82]:[112,128,108], X=[0,Math.max(.03,top)]; X.push(Math.max(X[1]+.05,sum));
   const pitch=t=>Math.floor(curve(t,X,Y)*(1+.008*Math.sin(2*Math.PI*4.3*t+1)));
   const pho=P=>{let t=0,s=`_ 60 50 ${pitch(0)}\n`;P.forEach((p,i)=>{s+=`${p} ${Math.round(D[i])} `+[10,50,90].map(k=>`${k} ${pitch((t+D[i]*k/100)/1000)}`).join(" ")+"\n";t+=D[i]});return s+`_ 90 20 ${pitch(t/1000)}\n`};

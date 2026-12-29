@@ -63,9 +63,11 @@ Most synonyms and roots, and all cross-checks, are computed automatically. No li
 
 ### Listen to a word
 
-Tap the sound button next to a word. The first time, the app asks to download the voice, about 42 MB, once. After that it also works without internet. The sound is made on your device from the Tifinagh letters, for any word, and no recording is stored. It is a computer voice, so it can make mistakes, above all with very short words.
+Tap the sound button next to a word. The first time, the app downloads the sounds, about 5 MB. After that it also works without internet. Each word is put together on your device from its Tifinagh letters, and no word is stored. It is a computer voice, so it can make mistakes.
 
-The voice comes from the recordings of Abdelhaque Id Ali, a Southern speaker, used with his agreement. The scripts that made it are in [`scripts/voice`](scripts/voice).
+The sounds come from recordings of a real Arabic speaker, the AR1 set, joined by the open source program MBROLA. They include ⵄ, ⵃ, ⵅ, ⵇ, ⵖ and the heavy letters, as well as ⴳ and ⵊ. ⵥ does not exist in Arabic, so it is made from z with dark vowels. The reading rules are in [`docs/voice-worker.js`](docs/voice-worker.js).
+
+[`scripts/voice`](scripts/voice) also holds the scripts that train a voice from recordings. The app does not use them now; they are kept for a future voice.
 
 ### Borrowed words
 
@@ -147,4 +149,4 @@ GitHub also rebuilds the data when that script changes, or from **Actions > Rebu
 
 The code is [MIT](LICENSE). The data is not covered by MIT: each source keeps its own licence, and some allow non-commercial use only. The IRCAM (general dictionary, grammar, media and geology vocabularies, conjugation manual and *Nouvelle grammaire*), Oussous/Tawalt (animal lexicon), Oussikoum (Ayt Wirra dictionary), Amaniss, Oulhaj and Dallet data are included with permission, and must be credited. See the [list of sources](SOURCES.md) before you reuse it.
 
-The voice in `docs/voice/` is under CC BY-NC 4.0: free to copy and reuse with credit, but not for commercial use, because it starts from a Meta model with that licence. Do not use it to imitate Abdelhaque Id Ali. See [`docs/voice/LICENSE.txt`](docs/voice/LICENSE.txt).
+The voice has its own licences: the MBROLA program is under AGPL 3.0, and the AR1 sounds are free to use and copy with MBROLA but may not be sold. See [`docs/voice/LICENSE.txt`](docs/voice/LICENSE.txt).

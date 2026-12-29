@@ -1,4 +1,5 @@
-"""Turns the trained voice (agaraw-voice, made by train.py) into the two small files of docs/voice/.
+"""Turns a trained voice (agaraw-voice, made by train.py) into two small files for the browser.
+The app does not use a trained voice now. The code that played one is in the history of docs/voice-worker.js (28 December 2026).
 Needs: torch, transformers, onnx, onnxscript. After it, put the new sizes and fingerprints it prints in docs/voice-worker.js."""
 import hashlib
 from pathlib import Path

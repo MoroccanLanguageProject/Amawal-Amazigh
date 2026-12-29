@@ -1,20 +1,13 @@
-letters.onnx, sound.onnx: the Tamazight voice
-  Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0/
-  Made by Moroccan Language Project, 2026, by further training of facebook/mms-tts-shi
-  (Meta, Massively Multilingual Speech, CC BY-NC 4.0) on the recordings of Abdelhaque Id Ali
-  (TOSD dataset, https://huggingface.co/datasets/Tamazight-NLP/TOSD, Apache License 2.0),
-  used here with his agreement. Changes: trained further, converted to ONNX, made smaller.
-  Do not use this voice to imitate him, to deceive or to harass.
+mbrola.wasm.gz: the MBROLA program, https://github.com/numediart/MBROLA
+  Copyright (c) 1995-2018 Faculte Polytechnique de Mons (TCTS Lab), now University of Mons (numediart).
+  GNU Affero General Public License 3.0 or later: see AGPL-3.0.txt.
+  Not modified. Built for the browser from commit 274dead162f2826dc38c208fba92efeddb724c33
+  with scripts/voice/build_player.sh of https://github.com/MoroccanLanguageProject/Amawal-Amazigh
 
-ort.js, ort.mjs, ort.wasm.gz: ONNX Runtime Web, https://github.com/microsoft/onnxruntime
-  MIT License. Copyright (c) Microsoft Corporation. All rights reserved.
-  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-  associated documentation files (the "Software"), to deal in the Software without restriction, including
-  without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-  following conditions: The above copyright notice and this permission notice shall be included in all copies
-  or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-  PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-  CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ar1.gz: AR1, recorded sounds of an Arabic male speaker, only compressed
+  Made by Nawfal Tounsi, Faculte Polytechnique de Mons, Belgium, 1998.
+  https://github.com/numediart/MBROLA-voices. See ar1-license.txt.
+  Free to use and copy with its notice, only together with the MBROLA program.
+  It may not be sold, or put in a product that is sold, without permission of its owner.
+
+The Tamazight reading rules, from Tifinagh to these sounds, are in docs/voice-worker.js (MIT, Moroccan Language Project).
